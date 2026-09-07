@@ -14,10 +14,17 @@ The released PinchYT container reads these settings when it starts.
 | `EXPOSE_FEED_ENDPOINTS` | Disabled                     | Any non-empty value exposes podcast feed endpoints.                                                    |
 | `ENABLE_IPV6`           | Disabled                     | Any non-empty value enables the IPv6 listener.                                                         |
 | `ENABLE_PROMETHEUS`     | Disabled                     | Any non-empty value enables Prometheus metrics.                                                        |
+| `PORT`                  | `8945` in the container      | HTTP port inside the published image. Change the host-side port mapping instead when possible.         |
 | `BASE_ROUTE_PATH`       | `/`                          | Base path for route generation. A reverse proxy must strip the prefix.                                 |
 | `JOURNAL_MODE`          | `wal`                        | SQLite journal mode. Read the network-storage warning below.                                           |
 | `DATABASE_POOL_SIZE`    | `10`                         | SQLite connection-pool size.                                                                           |
 | `SECRET_KEY_BASE`       | Built-in self-hosted default | Set a long random value for an internet-facing deployment and keep it stable.                          |
+
+## Advanced settings
+
+| Variable            | Default | Notes                                                                                                    |
+| ------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
+| `DNS_CLUSTER_QUERY` | Unset   | DNS query used for distributed Erlang clustering. A normal single-container deployment does not need it. |
 
 ## Container paths
 
