@@ -1,0 +1,27 @@
+# Diagnostics
+
+Open **Settings > Diagnostics** to inspect the running PinchYT instance.
+
+## Before reporting a problem
+
+1. Confirm that the container is healthy with `docker compose ps`.
+2. Review recent output with `docker compose logs --tail 200 pinchyt`.
+3. Open **Settings > Diagnostics** and run the relevant integrity checks.
+4. Check the queue diagnostics for running, retryable, or discarded jobs.
+5. Record the PinchYT image tag and yt-dlp version.
+
+Remove client secrets, cookies, tokens, local paths, and private media details before attaching logs to an issue.
+
+## Queue controls
+
+The queue diagnostics page can reset or cancel individual jobs and clear discarded queues. Read the job's error before
+changing it: repeated authentication, rate-limit, or filesystem errors usually need their root cause fixed first.
+
+Lower download concurrency in Settings if YouTube rate-limits the server. If a `YT_DLP_*_WORKER_CONCURRENCY` environment
+variable is set, it overrides the interface until removed.
+
+## Getting help
+
+Use the repository's [bug report form](https://github.com/TheBadFella/PinchYT/issues/new?template=bug_report.md) for
+PinchYT-specific regressions. Use the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki) for behavior
+shared unchanged with upstream.
