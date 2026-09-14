@@ -8,6 +8,7 @@
 - [Backups and restore](Backups-and-Restore)
 - [Diagnostics](Diagnostics)
 - [PinchYT features](PinchYT-Features)
+- [Channel Discovery](Channel-Discovery)
 
 ---
 

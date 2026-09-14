@@ -2,14 +2,7 @@
 
 PinchYT follows Pinchflat's core download model while adding controls for a more hands-on self-hosted workflow.
 
-This page summarizes PinchYT-specific behavior. Shared Pinchflat functionality remains documented in the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki).
-
-## Feature status
-
-- **Available** — included in the current PinchYT release.
-- **In progress** — actively being implemented in an open pull request.
-- **Planned** — approved for future implementation, but not yet available.
-- **Parked** — intentionally deferred until another feature or deployment change is stable.
+This page summarizes PinchYT-specific behavior. Shared Pinchflat functionality remains documented in the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki). How to install and operate the extra deployment options is in [Installation](Installation), [Environment Variables](Environment-Variables), [Backups and Restore](Backups-and-Restore), and [Diagnostics](Diagnostics).
 
 ## Sources
 
@@ -18,9 +11,57 @@ This page summarizes PinchYT-specific behavior. Shared Pinchflat functionality r
 - Start, pause, stop, and delete sources from their management views.
 - Route each source to a selected folder with template-aware paths.
 - Create channel, playlist, and individual-video sources through the same source workflow.
-- Use automatic source-type detection, with explicit source-type selection planned below.
-- Configure source-specific media profiles, cookie behavior, and download controls.
+- Choose Automatic, Channel, Playlist, or Video when creating a source. Automatic keeps existing URL detection. An explicit type is checked against the URL instead of being silently converted.
+- Lock a source name or description so automated metadata refresh cannot overwrite it.
+- Set a custom source poster from a local JPEG, PNG, or WebP upload or a public HTTP(S) URL.
+- Configure source-specific media profiles, cookie behavior, YouTube player client, and download controls.
+- Choose whether a source downloads public/unlisted media and members-only media. Private media is always blocked.
 - Keep manually selected playlist items separate from automatically monitored media.
+
+### Source type
+
+On **Sources > New Source**, set **Source Type** before the URL:
+
+- **Automatic** inspects the URL the same way earlier PinchYT releases did.
+- **Channel**, **Playlist**, and **Video** require a URL that resolves to that type. A mismatch is rejected.
+- Video sources are indexed once and Fast Indexing is disabled automatically.
+
+The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
+
+### Metadata locks
+
+On **Edit Source**, name and description refresh from fetched metadata unless you lock the field. A locked field can still be edited and saved on that form; the lock only blocks automated refreshes. Unlocking does not immediately restore the last fetched value.
+
+### Custom posters
+
+On **Edit Source**, under **Custom Source Poster**:
+
+- Upload a JPEG, PNG, or WebP file (decoded image, up to 10 MB), or
+- Provide a public HTTP(S) URL. Redirects and private addresses are blocked.
+
+The custom image is used in the source header and poster grid until you remove it. Fetched artwork returns after removal.
+
+### Availability policies
+
+On **Edit Source**, under **Downloading Options**:
+
+- **Download Public and Unlisted Media** applies to media yt-dlp reports as public or unlisted.
+- **Download Members-only Media** applies to subscriber-only, premium-only, and media that requires authentication. Cookies are usually required; PinchYT does not turn cookies on automatically.
+- Private media is never downloaded.
+
+Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. Blocked items show as prevented by policy, not as ordinary download failures.
+
+### YouTube player client
+
+**YouTube Player Client** on the source form overrides yt-dlp's player-client selection for that source. **Default** sends no override.
+
+Some clients cannot be combined with cookies. The form warns when **Web Creator** needs **All Operations** cookies, and when Android, iOS, or TV Simply require cookies disabled. Save is rejected if that combination is invalid.
+
+### Source library views
+
+On **Sources**, use **Table** or **Poster grid**. Filters, sort, and pagination stay shared. The grid choice is for the current page session; a full reload returns to the table.
+
+Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skipped. Media lists on that page are grouped by upload year. The newest year starts expanded.
 
 ## Interface
 
@@ -29,23 +70,31 @@ This page summarizes PinchYT-specific behavior. Shared Pinchflat functionality r
 - Collapsible desktop navigation and searchable settings.
 - Live download-speed visibility in job and media tables.
 - Home history tabs for pending, failed, active tasks, and downloaded media.
-- Paginated and sortable source management views.
+- Sort Home history by **Upload Date**, **Indexed At**, or **Downloaded At**. The active tab, filters, and pagination stay in place. The default order is unchanged until you pick a column.
+- Paginated and sortable source management views, including the poster-grid layout above.
 - Queue controls and diagnostics for inspecting active, scheduled, retryable, and failed work.
-- Source and media status indicators for downloaded, pending, failed, unavailable, ignored, and filtered items.
+- Source and media status indicators for downloaded, pending, failed, unavailable, ignored, filtered, and policy-blocked items.
 
-Home history currently uses a fixed ordering. Sortable Upload Date, Indexed At, and Downloaded At columns are planned in the roadmap.
+## Channel Discovery
+
+Find related channels from local metadata and existing subscriptions, then accept or dismiss them. Scanning is off until you enable it. See [Channel Discovery](Channel-Discovery).
 
 ## Downloads
 
 - Upload, paste, and inspect the shared `cookies.txt` file in Settings.
 - Test a YouTube API key before using it for indexing.
-- Distinguish unavailable, removed, ignored, and filtered media.
+- Distinguish unavailable, removed, ignored, filtered, and policy-blocked media.
 - Review failed downloads and retry one item or a group.
+- Keep a durable prevention or error reason: manual, policy, or error, plus whether a failure is transient or permanent.
+- Use **Retry Now** for transient failures. **Force Retry** can attempt a permanent failure. On Home > Failed, filter by All, Transient, or Permanent failures.
+- Treat YouTube rate limits and similar bot-challenge responses as transient, not as a permanent download block.
 - Select stable, nightly, frozen-nightly, fallback, or pinned yt-dlp update policies.
 - Maintain extra yt-dlp options through Settings.
 - Configure source-specific cookie behavior where authentication requirements differ.
 - Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices.
 - Preserve structured error text and queue state for diagnostics and retry workflows.
+- Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
+- Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
 
 ## Operations and access
 
@@ -55,46 +104,24 @@ Home history currently uses a fixed ordering. Sortable Upload Date, Indexed At, 
 - Protect browser routes with [OIDC single sign-on](OIDC-Single-Sign-On).
 - Use Basic Auth when configured for a self-hosted deployment without OIDC.
 - Run published `amd64` or `arm64` images from `ghcr.io/thebadfella/pinchyt`.
-- Review database, queue, source, and storage health in Settings > Diagnostics.
+- Use the SQLite `latest` image or the PostgreSQL `latest-postgres` image. See [Installation](Installation).
+- Create custom-format PostgreSQL dumps from Settings on the PostgreSQL image. See [Backups and Restore](Backups-and-Restore).
+- Review database, queue, source, storage, and PO-token provider health in Settings > Diagnostics.
 
 Operational configuration is documented separately in [Environment Variables](Environment-Variables), [Diagnostics](Diagnostics), [Installation](Installation), and [Upgrading and Rollback](Upgrading-and-Rollback).
 
-## Database and deployment status
+## Database and deployment
 
-PinchYT currently uses SQLite by default and remains compatible with the existing `latest` image workflow.
+The `latest` image uses SQLite and remains the default for existing installs. Keep `/config` on local disk when using SQLite.
 
-PostgreSQL support is being developed separately in [PR #39](https://github.com/TheBadFella/PinchYT/pull/39). The PostgreSQL work includes the database adapter, deployment configuration, and native Oban engine support.
+The `latest-postgres` and `<version>-postgres` images use PostgreSQL. They create and migrate their own schema. They do not copy data from an existing SQLite database. Current PostgreSQL images expect PostgreSQL 18; PostgreSQL 16 volumes are not compatible as-is.
 
-The existing SQLite release will remain available. A PostgreSQL-specific image or tag will not be documented as available until that work has been reviewed, tested, and released.
-
-For SQLite backup and restore procedures, use [Backups and Restore](Backups-and-Restore). Do not treat a copy of only the database file from a running WAL-mode deployment as a complete backup.
+For backup and restore procedures, use [Backups and Restore](Backups-and-Restore). Do not treat a copy of only the SQLite database file from a running WAL-mode deployment as a complete backup. PostgreSQL dumps are database state only; they do not include media files.
 
 ## Roadmap
 
-The roadmap describes planned work, not release dates. Each feature should be implemented and reviewed as a separate pull request where practical.
+There are no open items on this page. The previous list (Home history sorting, availability policies, download reasons, player-client override, PO-token provider, local staging, metadata locks, custom posters, source type selection, source library views, Channel Discovery, PostgreSQL deployment, and PostgreSQL in-app backups) shipped in [2026.9.14](https://github.com/TheBadFella/PinchYT/releases/tag/2026.9.14).
 
-| Status | Feature | Planned scope |
-| --- | --- | --- |
-| In progress | PostgreSQL deployment | PostgreSQL adapter, deployment configuration, and native Oban engine. Tracked in [PR #39](https://github.com/TheBadFella/PinchYT/pull/39). |
-| Planned | Sortable Home history | Sort Upload Date, Indexed At, and Downloaded At columns while preserving tabs, filters, and pagination. |
-| Planned | Availability policies | Persist yt-dlp availability and add per-source controls for public and members-only media. |
-| Planned | Persistent download reasons | Distinguish transient and permanent errors, plus manual, policy, and error-based prevention. |
-| Planned | Per-source player-client override | Select a validated yt-dlp player client or client chain per source. |
-| Planned | PO-token integration | Add optional bgutil provider support, health diagnostics, and yt-dlp integration. |
-| Planned | Local temporary staging | Complete downloads on local storage before moving them to a network destination. |
-| Planned | Metadata locks | Lock source names and descriptions against automated metadata refreshes. |
-| Planned | Custom posters | Upload or import validated custom source artwork and preserve it over automatic artwork refreshes. |
-| Planned | Explicit source-type selection | Choose Channel, Playlist, Video, or Automatic before source inspection. |
-| Planned | Source library views | Add poster-grid sources, progress indicators, source statistics, and grouped media views. |
-| Planned | Channel Discovery | Discover, validate, score, accept, and dismiss related YouTube channels. |
-| Parked | PostgreSQL in-app backups | Create, retain, download, and remove compressed PostgreSQL dumps after PostgreSQL deployment is stable. |
-
-## Roadmap notes
-
-- Roadmap entries do not imply a release date.
-- SQLite remains the default until PostgreSQL support has completed review and testing.
-- New features should preserve existing behavior for current users unless a release note says otherwise.
-- A feature moves to **Available** only after it is merged, documented, and included in a tested release.
-- Detailed implementation sequencing is maintained in the repository's local execution plan and is not a substitute for release documentation.
+Roadmap entries never implied a release date. New features should preserve existing behavior for current users unless a release note says otherwise.
 
 For shared behavior such as media profiles, naming templates, podcast feeds, SponsorBlock, retention, and custom scripts, use the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki).

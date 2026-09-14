@@ -14,6 +14,7 @@ covers installing, configuring, and operating PinchYT, with an emphasis on behav
 ## Learn what is different
 
 - [Features added by PinchYT](PinchYT-Features)
+- [Channel Discovery](Channel-Discovery)
 - [Run diagnostics](Diagnostics)
 
 PinchYT retains Pinchflat's core data model and most download behavior. Use the

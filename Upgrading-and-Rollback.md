@@ -18,6 +18,9 @@ Diagnostics** after the container becomes healthy.
 
 Do not interrupt the container while startup migrations are running.
 
+PostgreSQL deployments must keep the server major version aligned with the image. Current PinchYT PostgreSQL images
+expect PostgreSQL 18. Rolling back the app image does not downgrade the PostgreSQL data directory.
+
 ## Roll back
 
 Changing the image tag does not reverse database migrations. If an upgrade migrated the database, restore both the

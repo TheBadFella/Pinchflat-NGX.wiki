@@ -16,9 +16,32 @@ The released PinchYT container reads these settings when it starts.
 | `ENABLE_PROMETHEUS`     | Disabled                     | Any non-empty value enables Prometheus metrics.                                                        |
 | `PORT`                  | `8945` in the container      | HTTP port inside the published image. Change the host-side port mapping instead when possible.         |
 | `BASE_ROUTE_PATH`       | `/`                          | Base path for route generation. A reverse proxy must strip the prefix.                                 |
-| `JOURNAL_MODE`          | `wal`                        | SQLite journal mode. Read the network-storage warning below.                                           |
-| `DATABASE_POOL_SIZE`    | `10`                         | SQLite connection-pool size.                                                                           |
+| `JOURNAL_MODE`          | `wal`                        | SQLite journal mode. Read the network-storage warning below. Ignored by the PostgreSQL image.          |
+| `DATABASE_POOL_SIZE`    | `10`                         | Database connection-pool size.                                                                         |
 | `SECRET_KEY_BASE`       | Built-in self-hosted default | Set a long random value for an internet-facing deployment and keep it stable.                          |
+
+## Database adapter
+
+The published images bake the adapter in. Use `ghcr.io/thebadfella/pinchyt:latest` (SQLite) or
+`ghcr.io/thebadfella/pinchyt:latest-postgres` (PostgreSQL). Do not point the SQLite image at PostgreSQL.
+
+| Variable            | Default | Notes                                                                                          |
+| ------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `DATABASE_ADAPTER`  | `sqlite` on `latest`; `postgres` on `*-postgres` | Built into the image.                                                                        |
+| `DATABASE_URL`      | Unset   | Required on the PostgreSQL image. Ecto URL, for example `ecto://user:pass@postgres/pinchyt`.    |
+
+See [Installation](Installation) for a PostgreSQL 18 Compose example.
+
+## Optional download helpers
+
+| Variable                 | Default | Notes                                                                                                                                                          |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POT_PROVIDER_URL`       | Unset   | Internal `http(s)` URL of a bgutil-compatible PO-token provider, without credentials or query parameters. Blank or unset disables the provider.                |
+| `DOWNLOAD_STAGING_PATH`  | Unset   | Absolute container path used to finish a download before transferring files to `MEDIA_PATH`. Blank or unset writes directly to the media library.              |
+| `POSTGRES_BACKUP_PATH`   | `/config/extras/backups` | Directory for in-app PostgreSQL dumps. Only used by the PostgreSQL image. Keep it on a persistent volume.                                           |
+
+`DOWNLOAD_STAGING_PATH` must differ from the media root. Each download gets its own staging directory. The database is
+updated only after the complete artifact set reaches the media library.
 
 ## Advanced settings
 
@@ -34,7 +57,7 @@ These defaults match the published image and normally should not be changed.
 | --------------- | ------------------------------------------------- |
 | `CONFIG_PATH`   | `/config`                                         |
 | `MEDIA_PATH`    | `/downloads`                                      |
-| `DATABASE_PATH` | `/config/db/pinchflat.db`                         |
+| `DATABASE_PATH` | `/config/db/pinchflat.db` (SQLite image)          |
 | `LOG_PATH`      | `/config/logs/pinchflat.log`                      |
 | `METADATA_PATH` | `/config/metadata`                                |
 | `EXTRAS_PATH`   | `/config/extras`                                  |
