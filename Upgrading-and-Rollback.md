@@ -13,12 +13,12 @@ docker compose up -d
 docker compose ps
 ```
 
-If the deployment uses a pinned tag, update it in `compose.yaml` before pulling. Open PinchYT and review **Settings >
+If the deployment uses a pinned tag, update it in `compose.yaml` before pulling. Open Pinchflat-ngx and review **Settings >
 Diagnostics** after the container becomes healthy.
 
 Do not interrupt the container while startup migrations are running.
 
-PostgreSQL deployments must keep the server major version aligned with the image. Current PinchYT PostgreSQL images
+PostgreSQL deployments must keep the server major version aligned with the image. Current Pinchflat-ngx PostgreSQL images
 expect PostgreSQL 18. Rolling back the app image does not downgrade the PostgreSQL data directory.
 
 ## Roll back
@@ -26,7 +26,7 @@ expect PostgreSQL 18. Rolling back the app image does not downgrade the PostgreS
 Changing the image tag does not reverse database migrations. If an upgrade migrated the database, restore both the
 previous image and the config backup created immediately before the upgrade.
 
-1. Stop PinchYT with `docker compose down`.
+1. Stop Pinchflat-ngx with `docker compose down`.
 2. Restore the previous config directory as described in [Backups and restore](Backups-and-Restore).
 3. Set the previous image tag in `compose.yaml`.
 4. Run `docker compose up -d`, then check container health and logs.

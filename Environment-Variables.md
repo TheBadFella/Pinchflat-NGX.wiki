@@ -1,6 +1,6 @@
 # Environment variables
 
-The released PinchYT container reads these settings when it starts.
+The released Pinchflat-ngx container reads these settings when it starts.
 
 ## Common settings
 
@@ -22,13 +22,13 @@ The released PinchYT container reads these settings when it starts.
 
 ## Database adapter
 
-The published images bake the adapter in. Use `ghcr.io/thebadfella/pinchyt:latest` (SQLite) or
-`ghcr.io/thebadfella/pinchyt:latest-postgres` (PostgreSQL). Do not point the SQLite image at PostgreSQL.
+The published images bake the adapter in. Use `ghcr.io/thebadfella/pinchflat-ngx:latest` (SQLite) or
+`ghcr.io/thebadfella/pinchflat-ngx:latest-postgres` (PostgreSQL). Do not point the SQLite image at PostgreSQL.
 
 | Variable            | Default | Notes                                                                                          |
 | ------------------- | ------- | ---------------------------------------------------------------------------------------------- |
 | `DATABASE_ADAPTER`  | `sqlite` on `latest`; `postgres` on `*-postgres` | Built into the image.                                                                        |
-| `DATABASE_URL`      | Unset   | Required on the PostgreSQL image. Ecto URL, for example `ecto://user:pass@postgres/pinchyt`.    |
+| `DATABASE_URL`      | Unset   | Required on the PostgreSQL image. Ecto URL, for example `ecto://user:pass@postgres/pinchflat-ngx`.    |
 
 See [Installation](Installation) for a PostgreSQL 18 Compose example.
 

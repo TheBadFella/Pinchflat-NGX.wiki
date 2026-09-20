@@ -1,6 +1,6 @@
 # Installation
 
-PinchYT publishes Linux images for `amd64` and `arm64` at `ghcr.io/thebadfella/pinchyt`. Docker selects the correct
+Pinchflat-ngx publishes Linux images for `amd64` and `arm64` at `ghcr.io/thebadfella/pinchflat-ngx`. Docker selects the correct
 architecture automatically.
 
 ## Before you begin
@@ -18,13 +18,13 @@ built into the image and is not a runtime switch on the SQLite tag.
 
 ## Docker Compose
 
-Create a directory for PinchYT and save this as `compose.yaml`:
+Create a directory for Pinchflat-ngx and save this as `compose.yaml`:
 
 ```yaml
 services:
-  pinchyt:
-    image: ghcr.io/thebadfella/pinchyt:latest
-    container_name: pinchyt
+  pinchflat-ngx:
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest
+    container_name: pinchflat-ngx
     environment:
       TZ: America/Regina
     ports:
@@ -36,7 +36,7 @@ services:
 ```
 
 Replace `America/Regina` with an [IANA timezone name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones),
-then start PinchYT:
+then start Pinchflat-ngx:
 
 ```sh
 docker compose up -d
@@ -47,16 +47,17 @@ Open `http://localhost:8945`. The first startup may take a short time to report 
 
 ## PostgreSQL image
 
-To start a **new** installation on PostgreSQL, use `ghcr.io/thebadfella/pinchyt:latest-postgres` and set
+To start a **new** installation on PostgreSQL, use `ghcr.io/thebadfella/pinchflat-ngx:latest-postgres` and set
 `DATABASE_ADAPTER` plus `DATABASE_URL`. Current images expect PostgreSQL 18:
 
 ```yaml
 services:
-  pinchyt:
-    image: ghcr.io/thebadfella/pinchyt:latest-postgres
+  pinchflat-ngx:
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest-postgres
+    container_name: pinchflat-ngx
     environment:
       DATABASE_ADAPTER: postgres
-      DATABASE_URL: ecto://pinchyt:change-me@postgres/pinchyt
+      DATABASE_URL: ecto://pinchflat-ngx:change-me@postgres/pinchflat-ngx
       TZ: America/Regina
     depends_on:
       postgres:
@@ -71,11 +72,11 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: pinchyt
+      POSTGRES_DB: pinchflat-ngx
       POSTGRES_PASSWORD: change-me
-      POSTGRES_USER: pinchyt
+      POSTGRES_USER: pinchflat-ngx
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pinchyt -d pinchyt"]
+      test: ["CMD-SHELL", "pg_isready -U pinchflat-ngx -d pinchflat-ngx"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -100,7 +101,7 @@ Leave this unset unless YouTube presents SABR or authentication problems. Add a 
 Compose network and set `POT_PROVIDER_URL` to its internal URL, for example `http://pot-provider:4416`. Do not publish
 the provider's port. Start it with the compose profile you assign to that service.
 
-PinchYT images include the matching bgutil yt-dlp plugin. **Settings > Diagnostics** reports a bounded `/ping` health
+Pinchflat-ngx images include the matching bgutil yt-dlp plugin. **Settings > Diagnostics** reports a bounded `/ping` health
 check and never displays tokens. See [Environment Variables](Environment-Variables) and
 [yt-dlp's PO-token guide](https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide).
 
@@ -115,7 +116,7 @@ writable and different from the media root. See [Environment Variables](Environm
 ## Pin a release
 
 `latest` follows the newest published release. For a controlled deployment, replace it with a tag from the
-[releases page](https://github.com/TheBadFella/PinchYT/releases). A pinned tag makes upgrades and rollbacks predictable.
+[releases page](https://github.com/TheBadFella/pinchflat-ngx/releases). A pinned tag makes upgrades and rollbacks predictable.
 
 ## File permissions
 
@@ -126,7 +127,7 @@ The image uses a default `UMASK` of `022`. Override it only when your storage la
 
 ## Secure the web interface
 
-An unconfigured installation does not require a login. Before publishing PinchYT through a reverse proxy, configure
+An unconfigured installation does not require a login. Before publishing Pinchflat-ngx through a reverse proxy, configure
 either:
 
 - `BASIC_AUTH_USERNAME` and `BASIC_AUTH_PASSWORD`; or

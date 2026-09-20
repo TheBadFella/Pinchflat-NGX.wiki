@@ -1,14 +1,14 @@
 # Diagnostics
 
-Open **Settings > Diagnostics** to inspect the running PinchYT instance.
+Open **Settings > Diagnostics** to inspect the running Pinchflat-ngx instance.
 
 ## Before reporting a problem
 
 1. Confirm that the container is healthy with `docker compose ps`.
-2. Review recent output with `docker compose logs --tail 200 pinchyt`.
+2. Review recent output with `docker compose logs --tail 200 pinchflat-ngx`.
 3. Open **Settings > Diagnostics** and run the relevant integrity checks.
 4. Check the queue diagnostics for running, retryable, or discarded jobs.
-5. Record the PinchYT image tag and yt-dlp version.
+5. Record the Pinchflat-ngx image tag and yt-dlp version.
 
 Remove client secrets, cookies, tokens, local paths, and private media details before attaching logs to an issue.
 
@@ -32,6 +32,6 @@ endpoint. The UI never displays tokens.
 
 ## Getting help
 
-Use the repository's [bug report form](https://github.com/TheBadFella/PinchYT/issues/new?template=bug_report.md) for
-PinchYT-specific regressions. Use the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki) for behavior
+Use the repository's [bug report form](https://github.com/TheBadFella/pinchflat-ngx/issues/new?template=bug_report.md) for
+Pinchflat-ngx-specific regressions. Use the [Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki) for behavior
 shared unchanged with upstream.

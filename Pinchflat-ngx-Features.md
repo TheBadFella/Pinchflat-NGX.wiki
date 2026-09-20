@@ -1,8 +1,8 @@
-# PinchYT features
+# Pinchflat-ngx features
 
-PinchYT follows Pinchflat's core download model while adding controls for a more hands-on self-hosted workflow.
+Pinchflat-ngx follows Pinchflat's core download model while adding controls for a more hands-on self-hosted workflow.
 
-This page summarizes PinchYT-specific behavior. Shared Pinchflat functionality remains documented in the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki). How to install and operate the extra deployment options is in [Installation](Installation), [Environment Variables](Environment-Variables), [Backups and Restore](Backups-and-Restore), and [Diagnostics](Diagnostics).
+This page summarizes Pinchflat-ngx-specific behavior. Shared Pinchflat functionality remains documented in the [Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki). How to install and operate the extra deployment options is in [Installation](Installation), [Environment Variables](Environment-Variables), [Backups and Restore](Backups-and-Restore), and [Diagnostics](Diagnostics).
 
 ## Sources
 
@@ -22,7 +22,7 @@ This page summarizes PinchYT-specific behavior. Shared Pinchflat functionality r
 
 On **Sources > New Source**, set **Source Type** before the URL:
 
-- **Automatic** inspects the URL the same way earlier PinchYT releases did.
+- **Automatic** inspects the URL the same way earlier Pinchflat-ngx releases did.
 - **Channel**, **Playlist**, and **Video** require a URL that resolves to that type. A mismatch is rejected.
 - Video sources are indexed once and Fast Indexing is disabled automatically.
 
@@ -46,7 +46,7 @@ The custom image is used in the source header and poster grid until you remove i
 On **Edit Source**, under **Downloading Options**:
 
 - **Download Public and Unlisted Media** applies to media yt-dlp reports as public or unlisted.
-- **Download Members-only Media** applies to subscriber-only, premium-only, and media that requires authentication. Cookies are usually required; PinchYT does not turn cookies on automatically.
+- **Download Members-only Media** applies to subscriber-only, premium-only, and media that requires authentication. Cookies are usually required; Pinchflat-ngx does not turn cookies on automatically.
 - Private media is never downloaded.
 
 Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. Blocked items show as prevented by policy, not as ordinary download failures.
@@ -103,7 +103,7 @@ Find related channels from local metadata and existing subscriptions, then accep
 - Use structured logs for source creation, indexing, enqueueing, and skipped downloads.
 - Protect browser routes with [OIDC single sign-on](OIDC-Single-Sign-On).
 - Use Basic Auth when configured for a self-hosted deployment without OIDC.
-- Run published `amd64` or `arm64` images from `ghcr.io/thebadfella/pinchyt`.
+- Run published `amd64` or `arm64` images from `ghcr.io/thebadfella/pinchflat-ngx`.
 - Use the SQLite `latest` image or the PostgreSQL `latest-postgres` image. See [Installation](Installation).
 - Create custom-format PostgreSQL dumps from Settings on the PostgreSQL image. See [Backups and Restore](Backups-and-Restore).
 - Review database, queue, source, storage, and PO-token provider health in Settings > Diagnostics.
@@ -120,8 +120,8 @@ For backup and restore procedures, use [Backups and Restore](Backups-and-Restore
 
 ## Roadmap
 
-There are no open items on this page. The previous list (Home history sorting, availability policies, download reasons, player-client override, PO-token provider, local staging, metadata locks, custom posters, source type selection, source library views, Channel Discovery, PostgreSQL deployment, and PostgreSQL in-app backups) shipped in [2026.9.14](https://github.com/TheBadFella/PinchYT/releases/tag/2026.9.14).
+There are no open items on this page. The previous list (Home history sorting, availability policies, download reasons, player-client override, PO-token provider, local staging, metadata locks, custom posters, source type selection, source library views, Channel Discovery, PostgreSQL deployment, and PostgreSQL in-app backups) shipped in [2026.9.14](https://github.com/TheBadFella/pinchflat-ngx/releases/tag/2026.9.14).
 
 Roadmap entries never implied a release date. New features should preserve existing behavior for current users unless a release note says otherwise.
 
-For shared behavior such as media profiles, naming templates, podcast feeds, SponsorBlock, retention, and custom scripts, use the [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki).
+For shared behavior such as media profiles, naming templates, podcast feeds, SponsorBlock, retention, and custom scripts, use the [Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki).

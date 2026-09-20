@@ -1,15 +1,15 @@
 # OIDC single sign-on
 
-PinchYT can require an OAuth2/OpenID Connect provider for the web interface. It discovers provider endpoints from the
+Pinchflat-ngx can require an OAuth2/OpenID Connect provider for the web interface. It discovers provider endpoints from the
 issuer's `/.well-known/openid-configuration` document and uses the authorization-code flow with PKCE, state, and nonce
 validation.
 
-## Register PinchYT
+## Register Pinchflat-ngx
 
 Create a confidential OAuth2/OpenID Connect application with:
 
 - **Flow:** authorization code
-- **Redirect URI:** `https://pinchyt.example.com/auth/oidc/callback`
+- **Redirect URI:** `https://pinchflat-ngx.example.com/auth/oidc/callback`
 - **Scopes:** `openid email profile`
 - **Client type:** confidential
 
@@ -19,47 +19,47 @@ including the scheme, host, port, and path prefix.
 Copy the client ID, client secret, and issuer URL. The issuer is the provider identifier whose discovery document is
 available at `<issuer>/.well-known/openid-configuration`; it is not necessarily the provider's home page.
 
-## Configure PinchYT
+## Configure Pinchflat-ngx
 
 Add the required values to the container:
 
 ```yaml
 environment:
-  OIDC_ISSUER: https://sso.example.com/application/o/pinchyt/
-  OIDC_CLIENT_ID: pinchyt
+  OIDC_ISSUER: https://sso.example.com/application/o/pinchflat-ngx/
+  OIDC_CLIENT_ID: pinchflat-ngx
   OIDC_CLIENT_SECRET: replace-with-your-client-secret
-  OIDC_REDIRECT_URI: https://pinchyt.example.com/auth/oidc/callback
+  OIDC_REDIRECT_URI: https://pinchflat-ngx.example.com/auth/oidc/callback
   OIDC_PROVIDER_NAME: Authentik
 ```
 
 Use your deployment's secret-management method for the client secret. Never commit the real value.
 
-Restart PinchYT and inspect the result:
+Restart Pinchflat-ngx and inspect the result:
 
 ```sh
 docker compose up -d
-docker compose logs --tail 100 pinchyt
+docker compose logs --tail 100 pinchflat-ngx
 ```
 
-PinchYT refuses to start when only some of `OIDC_ISSUER`, `OIDC_CLIENT_ID`, and `OIDC_CLIENT_SECRET` are set. Remove all
+Pinchflat-ngx refuses to start when only some of `OIDC_ISSUER`, `OIDC_CLIENT_ID`, and `OIDC_CLIENT_SECRET` are set. Remove all
 `OIDC_*` variables to disable OIDC.
 
 ## Authentik
 
 Create an **OAuth2/OpenID Provider** in Authentik and attach it to an application:
 
-1. Set the redirect URI to the exact PinchYT callback URL.
+1. Set the redirect URI to the exact Pinchflat-ngx callback URL.
 2. Select the authorization-code flow and a confidential client.
-3. Copy the provider's client ID and client secret into the PinchYT environment.
-4. Use the OpenID configuration issuer shown by Authentik as `OIDC_ISSUER`. For an application slug named `pinchyt`,
-   this is commonly `https://auth.example.com/application/o/pinchyt/`.
+3. Copy the provider's client ID and client secret into the Pinchflat-ngx environment.
+4. Use the OpenID configuration issuer shown by Authentik as `OIDC_ISSUER`. For an application slug named `pinchflat-ngx`,
+   this is commonly `https://auth.example.com/application/o/pinchflat-ngx/`.
 5. Keep `OIDC_CLIENT_AUTH_METHOD` at `client_secret_basic` unless the provider requires `client_secret_post`.
 
 Assign Authentik users or groups to the application, then test with a private browser window.
 
 ## Reverse proxies
 
-PinchYT derives the callback URL from the request unless `OIDC_REDIRECT_URI` is set. A fixed value is recommended in
+Pinchflat-ngx derives the callback URL from the request unless `OIDC_REDIRECT_URI` is set. A fixed value is recommended in
 production because it prevents proxy-header mistakes from producing the wrong callback.
 
 Forward the original scheme and host, allow WebSocket upgrades, and use HTTPS. For a redirect URI mismatch, compare the
@@ -70,7 +70,7 @@ provider's registered URI with `OIDC_REDIRECT_URI` character for character.
 - OIDC replaces Basic Auth for web-interface routes when enabled.
 - Feed endpoints retain Basic Auth and route tokens for podcast clients.
 - API endpoints and `/healthcheck` remain unauthenticated by design.
-- Signing out clears the local PinchYT session. It may not end the provider's browser session.
+- Signing out clears the local Pinchflat-ngx session. It may not end the provider's browser session.
 
 ## Optional settings
 

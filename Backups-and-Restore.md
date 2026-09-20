@@ -12,9 +12,9 @@ the PostgreSQL volume. Back up both.
 For a simple filesystem backup, stop the container before copying `config`:
 
 ```sh
-docker compose stop pinchyt
+docker compose stop pinchflat-ngx
 cp -a ./config ./config-backup-YYYY-MM-DD
-docker compose start pinchyt
+docker compose start pinchflat-ngx
 ```
 
 Adjust the service name and paths to match your Compose file. Backup software may use an atomic filesystem or volume
@@ -31,7 +31,7 @@ shows that section as unavailable.
 2. Set **Backups to Keep** (1–100, default 7) and save if you change it.
 3. Click **Create and Download Backup**.
 
-Credentials come from the running app's `DATABASE_URL`. PinchYT passes them to `pg_dump` through PostgreSQL's `PG*`
+Credentials come from the running app's `DATABASE_URL`. Pinchflat-ngx passes them to `pg_dump` through PostgreSQL's `PG*`
 environment variables, never as command-line arguments or rendered UI text.
 
 Completed dumps are stored under `/config/extras/backups` unless `POSTGRES_BACKUP_PATH` points somewhere else. Keep that
@@ -40,24 +40,24 @@ partial files are cleaned up before a later backup. After a successful dump, old
 count are deleted.
 
 Filenames use a UTC timestamp through microsecond precision:
-`pinchyt-postgres-YYYYMMDD-HHMMSS-ffffff-<id>.dump`.
+`pinchflat-ngx-postgres-YYYYMMDD-HHMMSS-ffffff-<id>.dump`.
 
 These dumps are PostgreSQL database state only. They do not include downloaded media, `/config` secrets other than the
-dump files themselves, or the PostgreSQL server volume. PinchYT does not restore a dump automatically and does not
+dump files themselves, or the PostgreSQL server volume. Pinchflat-ngx does not restore a dump automatically and does not
 convert SQLite to PostgreSQL.
 
 ## Restore a PostgreSQL dump
 
-1. Stop PinchYT.
-2. Provision a compatible PostgreSQL 18 database that is not in use by a running PinchYT instance.
+1. Stop Pinchflat-ngx.
+2. Provision a compatible PostgreSQL 18 database that is not in use by a running Pinchflat-ngx instance.
 3. Restore with matching `PG*` connection environment (or a protected `.pgpass` file):
 
 ```sh
 pg_restore --clean --if-exists --no-owner --no-privileges \
-  --dbname="$PGDATABASE" /config/extras/backups/pinchyt-postgres-YYYYMMDD-HHMMSS-ffffff-<id>.dump
+  --dbname="$PGDATABASE" /config/extras/backups/pinchflat-ngx-postgres-YYYYMMDD-HHMMSS-ffffff-<id>.dump
 ```
 
-Review the target before using `--clean`. Start PinchYT afterward so its normal migration check can run. Restore
+Review the target before using `--clean`. Start Pinchflat-ngx afterward so its normal migration check can run. Restore
 downloaded media separately from your media backup.
 
 ## Restore a SQLite config backup
@@ -66,7 +66,7 @@ downloaded media separately from your media backup.
 2. Move the current config directory aside instead of overwriting it.
 3. Restore the complete backup to the path mounted at `/config`.
 4. Confirm its ownership and permissions.
-5. Start the same PinchYT image version that created the backup.
+5. Start the same Pinchflat-ngx image version that created the backup.
 6. Run `docker compose up -d` and inspect container health and logs.
 
 Verify several sources, media paths, Settings, and **Settings > Diagnostics** before deleting the old config directory.

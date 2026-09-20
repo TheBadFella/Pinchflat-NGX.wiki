@@ -1,4 +1,4 @@
-**PinchYT**
+**Pinchflat-ngx**
 
 - [Documentation home](Home)
 - [Installation](Installation)
@@ -7,10 +7,10 @@
 - [Upgrading and rollback](Upgrading-and-Rollback)
 - [Backups and restore](Backups-and-Restore)
 - [Diagnostics](Diagnostics)
-- [PinchYT features](PinchYT-Features)
+- [Pinchflat-ngx features](Pinchflat-ngx-Features)
 - [Channel Discovery](Channel-Discovery)
 
 ---
 
-- [PinchYT repository](https://github.com/TheBadFella/PinchYT)
-- [Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki)
+- [Pinchflat-ngx repository](https://github.com/TheBadFella/pinchflat-ngx)
+- [Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki)
