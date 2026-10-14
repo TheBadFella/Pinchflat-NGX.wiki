@@ -2,6 +2,8 @@
 
 - [Documentation home](Home)
 - [Installation](Installation)
+- [Migrating from Pinchflat](Migrating-from-Pinchflat)
+- [Backing up config before migration](Backing-up-config-before-migration)
 - [Environment variables](Environment-Variables)
 - [OIDC single sign-on](OIDC-Single-Sign-On)
 - [Upgrading and rollback](Upgrading-and-Rollback)

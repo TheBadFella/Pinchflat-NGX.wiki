@@ -33,3 +33,7 @@ previous image and the config backup created immediately before the upgrade.
 
 Downloaded media normally does not need to be rolled back, but its paths must remain consistent with the restored
 database.
+
+## Moving from upstream Pinchflat
+
+For an existing upstream installation, follow [Migrating from Pinchflat](Migrating-from-Pinchflat). An optional [config backup and rollback guide](Backing-up-config-before-migration) is available separately.

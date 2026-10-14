@@ -137,3 +137,7 @@ The reverse proxy must support WebSocket connections for live interface updates.
 session cookies cross an untrusted network.
 
 See [Environment variables](Environment-Variables) for the remaining deployment controls.
+
+## Moving from upstream Pinchflat
+
+For an existing upstream installation, follow [Migrating from Pinchflat](Migrating-from-Pinchflat). An optional [config backup and rollback guide](Backing-up-config-before-migration) is available separately.
