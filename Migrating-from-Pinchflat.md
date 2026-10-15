@@ -78,8 +78,6 @@ Optional: rename the host folder (e.g. `./pinchflat-config` → `./pinchflat-ngx
 
 ## First start: migration welcome screen
 
-> **Upcoming update:** The review screen shown below is part of the migration update tracked in [PR #86](https://github.com/TheBadFella/Pinchflat-NGX/pull/86). The current image may open the dashboard directly.
-
 When a legacy Pinchflat installation is detected, NGX shows a **migration welcome** screen and holds background operations while you review the library. New installations and installations already migrated to NGX do not need this review again.
 
 ![Welcome screen with file verification in progress and background operations held](https://raw.githubusercontent.com/wiki/TheBadFella/Pinchflat-NGX/assets/migration/02-migration-welcome.jpg)
