@@ -28,11 +28,9 @@ The transfer correction includes current sharing and completed legacy-review rec
 
 Management API clients need the existing Basic Auth credentials when Basic Auth or OIDC is configured. OIDC browser cookies alone do not authorize management API calls. Read the compatibility notes in #135 before upgrading.
 
-## In development
-
 ### Basic Google Takeout CSV import
 
-Basic CSV support is being implemented and validated locally. It has not been merged or released.
+Basic CSV support is merged in [#146](https://github.com/TheBadFella/Pinchflat-NGX/pull/146), awaiting release.
 
 - Extend the existing source-import page with Google Takeout `subscriptions.csv` support. Text URL lists remain supported.
 - Preview channel names, duplicate entries, existing channels, and rejected rows before confirmation. Preview does not contact YouTube.
@@ -54,7 +52,7 @@ These are proposals, not promises for the next release. Reconsider them when a c
 
 | Proposal | Reason to defer and condition for reconsideration |
 | --- | --- |
-| CSV import extensions | Basic Takeout support is in local development above. Larger exports, durable recovery, selective retry and wider format support remain pending; extend the existing workflow rather than adding a second import subsystem. |
+| CSV import extensions | Basic Takeout support is merged in #146 above. Larger exports, durable recovery, selective retry and wider format support remain pending; extend the existing workflow rather than adding a second import subsystem. |
 | Channel event notifications (WebSub) | Adds webhook/sidecar operation and channel state. Reconsider if measured polling delays or provider load justify it. |
 | Transfer support for future feature tables | Current-schema transfer is corrected in #135. Add transfer coverage alongside any future schema change, rather than implementing speculative tables now. |
 | Dynamic announcements banner | Adds a fetched feed, cache, retention rules and UI without an established user need. Release notes remain available on GitHub. |
