@@ -30,6 +30,12 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 3. Retry failed rows without repeating the full import, plus downloadable failure reports.
 4. Localized headers, other formats/encodings and column mapping when real files establish a need. Per-row profiles and cookie-based subscription discovery are outside the basic version.
 
+## Tracked enhancements
+
+Tracked requests prioritized for upcoming work:
+
+- **Separate output path template for Shorts** ([#152](https://github.com/TheBadFella/Pinchflat-NGX/issues/152)): Add an optional `output_path_template_shorts` setting to media profiles and sources so Shorts can route to distinct directories (such as `Specials/` or a separate folder) without requiring two separate sources for the same channel. Falls back to the main template when unset.
+
 ## Deferred proposals
 
 These are proposals, not promises for the next release. Reconsider them when a concrete user need justifies their ongoing cost.
