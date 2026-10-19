@@ -1,5 +1,7 @@
 # OIDC single sign-on
 
+Applies to **2026.10.19**. OIDC protects browser sessions; management API clients use the separate Basic Auth behavior described below.
+
 Pinchflat-ngx can require an OAuth2/OpenID Connect provider for the web interface. It discovers provider endpoints from the
 issuer's `/.well-known/openid-configuration` document and uses the authorization-code flow with PKCE, state, and nonce
 validation.
@@ -69,8 +71,11 @@ provider's registered URI with `OIDC_REDIRECT_URI` character for character.
 
 - OIDC replaces Basic Auth for web-interface routes when enabled.
 - Feed endpoints retain Basic Auth and route tokens for podcast clients.
-- API endpoints and `/healthcheck` remain unauthenticated by design.
+- Management API reads and writes require `BASIC_AUTH_USERNAME` and `BASIC_AUTH_PASSWORD` when OIDC is enabled. Configure both for API clients even if browser users only sign in through OIDC; an OIDC browser session does not authorize these calls.
+- `/healthcheck` and `/api/spec` remain public. Scoped sharing has its own Bearer-token authorization.
 - Signing out clears the local Pinchflat-ngx session. It may not end the provider's browser session.
+
+See [management API access](API-access) for examples and [sharing and bookmarklets](Sharing-and-bookmarklets) for limited video-intake tokens. Basic Auth credentials for API clients do not replace OIDC browser login while OIDC is enabled.
 
 ## Optional settings
 

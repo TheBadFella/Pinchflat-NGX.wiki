@@ -1,7 +1,8 @@
 # Pinchflat-ngx documentation
 
-Pinchflat-ngx is a self-hosted YouTube media manager built on [Pinchflat](https://github.com/kieraneglin/pinchflat). This wiki
-covers installing, configuring, and operating Pinchflat-ngx, with an emphasis on behavior added or changed by this fork.
+Pinchflat-ngx is a self-hosted YouTube media manager built on [Pinchflat](https://github.com/kieraneglin/pinchflat). This wiki covers the released application's features, setup and day-to-day operation.
+
+**Using 2026.10.19?** Start with the [feature guides](Pinchflat-ngx-Features), or read [what changed in the release](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.10.19). Guides identify their applicable release; older versions can have different controls or behavior.
 
 ## Start here
 
@@ -11,25 +12,40 @@ covers installing, configuring, and operating Pinchflat-ngx, with an emphasis on
 - [Upgrade or roll back](Upgrading-and-Rollback)
 - [Back up and restore](Backups-and-Restore)
 
+## Use the app
+
+- [Browse YouTube and add videos or sources](Browse-and-URL-intake)
+- [Import subscriptions from CSV or a URL list](Import-subscriptions)
+- [Manage sources in bulk](Bulk-source-management)
+- [Check Latest across all sources](Latest-across-sources)
+- [Understand retention, cutoffs and deletion protection](Retention-and-protection)
+- [Recover failed downloads and replace media safely](Download-recovery)
+- [Share video URLs with bookmarklets and tokens](Sharing-and-bookmarklets)
+- [Refresh Plex, Jellyfin and Emby](Media-server-refresh)
+- [Configure notifications](Notifications)
+- [Find every feature guide](Pinchflat-ngx-Features)
+
 ## Migrate and move data
 
 - [Migrating from Pinchflat](Migrating-from-Pinchflat)
 - [Backing up config before migration](Backing-up-config-before-migration)
 - [SQLite to PostgreSQL migration](SQLite-to-PostgreSQL-migration)
-- [Import existing downloads](Import-existing-downloads)
+- [Import existing downloaded files](Import-existing-downloads)
 
-## Learn what is different
+Subscription import adds sources; existing-download import registers files already on disk. Neither replaces a database migration.
 
-- [Roadmap](Roadmap)
-- [Features added by Pinchflat-ngx](Pinchflat-ngx-Features)
-- [Channel Discovery](Channel-Discovery)
-- [YouTube show URLs](YouTube-show-URLs)
+## Operate and troubleshoot
+
 - [Run diagnostics](Diagnostics)
-- [Indexing health](Indexing-health)
-- [Database query timeout](Database-timeout)
+- [Authenticate management API clients](API-access)
+- [Understand indexing health](Indexing-health)
+- [Configure database query timeout](Database-timeout)
+- [Review the roadmap](Roadmap)
 
-Pinchflat-ngx retains Pinchflat's core data model and most download behavior. Use the
-[Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki) for shared topics such as media profiles, naming
-templates, podcast feeds, retention, SponsorBlock, and custom scripts.
+For behavior shared unchanged with Pinchflat, use the [upstream wiki](https://github.com/kieraneglin/pinchflat/wiki). If an NGX screen or setting differs, follow this wiki.
 
-If a Pinchflat-ngx screen or setting differs from an upstream guide, follow this wiki.
+## Keeping these guides current
+
+When changing a feature, update its existing task guide and any affected configuration reference before releasing it. Link the guide from the release note beside the change, retaining PR links and contributor credits. Update the Features directory and sidebar only when a new workflow needs a guide, and reconcile the roadmap after publication.
+
+Check instructions against the released tag, name the applicable version, and document steps, expected results, limits, effects on files/jobs and recovery. Keep variable definitions in Environment variables and link to them from tutorials. User documentation lives here; do not maintain duplicate manuals in the application repository.

@@ -18,6 +18,18 @@ Diagnostics** after the container becomes healthy.
 
 Do not interrupt the container while startup migrations are running.
 
+When upgrading to **2026.10.19**, review [API authentication](API-access) if you use an API client, especially with OIDC. General management API requests require configured Basic Auth credentials on authenticated deployments. Also review [retention and protection](Retention-and-protection): clearer guidance does not change the existing cutoff-cleanup rule.
+
+Read the [feature guides](Pinchflat-ngx-Features) for the released controls rather than using a PR description as a permanent manual.
+
+## Stable and development images
+
+Stable SQLite images use `latest` or a date tag such as `2026.10.19`; PostgreSQL uses `latest-postgres` or `2026.10.19-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
+
+Development images publish through a separate workflow without moving stable tags. Development builds show a **Dev** indicator with commit information; Diagnostics also shows the build SHA. A development image is not a published stable release. Use the exact tag supplied for a test, preserve a coherent backup, and check its build identity before reporting results.
+
+These pages describe published releases. A guide's version notice does not promise that every intermediate development build contains the same behavior.
+
 PostgreSQL deployments must keep the server major version aligned with the image. Current Pinchflat-ngx PostgreSQL images
 expect PostgreSQL 18. Rolling back the app image does not downgrade the PostgreSQL data directory.
 

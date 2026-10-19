@@ -1,12 +1,28 @@
 **Pinchflat-ngx**
 
 - [Documentation home](Home)
+- [Feature guides](Pinchflat-ngx-Features)
 - [Roadmap](Roadmap)
+
+**Use the app**
+
+- [Browse and add videos](Browse-and-URL-intake)
+- [Import subscriptions](Import-subscriptions)
+- [Manage sources in bulk](Bulk-source-management)
+- [Latest across sources](Latest-across-sources)
+- [Retention and protection](Retention-and-protection)
+- [Download recovery](Download-recovery)
+- [Sharing and bookmarklets](Sharing-and-bookmarklets)
+- [Media-server refresh](Media-server-refresh)
+- [Notifications](Notifications)
+- [Channel Discovery](Channel-Discovery)
+
+**Configure and operate**
+
+- [Source settings](Source-settings)
+- [Download settings](Download-settings)
+- [API access](API-access)
 - [Installation](Installation)
-- [Migrating from Pinchflat](Migrating-from-Pinchflat)
-- [Backing up config before migration](Backing-up-config-before-migration)
-- [SQLite to PostgreSQL migration](SQLite-to-PostgreSQL-migration)
-- [Import existing downloads](Import-existing-downloads)
 - [Environment variables](Environment-Variables)
 - [OIDC single sign-on](OIDC-Single-Sign-On)
 - [Upgrading and rollback](Upgrading-and-Rollback)
@@ -15,10 +31,15 @@
 - [Database timeout](Database-timeout)
 - [Indexing health](Indexing-health)
 - [YouTube show URLs](YouTube-show-URLs)
-- [Pinchflat-ngx features](Pinchflat-ngx-Features)
-- [Channel Discovery](Channel-Discovery)
+
+**Migrate and import files**
+
+- [Migrating from Pinchflat](Migrating-from-Pinchflat)
+- [Backing up config before migration](Backing-up-config-before-migration)
+- [SQLite to PostgreSQL migration](SQLite-to-PostgreSQL-migration)
+- [Import existing downloads](Import-existing-downloads)
 
 ---
 
-- [Pinchflat-ngx repository](https://github.com/TheBadFella/pinchflat-ngx)
+- [Pinchflat-ngx repository](https://github.com/TheBadFella/Pinchflat-NGX)
 - [Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki)

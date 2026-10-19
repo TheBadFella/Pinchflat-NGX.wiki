@@ -1,4 +1,6 @@
-﻿# Move an existing SQLite library to PostgreSQL
+# Move an existing SQLite library to PostgreSQL
+
+Applies to **2026.10.19**, including the current-schema transfer corrections released in that version.
 
 SQLite remains supported. Switching images alone does not transfer your library. This optional flow copies data only after you click **Migrate to Postgres** in the configured PostgreSQL build.
 
@@ -25,7 +27,7 @@ Use your actual connection settings and keep them private. The database adapter 
 
 ## Transfer and review
 
-The PostgreSQL instance holds background processing and redirects library routes to `/postgres_migration`. Internal API calls return 503 while held. This protects the empty target and the copied library from downloads, retention and reconciliation before review.
+The PostgreSQL instance holds background processing and redirects library routes to `/postgres_migration`. Management API writes return 423 while migration review is pending; normal API authentication still applies. This protects the empty target and the copied library from downloads, retention and reconciliation before review. See [API access](API-access).
 
 Confirm that the old instance is stopped and coherent backups exist, then click **Migrate to Postgres**. The server:
 
@@ -33,6 +35,7 @@ Confirm that the old instance is stopped and coherent backups exist, then click 
 - Checks capacity for a new SQLite snapshot, creates a unique backup with `VACUUM INTO`, and retains it with restricted permissions. This includes committed WAL data rather than copying a live database file alone.
 - Locks the empty target, copies application tables in dependency order and preserves IDs, UUIDs, metadata, preferences, timestamps, file paths and source pause choices.
 - Converts SQLite booleans, JSON/arrays and timestamps to PostgreSQL types. PostgreSQL search triggers rebuild search vectors; explicit IDs are followed by sequence resets.
+- Includes current sharing tokens and completed legacy-review records, typed arrays and retired allocation history. Sequence changes roll back with a failed transfer.
 - Retains completed job history. Interrupted executing jobs become retryable, lose old node ownership and regain one attempt. No media files are moved or downloaded by the transfer.
 - Compares every copied field and row count before committing the library and its review record together.
 

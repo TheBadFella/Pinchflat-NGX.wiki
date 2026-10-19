@@ -14,6 +14,8 @@ Remove client secrets, cookies, tokens, local paths, and private media details b
 
 ## Queue controls
 
+For item-level failure explanations, actual queue states, Retry Now/Force Retry and replacement safety, start with [download recovery](Download-recovery). For deletion after a cutoff or retention expiry, use [retention and protection](Retention-and-protection).
+
 The queue diagnostics page can reset or cancel individual jobs and clear discarded queues. Read the job's error before
 changing it: repeated authentication, rate-limit, or filesystem errors usually need their root cause fixed first.
 
@@ -31,6 +33,8 @@ and yt-dlp arguments stay unchanged. When a URL is set, use **Test Provider** to
 endpoint. The UI never displays tokens.
 
 ## Getting help
+
+For connection tests and scan behavior on Plex, Jellyfin and Emby, see [media-server refresh](Media-server-refresh). For management API 401 responses, see [API access](API-access).
 
 Use the repository's [bug report form](https://github.com/TheBadFella/pinchflat-ngx/issues/new?template=bug_report.md) for
 Pinchflat-ngx-specific regressions. Use the [Upstream Pinchflat wiki](https://github.com/kieraneglin/pinchflat/wiki) for behavior
