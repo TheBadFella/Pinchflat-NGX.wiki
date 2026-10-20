@@ -37,3 +37,28 @@ With staging unset, initial downloads write directly to the media library. Repla
 - [Retention and protection](Retention-and-protection) for independent cutoff and age-based cleanup.
 - [Notifications](Notifications) for Apprise and optional video titles.
 - [All feature guides](Pinchflat-ngx-Features).
+
+## Separate output paths for YouTube Shorts
+
+Merged in [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153); scheduled for **2026.10.20**, not included in 2026.10.19.
+
+On a Media Profile, set **Shorts output path template (optional)** to place Shorts separately, for example `/{{ source_custom_name }}/Shorts/{{ title }} [{{ id }}].{{ ext }}`. Non-blank templates must end with `.{{ ext }}` (the existing yt-dlp `%(ext)s` syntax is also accepted).
+
+For a Short, Pinchflat-ngx uses the source's **Shorts output path template override (optional)** first, then the Media Profile's Shorts template. If both are blank, it uses the source's primary output template override or the profile's primary template. Items not marked as Shorts keep their primary template. The source folder still prefixes the selected path.
+
+Changing a template affects future downloads and path predictions. Saving it does not move existing downloads; use reconciliation to preview the proposed moves before applying them. A later forced re-download or automatic quality upgrade also uses the new template. After a successful replacement, the existing cleanup removes the old file, so existing downloads can change directories without a reconciliation run.
+
+Channel posters and NFO files continue using the primary series root.
+
+Channel indexing uses the selected tab to identify Shorts, regular videos and streams. Mixed playlists and fast indexing retain the existing URL and duration/aspect-ratio detection; short vertical regular videos can still be misclassified and follow the Shorts path. Downloads retain the indexed content type used to select their output path; later indexing can revise the classification. Channel-tab classification also drives the existing Shorts include/exclude rules, even when the new template fields are blank.
+
+Channel tabs keep compact metadata and need no extra path-rendering process. Mixed playlists and fast indexing render each Short's predicted path once from fetched metadata, using the profile's quality/audio options and without another YouTube request. The streaming reader leaves that prediction empty until final processing.
+
+Mixed sources with different Shorts templates still collect full metadata so arbitrary yt-dlp template fields work; channel tabs keep the original compact output. If that local render fails, the prediction is left empty and logged; the download still selects its template from the item's content type.
+
+## Related guides
+
+- [Source settings](Source-settings) for locks, posters, player clients and availability.
+- [Retention and protection](Retention-and-protection) for independent cutoff and age-based cleanup.
+- [Notifications](Notifications) for Apprise and optional video titles.
+- [All feature guides](Pinchflat-ngx-Features).

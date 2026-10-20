@@ -66,3 +66,21 @@ Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skip
 Use [bulk source management](Bulk-source-management) for page-scoped Pause/Resume, profile assignment and reviewed cutoff updates. These actions do not rewrite existing media files.
 
 [All feature guides](Pinchflat-ngx-Features)
+
+## Shorts output template override
+
+Merged in [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153); scheduled for **2026.10.20**, not included in 2026.10.19.
+
+In the source's Advanced settings, set **Shorts output path template override (optional)** to choose a dedicated path for that source's YouTube Shorts. Leave it blank to inherit the Media Profile's Shorts template. If neither Shorts field is set, Shorts use the primary source override or profile template. See [download settings](Download-settings#separate-output-paths-for-youtube-shorts) for an example, path precedence and existing-file behavior. Saving does not move files, but later re-downloads and quality upgrades can relocate them and remove their old copies after successful replacement.
+
+## Video names and output paths
+
+Merged in [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155); scheduled for **2026.10.20**, not included in 2026.10.19.
+
+Single-video intake initially creates a generated name. Indexing replaces an unchanged, unlocked generated name with the video title before queueing the first download, even with source artwork disabled. This uses metadata already fetched during indexing. Re-indexing can also resolve an existing unchanged placeholder.
+
+Locks and edits committed during a fetch are preserved. Ordinary unlocked standalone-video names can still follow later metadata refreshes; lock a custom name to keep it fixed. Missing metadata leaves the generated name in place.
+
+Source names used in paths are literal filename components: directory separators, reserved characters and controls become underscores, and template expressions inside names are not evaluated. Put folder nesting and expressions in the output path template. Templates escaping the media root are rejected.
+
+Saving settings does not move existing downloads. Future downloads use the resolved name and selected output template; a later re-download or quality upgrade can relocate a file after a successful replacement. See [download recovery](Download-recovery#replace-a-downloaded-file-safely).

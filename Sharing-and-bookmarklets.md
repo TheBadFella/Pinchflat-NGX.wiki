@@ -54,3 +54,15 @@ Choose **Revoke** beside the token and confirm. New requests are rejected; alrea
 Scoped tokens do not authorize general management API calls. See [API access](API-access) for Basic Auth and OIDC behavior.
 
 [All feature guides](Pinchflat-ngx-Features)
+
+## Video names and output paths
+
+Merged in [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155); scheduled for **2026.10.20**, not included in 2026.10.19.
+
+Single-video intake initially creates a generated name. Indexing replaces an unchanged, unlocked generated name with the video title before queueing the first download, even with source artwork disabled. This uses metadata already fetched during indexing. Re-indexing can also resolve an existing unchanged placeholder.
+
+Locks and edits committed during a fetch are preserved. Ordinary unlocked standalone-video names can still follow later metadata refreshes; lock a custom name to keep it fixed. Missing metadata leaves the generated name in place.
+
+Source names used in paths are literal filename components: directory separators, reserved characters and controls become underscores, and template expressions inside names are not evaluated. Put folder nesting and expressions in the output path template. Templates escaping the media root are rejected.
+
+Saving settings does not move existing downloads. Future downloads use the resolved name and selected output template; a later re-download or quality upgrade can relocate a file after a successful replacement. See [download recovery](Download-recovery#replace-a-downloaded-file-safely).
