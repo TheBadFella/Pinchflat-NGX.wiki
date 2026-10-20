@@ -1,6 +1,6 @@
 # Roadmap
 
-Reconciled on **19 October 2026** against release [2026.10.19](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.10.19), commit `602536ef3b3d41489658e01748d33122cf65a3b3`. A merge into `master` alone does not establish that a release or container image has been published.
+Reconciled on **20 October 2026** against release [2026.10.20](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.10.20), commit `108906e6d2f59ba025c69bac71a66df3999c719d`. A merge into `master` alone does not establish that a release or container image has been published.
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
 
@@ -20,6 +20,8 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 | Optional notification titles                                              | 2026.10.19, [#140](https://github.com/TheBadFella/Pinchflat-NGX/pull/140). [Notifications](Notifications).                                                                                                                                                     |
 | Separate development images and build identification                      | 2026.10.19, [#138](https://github.com/TheBadFella/Pinchflat-NGX/pull/138), [#144](https://github.com/TheBadFella/Pinchflat-NGX/pull/144). [Upgrading and rollback](Upgrading-and-Rollback#stable-and-development-images).                                      |
 | SQLite-to-PostgreSQL transfer                                             | Core flow in 2026.10.15 via [#87](https://github.com/TheBadFella/Pinchflat-NGX/pull/87); current-schema corrections in 2026.10.19 via [#135](https://github.com/TheBadFella/Pinchflat-NGX/pull/135). [Migration guide](SQLite-to-PostgreSQL-migration).        |
+| Separate Shorts output paths | 2026.10.20, [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153). [Download settings](Download-settings#separate-output-paths-for-youtube-shorts). |
+| Shared-video titles and safe output paths | 2026.10.20, [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155). [Sharing guide](Sharing-and-bookmarklets#video-names-and-output-paths). |
 
 ## Subscription import extensions
 
@@ -29,13 +31,6 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 2. Durable background processing, saved progress and recovery after navigation/restart, with idempotent retries and cancellation.
 3. Retry failed rows without repeating the full import, plus downloadable failure reports.
 4. Localized headers, other formats/encodings and column mapping when real files establish a need. Per-row profiles and cookie-based subscription discovery are outside the basic version.
-
-## Merged, awaiting release
-
-Scheduled for **2026.10.20** after release-candidate validation:
-
-- Separate Shorts output templates, [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153). [Download settings](Download-settings#separate-output-paths-for-youtube-shorts).
-- Shared-video source titles and safe output paths, [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155). [Sharing guide](Sharing-and-bookmarklets#video-names-and-output-paths).
 
 ## Deferred proposals
 

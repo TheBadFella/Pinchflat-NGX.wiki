@@ -1,6 +1,6 @@
 # Configure sources
 
-Applies to **2026.10.19**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. Use Advanced editing mode for additional fields.
+Applies to **2026.10.20**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. Use Advanced editing mode for additional fields.
 
 For choosing new sources, see [Browse and URL intake](Browse-and-URL-intake) and [subscription import](Import-subscriptions). For date and deletion behavior, use [retention and protection](Retention-and-protection).
 
@@ -69,13 +69,13 @@ Use [bulk source management](Bulk-source-management) for page-scoped Pause/Resum
 
 ## Shorts output template override
 
-Merged in [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153); scheduled for **2026.10.20**, not included in 2026.10.19.
+Available in **2026.10.20** via [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153).
 
 In the source's Advanced settings, set **Shorts output path template override (optional)** to choose a dedicated path for that source's YouTube Shorts. Leave it blank to inherit the Media Profile's Shorts template. If neither Shorts field is set, Shorts use the primary source override or profile template. See [download settings](Download-settings#separate-output-paths-for-youtube-shorts) for an example, path precedence and existing-file behavior. Saving does not move files, but later re-downloads and quality upgrades can relocate them and remove their old copies after successful replacement.
 
 ## Video names and output paths
 
-Merged in [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155); scheduled for **2026.10.20**, not included in 2026.10.19.
+Available in **2026.10.20** via [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155).
 
 Single-video intake initially creates a generated name. Indexing replaces an unchanged, unlocked generated name with the video title before queueing the first download, even with source artwork disabled. This uses metadata already fetched during indexing. Re-indexing can also resolve an existing unchanged placeholder.
 

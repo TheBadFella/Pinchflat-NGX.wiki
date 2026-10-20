@@ -1,6 +1,6 @@
 # Configure download helpers and policies
 
-Applies to **2026.10.19**. Use this page to locate existing download settings; use [download recovery](Download-recovery) to troubleshoot a failed job.
+Applies to **2026.10.20**. Use this page to locate existing download settings; use [download recovery](Download-recovery) to troubleshoot a failed job.
 
 ## Choose the setting in the right place
 
@@ -40,7 +40,7 @@ With staging unset, initial downloads write directly to the media library. Repla
 
 ## Separate output paths for YouTube Shorts
 
-Merged in [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153); scheduled for **2026.10.20**, not included in 2026.10.19.
+Available in **2026.10.20** via [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153).
 
 On a Media Profile, set **Shorts output path template (optional)** to place Shorts separately, for example `/{{ source_custom_name }}/Shorts/{{ title }} [{{ id }}].{{ ext }}`. Non-blank templates must end with `.{{ ext }}` (the existing yt-dlp `%(ext)s` syntax is also accepted).
 

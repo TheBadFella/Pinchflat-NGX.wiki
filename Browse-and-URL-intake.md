@@ -1,6 +1,6 @@
 # Browse YouTube and add videos or sources
 
-Available in **2026.10.19**. Browse searches YouTube from Pinchflat-ngx and shows whether results are already present in your library.
+Available since **2026.10.19**. Browse searches YouTube from Pinchflat-ngx and shows whether results are already present in your library.
 
 ## Search and download a video
 
@@ -47,7 +47,7 @@ Browse is not a signed-in YouTube session. Authentication requirements still dep
 
 ## Video names and output paths
 
-Merged in [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155); scheduled for **2026.10.20**, not included in 2026.10.19.
+Available in **2026.10.20** via [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155).
 
 Single-video intake initially creates a generated name. Indexing replaces an unchanged, unlocked generated name with the video title before queueing the first download, even with source artwork disabled. This uses metadata already fetched during indexing. Re-indexing can also resolve an existing unchanged placeholder.
 

@@ -1,6 +1,6 @@
 # Share video URLs with bookmarklets and scoped tokens
 
-Available in **2026.10.19**. Bookmarklets open a video URL for review in your signed-in browser. Scoped share tokens let an external shortcut or tool submit a single video using one fixed media profile.
+Available since **2026.10.19**. Bookmarklets open a video URL for review in your signed-in browser. Scoped share tokens let an external shortcut or tool submit a single video using one fixed media profile.
 
 These are two separate flows: the bookmarklet does not need a share token, and the token API submits download work without an interactive review screen.
 
@@ -57,7 +57,7 @@ Scoped tokens do not authorize general management API calls. See [API access](AP
 
 ## Video names and output paths
 
-Merged in [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155); scheduled for **2026.10.20**, not included in 2026.10.19.
+Available in **2026.10.20** via [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155).
 
 Single-video intake initially creates a generated name. Indexing replaces an unchanged, unlocked generated name with the video title before queueing the first download, even with source artwork disabled. This uses metadata already fetched during indexing. Re-indexing can also resolve an existing unchanged placeholder.
 
