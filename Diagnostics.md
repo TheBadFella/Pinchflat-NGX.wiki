@@ -2,6 +2,21 @@
 
 Open **Settings > Diagnostics** to inspect the running Pinchflat-ngx instance.
 
+## Upcoming fixes (not released)
+
+Merged in [PR #159](https://github.com/TheBadFella/Pinchflat-NGX/pull/159)
+([commit b6bc6f9](https://github.com/TheBadFella/Pinchflat-NGX/commit/b6bc6f9e3d143c6c545c7f61decf5cd7dc1569e5)), not yet in a stable release.
+The change repairs the **Retryable** and **Discarded** tabs under
+**Failed Jobs**. In releases through `2026.10.20`, clicking **Discarded** may leave the Retryable
+content visible. Until the fix is released, use **Home > Job Queue** to inspect discarded jobs and
+open **Error Details**. The tab fix does not reset, retry or delete jobs.
+
+The same change removes the periodic 30-minute job recovery rule. Long-running indexing and
+download jobs can exceed that interval without failing; the old rule could requeue them while
+they were still running. Interrupted jobs are still recovered before the job runner starts on
+application restart. This does not retry previously discarded jobs automatically. Read their
+errors before using the existing reset/retry controls.
+
 ## Before reporting a problem
 
 1. Confirm that the container is healthy with `docker compose ps`.

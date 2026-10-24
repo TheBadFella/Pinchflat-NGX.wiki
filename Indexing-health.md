@@ -1,5 +1,27 @@
 # Indexing controls and health
 
+## Upcoming fixes (not released)
+
+Merged in [PR #159](https://github.com/TheBadFella/Pinchflat-NGX/pull/159)
+([commit b6bc6f9](https://github.com/TheBadFella/Pinchflat-NGX/commit/b6bc6f9e3d143c6c545c7f61decf5cd7dc1569e5)), not yet in a stable release.
+The change makes a full index fail when any channel tab has a
+real error, even if another tab succeeds. A channel simply lacking a Videos, Shorts or Streams
+tab is still supported when at least one tab succeeds. An incomplete run does not advance the
+source's last full-index timestamp or schedule its next recurring full scan; Oban retries the
+failed job. Media already discovered by the streaming indexer can remain saved or queued for
+download. Retrying reuses existing media records.
+
+In releases through `2026.10.20`, a successful tab can mask another tab's failure. A recent
+full-index timestamp or `indexing_completed` log entry therefore does not prove that every tab
+succeeded. Check warnings containing `Indexing failed for` as well.
+
+The change also removes time-based recovery of live jobs, as described in [Diagnostics](Diagnostics#upcoming-fixes-not-released).
+It does not reduce request sleeps, change worker limits or change cookie behavior. Longer request
+sleeps can make full indexing take hours. **At Capacity** means all worker slots are occupied;
+the attempt counter records executions, not progress through a channel.
+
+## Current indexing controls
+
 Fast Indexing disables the full-scan frequency picker because the backend uses a
 30-day full-refresh interval while checking recent uploads every ten minutes.
 Disabling Fast Indexing restores an editable full-scan frequency. Saving does not
