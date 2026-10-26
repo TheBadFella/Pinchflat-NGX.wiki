@@ -24,6 +24,12 @@ Do not treat a copy of only `pinchflat.db` taken from a running WAL-mode databas
 
 ## PostgreSQL in-app dumps
 
+### Upcoming on master
+
+After [the backup navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169), open **Config > Backups** (`/backups`) to create a PostgreSQL dump or download a completed one. The former `/settings/backups/...` download links remain compatible. **Settings > PostgreSQL Backups** bookmarks lead to the standalone page. On SQLite, this page explains why PostgreSQL dumps are unavailable; use the consistent filesystem backup above instead. Backup contents, retention and restore requirements are unchanged.
+
+The following Settings instructions describe the released interface until this change is included in a release.
+
 The PostgreSQL image can create custom-format `pg_dump` backups from **Settings > PostgreSQL Backups**. The SQLite image
 shows that section as unavailable.
 
