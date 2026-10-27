@@ -57,6 +57,8 @@ Some clients cannot be combined with cookies. The form warns when **Web Creator*
 
 ## Source library views
 
+**Upcoming on master:** [the source Videos view](https://github.com/TheBadFella/Pinchflat-NGX/pull/171) adds **Videos** as the second tab on a source page while keeping **Source** as the default tab. It lists that source's downloaded videos using the existing media records, without creating duplicate files or records. Choose **List** or **Grid** within Videos. Other tabs keep their existing list layout. Switching views does not trigger downloads or move files; old `tab=downloaded` links open Videos.
+
 On **Sources**, use **Table** or **Poster grid**. Filters, sort, and pagination stay shared. The grid choice is for the current page session; a full reload returns to the table.
 
 Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skipped. Media lists on that page are grouped by upload year. The newest year starts expanded.

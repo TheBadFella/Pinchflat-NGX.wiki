@@ -11,6 +11,12 @@ Applies to **2026.10.19**, which adds optional video titles to new-media notific
 
 The test sends a generic test message. It does not perform indexing or demonstrate a real new-media title notification. Treat the destination URL as a secret when it contains a webhook/token, and keep it out of screenshots and shared logs.
 
+## Upcoming Discord formatting
+
+[The notification presentation update](https://github.com/TheBadFella/Pinchflat-NGX/pull/171) formats new-media messages with readable bullet lists and requests embed formatting for Discord webhook destinations through Apprise. An explicit `format` option in the destination is preserved; `format=text` retains ordinary Discord message content. New-media counts/titles, low-disk alerts, cookie-health alerts and the Settings test continue to use their existing notification triggers; this change does not enable additional alerts or change their frequency. Non-Discord providers keep plain-text input and literal titles and links.
+
+Use **Send Test** and check Discord itself after saving a destination. Successful queueing or a local test is not proof of delivery. Keep webhook URLs private. Watch-window change alerts belong to the separate, still-open [issue #162](https://github.com/TheBadFella/Pinchflat-NGX/issues/162) work.
+
 ## Include video titles
 
 1. Enable **Include video titles** under Notification Settings.
