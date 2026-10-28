@@ -26,6 +26,16 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
 
+## Watch Later
+
+**Upcoming in the next release:** [PR #174](https://github.com/TheBadFella/Pinchflat-NGX/pull/174) is merged into master. These changes are not yet in the stable release.
+
+On **Sources > New Source**, choose **Automatic** or **Playlist** and enter `https://www.youtube.com/playlist?list=WL`. Upload fresh cookies from the YouTube account that owns the playlist and set **Cookie Behaviour** to **All Operations**. **When Needed** does not send cookies during the initial URL inspection.
+
+An empty playlist can be added when YouTube returns its details. If inspection fails, the URL field explains what to check. If refreshing cookies does not help, add a video to Watch Later and retry; YouTube may refuse to return details for an empty playlist.
+
+A new empty source has no video filename yet, so artwork and NFO placement that needs that path waits for a video. An existing source keeps its known series directory while empty.
+
 ## Metadata locks
 
 On **Edit Source**, name and description refresh from fetched metadata unless you lock the field. A locked field can still be edited and saved on that form; the lock only blocks automated refreshes. Unlocking does not immediately restore the last fetched value.
