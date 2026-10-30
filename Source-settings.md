@@ -71,6 +71,8 @@ Some clients cannot be combined with cookies. The form warns when **Web Creator*
 
 On **Sources**, use **Table** or **Poster grid**. Filters, sort, and pagination stay shared. The grid choice is for the current page session; a full reload returns to the table.
 
+**Upcoming (merged in [PR #175](https://github.com/TheBadFella/Pinchflat-NGX/pull/175), commit `d8eb133`, unreleased):** the Sources list separates **Channels & playlists** from **Individual videos**, with the same table and poster layouts in each tab. Existing single-video sources appear in Individual videos automatically. See [find individually added videos](Browse-and-URL-intake#find-individually-added-videos) for Paste URL downloads and videos that remain under an existing channel or playlist.
+
 Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skipped. Media lists on that page are grouped by upload year. The newest year starts expanded.
 
 ## Change several sources

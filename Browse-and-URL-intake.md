@@ -25,6 +25,16 @@ Resolve checks the URL and fetches metadata; it does not start the download. A `
 
 The Paste URL dialog accepts individual videos. It does not search playlists or subscribe to a pasted channel. A video URL containing playlist parameters is handled as that individual video. Use **Sources > New Source** for a channel or playlist URL, review its profile, cutoffs and download settings, then save. See [source settings](Source-settings#source-type).
 
+## Find individually added videos
+
+**Upcoming (merged in [PR #175](https://github.com/TheBadFella/Pinchflat-NGX/pull/175), commit `d8eb133`, unreleased):** Sources has separate **Channels & playlists** and **Individual videos** tabs. The published version still shows these sources in one list.
+
+Open **Sources > Individual videos** to find single-video sources, including videos added with Paste URL, Browse search results, bookmarklets or share tokens. This includes sources still preparing or waiting to download. Open a source to inspect its media and download state. The existing table and poster layouts, sorting, pagination and selection actions work within the selected tab.
+
+After Paste URL accepts a new video, choose **View in Individual videos** in the confirmation. If the video was already indexed under an existing source for the selected profile, **View video** opens that existing media page instead. Those videos stay with their channel or playlist and do not appear as separate individual-video sources.
+
+This groups sources by their existing type; it is not a history of which button submitted a download. Existing single-video sources appear automatically. No files are moved and no downloads are restarted by changing tabs.
+
 ## Subscribe to a channel from search
 
 1. Search under **Channels** and inspect the channel preview.
