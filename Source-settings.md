@@ -26,6 +26,8 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
 
+For upcoming support for Music and mobile hostnames, see [Music and mobile source URLs](Browse-and-URL-intake#music-and-mobile-source-urls), including the workaround for 2026.10.20.
+
 ## Watch Later
 
 **Upcoming in the next release:** [PR #174](https://github.com/TheBadFella/Pinchflat-NGX/pull/174) is merged into master. These changes are not yet in the stable release.

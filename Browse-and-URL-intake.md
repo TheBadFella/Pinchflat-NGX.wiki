@@ -35,6 +35,16 @@ After Paste URL accepts a new video, choose **View in Individual videos** in the
 
 This groups sources by their existing type; it is not a history of which button submitted a download. Existing single-video sources appear automatically. No files are moved and no downloads are restarted by changing tabs.
 
+## Music and mobile source URLs
+
+**Upcoming (merged in [PR #177](https://github.com/TheBadFella/Pinchflat-NGX/pull/177), commit `4a1bd10`, unreleased):** This change is not included in 2026.10.20. Source intake accepts `music.youtube.com` and `m.youtube.com` URLs in the source form and source API. These two hosts are changed to `www.youtube.com` before validation and inspection, and the canonical URL is saved. Existing channel, playlist and video path rules still apply; other YouTube subdomains are not added.
+
+For an album, use its `/playlist?list=...` URL and choose **Automatic** or **Playlist**. A `/watch?v=...&list=...` URL with **Automatic** creates a single-video source. Ordinary host conversion preserves the path, query parameters and fragment; [show URL conversion](YouTube-show-URLs) still discards tracking parameters when constructing its playlist URL.
+
+On 2026.10.20, use the equivalent `www.youtube.com` URL when creating a source. Paste URL already accepts Music and mobile video links; playlists belong in the source form. Existing Music sources can still be indexed and have unrelated settings edited. This update does not rewrite existing sources or move downloaded files. A changed source URL is inspected again, and the usual download settings apply.
+
+URL acceptance does not bypass private-playlist access, cookies or YouTube availability restrictions. Album and mix IDs are passed through unchanged; their contents still depend on yt-dlp and YouTube. See [download settings](Download-settings) and [download recovery](Download-recovery) if inspection or processing fails.
+
 ## Subscribe to a channel from search
 
 1. Search under **Channels** and inspect the channel preview.
