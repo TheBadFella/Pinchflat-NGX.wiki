@@ -25,6 +25,16 @@ Applies to **2026.10.20**. Use this page to locate existing download settings; u
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
 
+## Upcoming: preserve uploaded YouTube cookies
+
+The cookie isolation fix in [PR #180](https://github.com/TheBadFella/Pinchflat-NGX/pull/180), reported in [issue #178](https://github.com/TheBadFella/Pinchflat-NGX/issues/178), is merged but not yet released. It is not included in **2026.10.20**.
+
+Cookie-using indexing, metadata and download commands use a private temporary copy of the uploaded `cookies.txt` file. Changes yt-dlp makes to that copy are discarded when the command finishes, including failed commands. Concurrent jobs use separate copies. The authenticated cookie-health check also uses its temporary copy.
+
+If an earlier run removed login cookies from the shared file, upload fresh cookies in **Settings > Cookies** after upgrading, then retry the failed item. The fix preserves the uploaded file; it cannot restore cookies already lost or prevent YouTube from rejecting or expiring an account session. Keep the source's Cookie Behaviour enabled as needed. **When Needed** uses cookies for indexing and authentication-error recovery; **All Operations** also uses them for metadata and the initial download attempt.
+
+Cookie snapshots are deleted after use. These guarantees cover the shared file managed in Settings; a cookie path supplied through custom yt-dlp configuration remains under your control. Never attach cookie files or their values to an issue.
+
 ## Staging and worker configuration
 
 Environment variables override saved worker limits while set. Leave them unset when you want to control workers through Settings. See [Environment variables](Environment-Variables#worker-concurrency).
