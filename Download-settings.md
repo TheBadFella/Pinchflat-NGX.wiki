@@ -35,6 +35,14 @@ If an earlier run removed login cookies from the shared file, upload fresh cooki
 
 Cookie snapshots are deleted after use. These guarantees cover the shared file managed in Settings; a cookie path supplied through custom yt-dlp configuration remains under your control. Never attach cookie files or their values to an issue.
 
+## Upcoming: authenticated thumbnail recovery
+
+The thumbnail retry fix in [PR #184](https://github.com/TheBadFella/Pinchflat-NGX/pull/184) addresses [issue #183](https://github.com/TheBadFella/Pinchflat-NGX/issues/183). It is merged but not yet released and is not included in **2026.10.20**. That release can download age-restricted media with cookies, then fail to record completion because the separate internal thumbnail request runs without cookies. The changeset error handling already on `master` through [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) avoids the unhandled crash; thumbnail authentication recovery completes the remaining fix. Both parts will be in the next release.
+
+With **Cookie Behaviour > When Needed**, the internal thumbnail request still starts without cookies. An authentication error allows one retry with cookies when the selected player client supports them. **Disabled** never enables cookies, and **All Operations** uses them on the initial thumbnail request. An unsuccessful authenticated retry still leaves the download incomplete; valid cookies and access to the video are required. This internal thumbnail is fetched even when the media profile's downloadable artwork is disabled.
+
+After upgrading, retry the affected item and check that its download completes and the media is playable. Do not delete files already transferred into the library just to retry. On **2026.10.20**, **All Operations** can avoid the unauthenticated thumbnail request when the selected client supports cookies; switching this setting sends cookies on other supported operations too. See [download recovery](Download-recovery#fix-the-cause-then-retry).
+
 ## Staging and worker configuration
 
 Environment variables override saved worker limits while set. Leave them unset when you want to control workers through Settings. See [Environment variables](Environment-Variables#worker-concurrency).

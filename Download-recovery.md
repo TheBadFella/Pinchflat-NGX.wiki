@@ -25,6 +25,8 @@ Use **Retry Now** for a transient failure. **Force Retry** can attempt a permane
 
 Check the resulting queue state and, after completion, the media detail page and file playback. A queued response means work was accepted, not that the file is already downloaded. If a video's publication date falls before its source cutoff, review the dated warning and [protect it](Retention-and-protection#protect-a-video) before downloading when you want to keep it.
 
+For an age-restricted download that transferred its media file but failed while fetching its internal thumbnail, see [the upcoming thumbnail recovery fix and the 2026.10.20 workaround](Download-settings#upcoming-authenticated-thumbnail-recovery). The fixes are merged but unreleased. Update to the release containing them, then retry the affected item.
+
 ## Replace a downloaded file safely
 
 Forced replacements and automatic quality upgrades stage the new artifact while keeping the existing media file available. The old copy is replaced only after the new artifact is completed and transferred into place. Pausing or stopping a source also cancels its replacement downloads.
