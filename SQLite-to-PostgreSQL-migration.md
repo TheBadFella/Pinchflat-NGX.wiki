@@ -45,6 +45,16 @@ Refresh the page to see the outcome. Review table counts, downloaded-item count,
 
 Runtime queue pauses are not stored in the old SQLite database. The review screen therefore asks which queues should stay paused and defaults to keeping all of them paused. Source-level pause choices are copied. Choose the queues you want to keep paused, confirm the library, and **restart the PostgreSQL container** to apply those choices and restore normal startup tasks/plugins. Confirmation does not resume work in the current process.
 
+## Files larger than 2 GiB
+
+**Upcoming, not yet in a stable release:** [PR #182](https://github.com/TheBadFella/Pinchflat-NGX/pull/182) fixes [issue #181](https://github.com/TheBadFella/Pinchflat-NGX/issues/181) by widening PostgreSQL's recorded media size to 64 bits. Stable **2026.10.20** can fail a transfer or download completion when a file is larger than 2,147,483,647 bytes.
+
+Update the SQLite installation to the matching release before stopping it and starting the transfer. SQLite already stores 64-bit sizes; its existing media table and file paths are preserved. The PostgreSQL build widens its size column during normal startup migrations, before the transfer starts. This can hold a table lock while PostgreSQL rewrites the column, so allow the upgrade to finish.
+
+If a transfer failed because of a large size, keep the old instance stopped and retry after both builds have been updated. Failed transfers roll back the target rows and retain the source and backup snapshots. Do not delete or redownload the large media files to work around this error. A database rollback that would narrow an existing size outside the 32-bit range is refused.
+
+Transfer exceptions now log the exception type and, for server errors, the PostgreSQL error code. The review report still shows `transfer_failed`; inspect the container log for the cause. Exception messages and copied values are omitted because they can contain credentials.
+
 ## Errors and retry
 
 A failed copy rolls back the target application rows. The original database and unique snapshots remain available. Keep the old container stopped and fix the reported condition before retrying:
