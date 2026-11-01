@@ -81,6 +81,12 @@ Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skip
 
 Use [bulk source management](Bulk-source-management) for page-scoped Pause/Resume, profile assignment and reviewed cutoff updates. These actions do not rewrite existing media files.
 
+## Watch window override
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+Set **Watch window (days)** on a media profile to enable monitoring for new completed downloads. On a source, blank inherits the profile, `0` disables monitoring, and `1` to `365` overrides the profile. Existing downloads are not enrolled retroactively, and existing window dates do not change when you edit this setting. See [Watch downloaded videos](Watch-downloaded-videos) for checks, notifications and ending protection.
+
 [All feature guides](Pinchflat-ngx-Features)
 
 ## Shorts output template override

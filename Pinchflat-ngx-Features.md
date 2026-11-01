@@ -34,6 +34,10 @@ Find related channels from local metadata and subscriptions, then accept or dism
 | Understand cutoff deletion, retention days or per-video protection | [Retention, cutoffs and protection](Retention-and-protection) |
 | Configure cookies, yt-dlp, concurrency, staging or source policies | [Download settings](Download-settings)                        |
 
+## Upcoming download monitoring
+
+[Watch downloaded videos](Watch-downloaded-videos) covers opt-in duration/visibility checks, notifications and saved-original protection from [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173). This is not included in stable **2026.10.20**.
+
 ## Operations and access
 
 | I want to...                                              | Guide                                                |

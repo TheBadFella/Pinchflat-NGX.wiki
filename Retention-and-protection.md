@@ -60,4 +60,10 @@ Use [bulk source management](Bulk-source-management#preview-a-download-cutoff-ch
 
 For unexpected deletion, record the publication date, download time, source cutoff, retention days, protection state and cleanup log. Those values distinguish the two rules. See [download recovery](Download-recovery) and [backups and restore](Backups-and-Restore).
 
+## Watch protection and saved originals
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+An open watch window or an incident hold protects active media from automatic cutoff and age-based cleanup. Expiry stops checks without deleting a saved original or clearing an incident hold. Without a hold, the current file can follow normal cleanup rules after expiry. Manual **Prevent Automatic Deletion** remains independent. Deleting a watched media/source/profile record requires explicitly ending watch protection first; that confirmation permanently deletes any saved original and its archived sidecars, while retaining the current file. Download anything you want to keep before confirming. See [Watch downloaded videos](Watch-downloaded-videos).
+
 [All feature guides](Pinchflat-ngx-Features)

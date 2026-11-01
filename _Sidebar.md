@@ -10,6 +10,7 @@
 - [Import subscriptions](Import-subscriptions)
 - [Manage sources in bulk](Bulk-source-management)
 - [Latest across sources](Latest-across-sources)
+- [Watch downloaded videos (upcoming)](Watch-downloaded-videos)
 - [Retention and protection](Retention-and-protection)
 - [Download recovery](Download-recovery)
 - [Sharing and bookmarklets](Sharing-and-bookmarklets)

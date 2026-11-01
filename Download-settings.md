@@ -41,6 +41,12 @@ Environment variables override saved worker limits while set. Leave them unset w
 
 With staging unset, initial downloads write directly to the media library. Replacements of existing files are staged separately to keep the old file playable; see [replacement safety](Download-recovery#replace-a-downloaded-file-safely).
 
+## Watch newly downloaded videos
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+**Media Profiles > Edit > Watch window (days)** accepts `0` (disabled, the default) or `1` to `365`. Sources can inherit or override it. Watches start at the first completed local download, independently of publication date, retention and SponsorBlock. Suspected changes can block replacement, and the first completed original is preserved before an eligible replacement. See [Watch downloaded videos](Watch-downloaded-videos).
+
 ## Related guides
 
 - [Source settings](Source-settings) for locks, posters, player clients and availability.

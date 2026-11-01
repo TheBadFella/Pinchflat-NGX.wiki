@@ -15,7 +15,13 @@ The test sends a generic test message. It does not perform indexing or demonstra
 
 [The notification presentation update](https://github.com/TheBadFella/Pinchflat-NGX/pull/171) formats new-media messages with readable bullet lists and requests embed formatting for Discord webhook destinations through Apprise. An explicit `format` option in the destination is preserved; `format=text` retains ordinary Discord message content. New-media counts/titles, low-disk alerts, cookie-health alerts and the Settings test continue to use their existing notification triggers; this change does not enable additional alerts or change their frequency. Non-Discord providers keep plain-text input and literal titles and links.
 
-Use **Send Test** and check Discord itself after saving a destination. Successful queueing or a local test is not proof of delivery. Keep webhook URLs private. Watch-window change alerts belong to the separate, still-open [issue #162](https://github.com/TheBadFella/Pinchflat-NGX/issues/162) work.
+Use **Send Test** and check Discord itself after saving a destination. Successful queueing or a local test is not proof of delivery. Keep webhook URLs private. See the upcoming [watch-window alerts](#watch-window-alerts) below for the separate downloaded-video workflow.
+
+## Watch-window alerts
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+Confirmed duration/visibility transitions queue an Apprise notification with the video title, observed change and local media-page link. Configure **External Base URL** for reachable links. A watch must be enabled before a new download completes; existing downloads are not enrolled retroactively. Inconclusive observations do not prove deletion. Failed deliveries retry independently of downloads. A crash after provider acceptance but before acknowledgement can duplicate a message. See [Watch downloaded videos](Watch-downloaded-videos#understand-checks-and-notifications) for timing, detection limits and protection.
 
 ## Include video titles
 

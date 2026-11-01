@@ -38,4 +38,10 @@ During legacy or PostgreSQL migration review, management API writes are held wit
 
 Queue actions distinguish accepted work, duplicates and failures. A successful enqueue is not a completed download; batch operations can report partial failure with `503`. Read the returned outcomes and inspect [Diagnostics](Diagnostics) before retrying a whole batch. Use [download recovery](Download-recovery) for failed media.
 
+## Watch settings and deletion conflicts
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+Media profile/source inputs accept `watch_window_days` from `0` to `365`; a source `null` inherits its profile. `GET /api/media/{id}` includes a read-only `watch` object for enrolled items. Watch protection can reject destructive requests with HTTP `409`; ending protection is a separate browser confirmation, not authority supplied by `delete_files` or a force flag. See [Watch downloaded videos](Watch-downloaded-videos#api-and-verification-limits).
+
 [All feature guides](Pinchflat-ngx-Features)

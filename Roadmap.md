@@ -23,6 +23,10 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 | Separate Shorts output paths | 2026.10.20, [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153). [Download settings](Download-settings#separate-output-paths-for-youtube-shorts). |
 | Shared-video titles and safe output paths | 2026.10.20, [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155). [Sharing guide](Sharing-and-bookmarklets#video-names-and-output-paths). |
 
+## Upcoming: watch windows and saved originals
+
+[PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173), merged as [`76c8ccf`](https://github.com/TheBadFella/Pinchflat-NGX/commit/76c8ccf3b5a261f56d32fe444c74a0c18abc7804) on November 1, 2026, adds opt-in monitoring after a new download completes, confirmed-change notifications and saved-original protection. See [Watch downloaded videos](Watch-downloaded-videos). This feature is not yet in a stable release. Live YouTube changes, external Matrix delivery and ARM64 runtime verification remain outside the original PR test evidence.
+
 ## Subscription import extensions
 
 [Basic CSV import](Import-subscriptions) is released. It remains bounded to 100 entries and 100 KB, with one-at-a-time processing tied to the open page. These extensions remain pending:

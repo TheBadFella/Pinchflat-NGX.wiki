@@ -81,3 +81,9 @@ Verify several sources, media paths, Settings, and **Settings > Diagnostics** be
 
 Periodically restore into an isolated container with a different host port and copied or read-only media storage. Never
 point a restore test at the active config directory.
+
+## Include watched originals in backups
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+Watch records and events are database state; their archived media and associated files are under `<media_directory>/.pinchflat-originals/`. Back up the database, media volume including this directory, and config/extras together at a consistent recovery point. A PostgreSQL dump or SQLite database copy alone does not contain the archived bytes. Preserve archive paths, mounts and recovery files when restoring. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery).

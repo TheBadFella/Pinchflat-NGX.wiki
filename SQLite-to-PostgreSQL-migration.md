@@ -68,3 +68,9 @@ Backup filesystem capacity is checked locally. Capacity on a remote PostgreSQL s
 Before normal PostgreSQL processing resumes, you can stop the new container and restore the coherent config/download backup to a separate directory, then start the matching SQLite image with that restored pair. Keep the migrated state separately for investigation.
 
 After new work runs in PostgreSQL, the retained SQLite snapshot does not contain those changes. Switching back is not a reverse synchronization; restore a coherent database and filesystem pair that represents the same point in time. Never run both instances against the same downloads mount.
+
+## Transfer watch state and archived files
+
+**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+
+The transfer includes watch records and notification/history events. It does not copy archived media bytes: retain the same media/config mounts and container paths, including `.pinchflat-originals`, and back them up with the database before starting. After transfer and review, inspect representative **Watch details** and saved-original access before allowing replacements. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery).
