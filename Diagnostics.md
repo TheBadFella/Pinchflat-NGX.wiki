@@ -47,6 +47,16 @@ failure. Failed history can be filtered by All, Transient, or Permanent.
 and yt-dlp arguments stay unchanged. When a URL is set, use **Test Provider** to hit the provider's bounded `/ping`
 endpoint. The UI never displays tokens.
 
+## yt-dlp plugin failures
+
+Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+
+yt-dlp can skip a plugin that fails to import and continue. Commands through the app's yt-dlp runner scan their output and log import failures at error level with a `[yt-dlp plugins]` prefix, naming the module and available Python error.
+
+If an Apprise server is configured in Settings, one notification is sent per distinct reported failure within an hour. Concurrent reports share the cooldown. Failed notification attempts remain retryable on a later report; application restarts reset the cooldown.
+
+Missing Python dependencies are not installed by archive upload. For an incompatible plugin, remove it and retry the affected work. See [yt-dlp plugins](yt-dlp-plugins#limits-and-recovery). These alerts report detected import errors, not every possible plugin malfunction.
+
 ## Getting help
 
 For connection tests and scan behavior on Plex, Jellyfin and Emby, see [media-server refresh](Media-server-refresh). For management API 401 responses, see [API access](API-access).

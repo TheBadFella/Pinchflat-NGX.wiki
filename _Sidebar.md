@@ -22,6 +22,7 @@
 
 - [Source settings](Source-settings)
 - [Download settings](Download-settings)
+- [yt-dlp plugins (upcoming)](yt-dlp-plugins)
 - [API access](API-access)
 - [Installation](Installation)
 - [Environment variables](Environment-Variables)

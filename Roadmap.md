@@ -27,6 +27,10 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 
 [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173), merged as [`76c8ccf`](https://github.com/TheBadFella/Pinchflat-NGX/commit/76c8ccf3b5a261f56d32fe444c74a0c18abc7804) on November 1, 2026, adds opt-in monitoring after a new download completes, confirmed-change notifications and saved-original protection. See [Watch downloaded videos](Watch-downloaded-videos). This feature is not yet in a stable release. Live YouTube changes, external Matrix delivery and ARM64 runtime verification remain outside the original PR test evidence.
 
+## Upcoming: yt-dlp plugin management
+
+[PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179), merged as [`940207a`](https://github.com/TheBadFella/Pinchflat-NGX/commit/940207aeea17e49a044367a18c998d20bf1d2e26) on November 4, 2026, is not yet in a stable release. Native archive and URL installation, manual updates, per-plugin config and import-failure alerts are documented in [yt-dlp plugins](yt-dlp-plugins). Plugins execute arbitrary Python inside the container. Release-image runtime and completed live-provider download verification are outside the current PR evidence.
+
 ## Subscription import extensions
 
 [Basic CSV import](Import-subscriptions) is released. It remains bounded to 100 entries and 100 KB, with one-at-a-time processing tied to the open page. These extensions remain pending:

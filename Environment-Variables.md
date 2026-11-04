@@ -2,6 +2,19 @@
 
 The released Pinchflat-ngx container reads these settings when it starts. This reference applies to **2026.10.19**. Recreate the application container after changing its environment.
 
+## yt-dlp plugin installs
+
+Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+
+These variables affect URL installs and updates. Uploads and manually placed packages are unaffected.
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `YT_DLP_PLUGIN_URL_ALLOWLIST` | Unset | Comma-separated extra exact hostnames, without schemes or paths. Built-in hosts are `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `raw.githubusercontent.com` and `codeload.github.com`. Redirect hosts must also be allowed. |
+| `YT_DLP_PLUGIN_URL_ALLOW_PRIVATE` | `false` | `true`, `1`, `yes` or `on` allows an explicitly configured host to resolve to a private or LAN address. Other values keep private, loopback and link-local targets blocked. |
+
+Recreate the application container after changing these values. URLs must use HTTP or HTTPS without embedded credentials. Each redirect is checked, with at most five redirects and a 25 MB response limit. See [yt-dlp plugins](yt-dlp-plugins) for installation, configuration and recovery.
+
 ## Common settings
 
 | Variable                | Default                      | Notes                                                                                                                                               |

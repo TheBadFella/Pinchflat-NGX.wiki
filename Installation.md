@@ -141,3 +141,7 @@ See [Environment variables](Environment-Variables) for the remaining deployment 
 ## Moving from upstream Pinchflat
 
 For an existing upstream installation, follow [Migrating from Pinchflat](Migrating-from-Pinchflat). An optional [config backup and rollback guide](Backing-up-config-before-migration) is available separately.
+
+## Upcoming plugin management
+
+Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). The bgutil PO-token plugin is already bundled; the new Settings installer refuses duplicate bundled modules. Continue using `POT_PROVIDER_URL` for the provider. See [yt-dlp plugins](yt-dlp-plugins) for optional third-party packages.

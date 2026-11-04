@@ -86,3 +86,7 @@ Mixed sources with different Shorts templates still collect full metadata so arb
 - [Retention and protection](Retention-and-protection) for independent cutoff and age-based cleanup.
 - [Notifications](Notifications) for Apprise and optional video titles.
 - [All feature guides](Pinchflat-ngx-Features).
+
+## Upcoming yt-dlp plugins
+
+Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). See [yt-dlp plugins](yt-dlp-plugins) for installation, global per-plugin options, security limits and recovery.

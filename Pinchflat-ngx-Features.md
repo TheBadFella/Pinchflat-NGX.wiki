@@ -38,6 +38,14 @@ Find related channels from local metadata and subscriptions, then accept or dism
 
 [Watch downloaded videos](Watch-downloaded-videos) covers opt-in duration/visibility checks, notifications and saved-original protection from [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173). This is not included in stable **2026.10.20**.
 
+## Upcoming plugin management
+
+Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+
+| I want to... | Guide |
+| --- | --- |
+| Install, update or remove yt-dlp plugins and configure their options | [yt-dlp plugins](yt-dlp-plugins) |
+
 ## Operations and access
 
 | I want to...                                              | Guide                                                |
