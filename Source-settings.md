@@ -1,6 +1,6 @@
 # Configure sources
 
-Applies to **2026.10.20**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. Use Advanced editing mode for additional fields.
+Applies to **2026.11.0**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. Use Advanced editing mode for additional fields.
 
 For choosing new sources, see [Browse and URL intake](Browse-and-URL-intake) and [subscription import](Import-subscriptions). For date and deletion behavior, use [retention and protection](Retention-and-protection).
 
@@ -26,11 +26,11 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
 
-For upcoming support for Music and mobile hostnames, see [Music and mobile source URLs](Browse-and-URL-intake#music-and-mobile-source-urls), including the workaround for 2026.10.20.
+For Music and mobile hostname support in **2026.11.0**, see [Music and mobile source URLs](Browse-and-URL-intake#music-and-mobile-source-urls), including the workaround for 2026.10.20.
 
 ## Watch Later
 
-**Upcoming in the next release:** [PR #174](https://github.com/TheBadFella/Pinchflat-NGX/pull/174) is merged into master. These changes are not yet in the stable release.
+**Available in 2026.11.0:** [PR #174](https://github.com/TheBadFella/Pinchflat-NGX/pull/174).
 
 On **Sources > New Source**, choose **Automatic** or **Playlist** and enter `https://www.youtube.com/playlist?list=WL`. Upload fresh cookies from the YouTube account that owns the playlist and set **Cookie Behaviour** to **All Operations**. **When Needed** does not send cookies during the initial URL inspection.
 
@@ -69,11 +69,11 @@ Some clients cannot be combined with cookies. The form warns when **Web Creator*
 
 ## Source library views
 
-**Upcoming on master:** [the source Videos view](https://github.com/TheBadFella/Pinchflat-NGX/pull/171) adds **Videos** as the second tab on a source page while keeping **Source** as the default tab. It lists that source's downloaded videos using the existing media records, without creating duplicate files or records. Choose **List** or **Grid** within Videos. Other tabs keep their existing list layout. Switching views does not trigger downloads or move files; old `tab=downloaded` links open Videos.
+**Available in 2026.11.0:** [the source Videos view](https://github.com/TheBadFella/Pinchflat-NGX/pull/171) adds **Videos** as the second tab on a source page while keeping **Source** as the default tab. It lists that source's downloaded videos using the existing media records, without creating duplicate files or records. Choose **List** or **Grid** within Videos. Other tabs keep their existing list layout. Switching views does not trigger downloads or move files; old `tab=downloaded` links open Videos.
 
 On **Sources**, use **Table** or **Poster grid**. Filters, sort, and pagination stay shared. The grid choice is for the current page session; a full reload returns to the table.
 
-**Upcoming (merged in [PR #175](https://github.com/TheBadFella/Pinchflat-NGX/pull/175), commit `d8eb133`, unreleased):** the Sources list separates **Channels & playlists** from **Individual videos**, with the same table and poster layouts in each tab. Existing single-video sources appear in Individual videos automatically. See [find individually added videos](Browse-and-URL-intake#find-individually-added-videos) for Paste URL downloads and videos that remain under an existing channel or playlist.
+**Available in 2026.11.0 ([PR #175](https://github.com/TheBadFella/Pinchflat-NGX/pull/175), commit `d8eb133`):** the Sources list separates **Channels & playlists** from **Individual videos**, with the same table and poster layouts in each tab. Existing single-video sources appear in Individual videos automatically. See [find individually added videos](Browse-and-URL-intake#find-individually-added-videos) for Paste URL downloads and videos that remain under an existing channel or playlist.
 
 Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skipped. Media lists on that page are grouped by upload year. The newest year starts expanded.
 
@@ -81,9 +81,13 @@ Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skip
 
 Use [bulk source management](Bulk-source-management) for page-scoped Pause/Resume, profile assignment and reviewed cutoff updates. These actions do not rewrite existing media files.
 
+## Retention inheritance
+
+In **2026.11.0**, a blank **Retention Period (days)** inherits the media profile's **Default retention period (days)**. Source `0` disables age-based expiry; a positive source value overrides the profile. The form previews the effective value and source summaries identify its origin. Editing a profile default or changing a source's profile can affect cleanup of already downloaded files. Publication-date cutoff cleanup remains independent. See [retention and protection](Retention-and-protection#inherit-or-override-retention).
+
 ## Watch window override
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 Set **Watch window (days)** on a media profile to enable monitoring for new completed downloads. On a source, blank inherits the profile, `0` disables monitoring, and `1` to `365` overrides the profile. Existing downloads are not enrolled retroactively, and existing window dates do not change when you edit this setting. See [Watch downloaded videos](Watch-downloaded-videos) for checks, notifications and ending protection.
 

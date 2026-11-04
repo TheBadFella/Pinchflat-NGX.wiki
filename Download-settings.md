@@ -1,6 +1,6 @@
 # Configure download helpers and policies
 
-Applies to **2026.10.20**. Use this page to locate existing download settings; use [download recovery](Download-recovery) to troubleshoot a failed job.
+Applies to **2026.11.0**. Use this page to locate existing download settings; use [download recovery](Download-recovery) to troubleshoot a failed job.
 
 ## Choose the setting in the right place
 
@@ -25,9 +25,11 @@ Applies to **2026.10.20**. Use this page to locate existing download settings; u
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
 
-## Upcoming: preserve uploaded YouTube cookies
+<a id="upcoming-preserve-uploaded-youtube-cookies"></a>
 
-The cookie isolation fix in [PR #180](https://github.com/TheBadFella/Pinchflat-NGX/pull/180), reported in [issue #178](https://github.com/TheBadFella/Pinchflat-NGX/issues/178), is merged but not yet released. It is not included in **2026.10.20**.
+## Preserve uploaded YouTube cookies
+
+The cookie isolation fix in [PR #180](https://github.com/TheBadFella/Pinchflat-NGX/pull/180), reported in [issue #178](https://github.com/TheBadFella/Pinchflat-NGX/issues/178), ships in **2026.11.0**. It is not included in **2026.10.20**.
 
 Cookie-using indexing, metadata and download commands use a private temporary copy of the uploaded `cookies.txt` file. Changes yt-dlp makes to that copy are discarded when the command finishes, including failed commands. Concurrent jobs use separate copies. The authenticated cookie-health check also uses its temporary copy.
 
@@ -35,9 +37,11 @@ If an earlier run removed login cookies from the shared file, upload fresh cooki
 
 Cookie snapshots are deleted after use. These guarantees cover the shared file managed in Settings; a cookie path supplied through custom yt-dlp configuration remains under your control. Never attach cookie files or their values to an issue.
 
-## Upcoming: authenticated thumbnail recovery
+<a id="upcoming-authenticated-thumbnail-recovery"></a>
 
-The thumbnail retry fix in [PR #184](https://github.com/TheBadFella/Pinchflat-NGX/pull/184) addresses [issue #183](https://github.com/TheBadFella/Pinchflat-NGX/issues/183). It is merged but not yet released and is not included in **2026.10.20**. That release can download age-restricted media with cookies, then fail to record completion because the separate internal thumbnail request runs without cookies. The changeset error handling already on `master` through [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) avoids the unhandled crash; thumbnail authentication recovery completes the remaining fix. Both parts will be in the next release.
+## Authenticated thumbnail recovery
+
+The thumbnail retry fix in [PR #184](https://github.com/TheBadFella/Pinchflat-NGX/pull/184) addresses [issue #183](https://github.com/TheBadFella/Pinchflat-NGX/issues/183). It ships in **2026.11.0** and is not included in **2026.10.20**. That release can download age-restricted media with cookies, then fail to record completion because the separate internal thumbnail request runs without cookies. The changeset error handling already on `master` through [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) avoids the unhandled crash; thumbnail authentication recovery completes the remaining fix. Both parts will be in the next release.
 
 With **Cookie Behaviour > When Needed**, the internal thumbnail request still starts without cookies. An authentication error allows one retry with cookies when the selected player client supports them. **Disabled** never enables cookies, and **All Operations** uses them on the initial thumbnail request. An unsuccessful authenticated retry still leaves the download incomplete; valid cookies and access to the video are required. This internal thumbnail is fetched even when the media profile's downloadable artwork is disabled.
 
@@ -51,7 +55,7 @@ With staging unset, initial downloads write directly to the media library. Repla
 
 ## Watch newly downloaded videos
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 **Media Profiles > Edit > Watch window (days)** accepts `0` (disabled, the default) or `1` to `365`. Sources can inherit or override it. Watches start at the first completed local download, independently of publication date, retention and SponsorBlock. Suspected changes can block replacement, and the first completed original is preserved before an eligible replacement. See [Watch downloaded videos](Watch-downloaded-videos).
 
@@ -87,6 +91,8 @@ Mixed sources with different Shorts templates still collect full metadata so arb
 - [Notifications](Notifications) for Apprise and optional video titles.
 - [All feature guides](Pinchflat-ngx-Features).
 
-## Upcoming yt-dlp plugins
+<a id="upcoming-yt-dlp-plugins"></a>
 
-Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). See [yt-dlp plugins](yt-dlp-plugins) for installation, global per-plugin options, security limits and recovery.
+## Yt-dlp plugins
+
+Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). See [yt-dlp plugins](yt-dlp-plugins) for installation, global per-plugin options, security limits and recovery.

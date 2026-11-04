@@ -27,7 +27,7 @@ The Paste URL dialog accepts individual videos. It does not search playlists or 
 
 ## Find individually added videos
 
-**Upcoming (merged in [PR #175](https://github.com/TheBadFella/Pinchflat-NGX/pull/175), commit `d8eb133`, unreleased):** Sources has separate **Channels & playlists** and **Individual videos** tabs. The published version still shows these sources in one list.
+**Available in 2026.11.0 ([PR #175](https://github.com/TheBadFella/Pinchflat-NGX/pull/175), commit `d8eb133`):** Sources has separate **Channels & playlists** and **Individual videos** tabs. Version **2026.10.20** shows these sources in one list.
 
 Open **Sources > Individual videos** to find single-video sources, including videos added with Paste URL, Browse search results, bookmarklets or share tokens. This includes sources still preparing or waiting to download. Open a source to inspect its media and download state. The existing table and poster layouts, sorting, pagination and selection actions work within the selected tab.
 
@@ -37,7 +37,7 @@ This groups sources by their existing type; it is not a history of which button 
 
 ## Music and mobile source URLs
 
-**Upcoming (merged in [PR #177](https://github.com/TheBadFella/Pinchflat-NGX/pull/177), commit `4a1bd10`, unreleased):** This change is not included in 2026.10.20. Source intake accepts `music.youtube.com` and `m.youtube.com` URLs in the source form and source API. These two hosts are changed to `www.youtube.com` before validation and inspection, and the canonical URL is saved. Existing channel, playlist and video path rules still apply; other YouTube subdomains are not added.
+**Available in 2026.11.0 ([PR #177](https://github.com/TheBadFella/Pinchflat-NGX/pull/177), commit `4a1bd10`):** This change is not included in 2026.10.20. Source intake accepts `music.youtube.com` and `m.youtube.com` URLs in the source form and source API. These two hosts are changed to `www.youtube.com` before validation and inspection, and the canonical URL is saved. Existing channel, playlist and video path rules still apply; other YouTube subdomains are not added.
 
 For an album, use its `/playlist?list=...` URL and choose **Automatic** or **Playlist**. A `/watch?v=...&list=...` URL with **Automatic** creates a single-video source. Ordinary host conversion preserves the path, query parameters and fragment; [show URL conversion](YouTube-show-URLs) still discards tracking parameters when constructing its playlist URL.
 

@@ -10,7 +10,7 @@
 - [Import subscriptions](Import-subscriptions)
 - [Manage sources in bulk](Bulk-source-management)
 - [Latest across sources](Latest-across-sources)
-- [Watch downloaded videos (upcoming)](Watch-downloaded-videos)
+- [Watch downloaded videos](Watch-downloaded-videos)
 - [Retention and protection](Retention-and-protection)
 - [Download recovery](Download-recovery)
 - [Sharing and bookmarklets](Sharing-and-bookmarklets)
@@ -22,7 +22,7 @@
 
 - [Source settings](Source-settings)
 - [Download settings](Download-settings)
-- [yt-dlp plugins (upcoming)](yt-dlp-plugins)
+- [yt-dlp plugins](yt-dlp-plugins)
 - [API access](API-access)
 - [Installation](Installation)
 - [Environment variables](Environment-Variables)

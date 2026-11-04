@@ -1,6 +1,6 @@
 # Backups and restore
 
-The `/config` mount contains application state. On the SQLite image that includes the database, logs, cookies, and
+The `/config` mount contains application state, including managed plugin archives and per-plugin options under `extras/yt-dlp-plugins` and `extras/yt-dlp-plugin-configs` in **2026.11.0**. On the SQLite image that includes the database, logs, cookies, and
 metadata. Back it up as one unit. The `/downloads` mount contains media and can use a separate schedule according to its
 size and value.
 
@@ -24,16 +24,18 @@ Do not treat a copy of only `pinchflat.db` taken from a running WAL-mode databas
 
 ## PostgreSQL in-app dumps
 
-### Upcoming on master
+<a id="upcoming-on-master"></a>
+
+### Backups in 2026.11.0
 
 After [the backup navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169), open **Config > Backups** (`/backups`) to create a PostgreSQL dump or download a completed one. The former `/settings/backups/...` download links remain compatible. **Settings > PostgreSQL Backups** bookmarks lead to the standalone page. On SQLite, this page explains why PostgreSQL dumps are unavailable; use the consistent filesystem backup above instead. Backup contents, retention and restore requirements are unchanged.
 
-The following Settings instructions describe the released interface until this change is included in a release.
+On **2026.10.20**, use the former Settings location. The steps below describe **2026.11.0**.
 
-The PostgreSQL image can create custom-format `pg_dump` backups from **Settings > PostgreSQL Backups**. The SQLite image
+The PostgreSQL image can create custom-format `pg_dump` backups from **Config > Backups**. The SQLite image
 shows that section as unavailable.
 
-1. Open Settings and select **PostgreSQL Backups**.
+1. Open **Config > Backups**.
 2. Set **Backups to Keep** (1–100, default 7) and save if you change it.
 3. Click **Create and Download Backup**.
 
@@ -84,6 +86,6 @@ point a restore test at the active config directory.
 
 ## Include watched originals in backups
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 Watch records and events are database state; their archived media and associated files are under `<media_directory>/.pinchflat-originals/`. Back up the database, media volume including this directory, and config/extras together at a consistent recovery point. A PostgreSQL dump or SQLite database copy alone does not contain the archived bytes. Preserve archive paths, mounts and recovery files when restoring. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery).

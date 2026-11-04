@@ -1,6 +1,6 @@
 # Use the management API
 
-Applies to **2026.10.19**. This release protects management API reads and writes when Basic Auth or OIDC is configured. OIDC browser login does not authorize management API calls.
+Applies to **2026.11.0**. This release protects management API reads and writes when Basic Auth or OIDC is configured. OIDC browser login does not authorize management API calls.
 
 ## Choose the correct credentials
 
@@ -40,7 +40,7 @@ Queue actions distinguish accepted work, duplicates and failures. A successful e
 
 ## Watch settings and deletion conflicts
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 Media profile/source inputs accept `watch_window_days` from `0` to `365`; a source `null` inherits its profile. `GET /api/media/{id}` includes a read-only `watch` object for enrolled items. Watch protection can reject destructive requests with HTTP `409`; ending protection is a separate browser confirmation, not authority supplied by `delete_files` or a force flag. See [Watch downloaded videos](Watch-downloaded-videos#api-and-verification-limits).
 

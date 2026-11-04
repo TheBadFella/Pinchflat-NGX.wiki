@@ -22,9 +22,17 @@ When upgrading to **2026.10.19**, review [API authentication](API-access) if you
 
 Read the [feature guides](Pinchflat-ngx-Features) for the released controls rather than using a PR description as a permanent manual.
 
+## Upgrading to 2026.11.0
+
+Back up coherent database, configuration and media state before upgrading, including `.pinchflat-originals` when present. This release adds schema migrations; returning to 2026.10.20 requires restoring that pre-upgrade state, not swapping the image against the upgraded database. Allow startup migrations to finish; PostgreSQL may hold a media-table lock while widening recorded file sizes.
+
+Watch windows remain disabled by default and do not enroll existing downloads. Saved originals and staged replacements require extra disk space. Review [profile retention inheritance](Retention-and-protection#inherit-or-override-retention) before changing defaults or moving a source to another profile. Upload fresh cookies if an older run already removed them; isolation cannot restore a lost session.
+
+Version numbers now use **year.month.patch**, starting with **2026.11.0**. The final component counts patches rather than the publication day. SQLite uses `2026.11.0` / `latest`; PostgreSQL uses `2026.11.0-postgres` / `latest-postgres`. See [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.0).
+
 ## Stable and development images
 
-Stable SQLite images use `latest` or a date tag such as `2026.10.19`; PostgreSQL uses `latest-postgres` or `2026.10.19-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
+Stable SQLite images use `latest` or a version tag such as `2026.11.0`; PostgreSQL uses `latest-postgres` or `2026.11.0-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
 
 Development images publish through a separate workflow without moving stable tags. Development builds show a **Dev** indicator with commit information; Diagnostics also shows the build SHA. A development image is not a published stable release. Use the exact tag supplied for a test, preserve a coherent backup, and check its build identity before reporting results.
 

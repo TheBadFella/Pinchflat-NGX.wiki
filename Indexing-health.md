@@ -1,9 +1,11 @@
 # Indexing controls and health
 
-## Upcoming fixes (not released)
+<a id="upcoming-fixes-not-released"></a>
+
+## Fixes
 
 Merged in [PR #159](https://github.com/TheBadFella/Pinchflat-NGX/pull/159)
-([commit b6bc6f9](https://github.com/TheBadFella/Pinchflat-NGX/commit/b6bc6f9e3d143c6c545c7f61decf5cd7dc1569e5)), not yet in a stable release.
+([commit b6bc6f9](https://github.com/TheBadFella/Pinchflat-NGX/commit/b6bc6f9e3d143c6c545c7f61decf5cd7dc1569e5)), included in **2026.11.0**.
 The change makes a full index fail when any channel tab has a
 real error, even if another tab succeeds. A channel simply lacking a Videos, Shorts or Streams
 tab is still supported when at least one tab succeeds. An incomplete run does not advance the

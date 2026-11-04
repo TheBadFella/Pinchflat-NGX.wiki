@@ -28,7 +28,7 @@ services:
     environment:
       TZ: America/Regina
     ports:
-      - "8945:8945"
+      - '8945:8945'
     volumes:
       - ./config:/config
       - ./downloads:/downloads
@@ -63,7 +63,7 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "8945:8945"
+      - '8945:8945'
     volumes:
       - ./config:/config
       - ./downloads:/downloads
@@ -76,7 +76,7 @@ services:
       POSTGRES_PASSWORD: change-me
       POSTGRES_USER: pinchflat-ngx
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pinchflat-ngx -d pinchflat-ngx"]
+      test: ['CMD-SHELL', 'pg_isready -U pinchflat-ngx -d pinchflat-ngx']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -142,6 +142,8 @@ See [Environment variables](Environment-Variables) for the remaining deployment 
 
 For an existing upstream installation, follow [Migrating from Pinchflat](Migrating-from-Pinchflat). An optional [config backup and rollback guide](Backing-up-config-before-migration) is available separately.
 
-## Upcoming plugin management
+<a id="upcoming-plugin-management"></a>
 
-Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). The bgutil PO-token plugin is already bundled; the new Settings installer refuses duplicate bundled modules. Continue using `POT_PROVIDER_URL` for the provider. See [yt-dlp plugins](yt-dlp-plugins) for optional third-party packages.
+## Plugin management
+
+Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). The bgutil PO-token plugin is already bundled; the new Settings installer refuses duplicate bundled modules. Continue using `POT_PROVIDER_URL` for the provider. See [yt-dlp plugins](yt-dlp-plugins) for optional third-party packages.

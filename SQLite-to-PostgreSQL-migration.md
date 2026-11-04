@@ -1,6 +1,6 @@
 # Move an existing SQLite library to PostgreSQL
 
-Applies to **2026.10.19**, including the current-schema transfer corrections released in that version.
+Applies to **2026.11.0**. Upgrade the SQLite source to the matching version before preparing its retained snapshot.
 
 SQLite remains supported. Switching images alone does not transfer your library. This optional flow copies data only after you click **Migrate to Postgres** in the configured PostgreSQL build.
 
@@ -27,7 +27,7 @@ Use your actual connection settings and keep them private. The database adapter 
 
 ## Transfer and review
 
-**Upcoming on master:** [the settings navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169) adds **Config > PostgreSQL Migration** and **Settings > Database > Review PostgreSQL migration**, both opening `/postgres_migration`. The SQLite build shows setup guidance; it cannot start a transfer. The PostgreSQL build retains the existing prepare, migrate and review gates described below. Opening this page does not start a transfer.
+**Available in 2026.11.0:** [the settings navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169) adds **Config > PostgreSQL Migration** and **Settings > Database > Review PostgreSQL migration**, both opening `/postgres_migration`. The SQLite build shows setup guidance; it cannot start a transfer. The PostgreSQL build retains the existing prepare, migrate and review gates described below. Opening this page does not start a transfer.
 
 The PostgreSQL instance holds background processing and redirects library routes to `/postgres_migration`. Management API writes return 423 while migration review is pending; normal API authentication still applies. This protects the empty target and the copied library from downloads, retention and reconciliation before review. See [API access](API-access).
 
@@ -47,7 +47,7 @@ Runtime queue pauses are not stored in the old SQLite database. The review scree
 
 ## Files larger than 2 GiB
 
-**Upcoming, not yet in a stable release:** [PR #182](https://github.com/TheBadFella/Pinchflat-NGX/pull/182) fixes [issue #181](https://github.com/TheBadFella/Pinchflat-NGX/issues/181) by widening PostgreSQL's recorded media size to 64 bits. Stable **2026.10.20** can fail a transfer or download completion when a file is larger than 2,147,483,647 bytes.
+**Available in 2026.11.0:** [PR #182](https://github.com/TheBadFella/Pinchflat-NGX/pull/182) fixes [issue #181](https://github.com/TheBadFella/Pinchflat-NGX/issues/181) by widening PostgreSQL's recorded media size to 64 bits. Stable **2026.10.20** can fail a transfer or download completion when a file is larger than 2,147,483,647 bytes.
 
 Update the SQLite installation to the matching release before stopping it and starting the transfer. SQLite already stores 64-bit sizes; its existing media table and file paths are preserved. The PostgreSQL build widens its size column during normal startup migrations, before the transfer starts. This can hold a table lock while PostgreSQL rewrites the column, so allow the upgrade to finish.
 
@@ -81,6 +81,6 @@ After new work runs in PostgreSQL, the retained SQLite snapshot does not contain
 
 ## Transfer watch state and archived files
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 The transfer includes watch records and notification/history events. It does not copy archived media bytes: retain the same media/config mounts and container paths, including `.pinchflat-originals`, and back them up with the database before starting. After transfer and review, inspect representative **Watch details** and saved-original access before allowing replacements. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery).

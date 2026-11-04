@@ -2,13 +2,15 @@
 
 Open **Settings > Diagnostics** to inspect the running Pinchflat-ngx instance.
 
-## Upcoming fixes (not released)
+<a id="upcoming-fixes-not-released"></a>
+
+## Fixes
 
 Merged in [PR #159](https://github.com/TheBadFella/Pinchflat-NGX/pull/159)
-([commit b6bc6f9](https://github.com/TheBadFella/Pinchflat-NGX/commit/b6bc6f9e3d143c6c545c7f61decf5cd7dc1569e5)), not yet in a stable release.
+([commit b6bc6f9](https://github.com/TheBadFella/Pinchflat-NGX/commit/b6bc6f9e3d143c6c545c7f61decf5cd7dc1569e5)), included in **2026.11.0**.
 The change repairs the **Retryable** and **Discarded** tabs under
 **Failed Jobs**. In releases through `2026.10.20`, clicking **Discarded** may leave the Retryable
-content visible. Until the fix is released, use **Home > Job Queue** to inspect discarded jobs and
+content visible. On **2026.10.20**, use **Home > Job Queue** to inspect discarded jobs and
 open **Error Details**. The tab fix does not reset, retry or delete jobs.
 
 The same change removes the periodic 30-minute job recovery rule. Long-running indexing and
@@ -49,7 +51,7 @@ endpoint. The UI never displays tokens.
 
 ## yt-dlp plugin failures
 
-Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
 
 yt-dlp can skip a plugin that fails to import and continue. Commands through the app's yt-dlp runner scan their output and log import failures at error level with a `[yt-dlp plugins]` prefix, naming the module and available Python error.
 

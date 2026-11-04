@@ -1,6 +1,6 @@
 # Recover failed downloads and replace existing media
 
-Applies to **2026.10.19**, which adds clearer failure guidance and preserves existing playable media during replacement downloads.
+Applies to **2026.11.0**. Failure guidance and preservation of existing playable media during replacement downloads remain available; this release also stops automatic retries for confirmed filter skips.
 
 ## Find the actual failure
 
@@ -21,11 +21,13 @@ An unknown queue state means the app has not received enough job information to 
 | Paused/disabled source or prevented item              | The source's monitoring/download choices and the item's prevention reason. A retry does not silently change all policy settings. |
 | Removed/private/unavailable video                     | Confirm availability at the provider; retrying cannot restore a deleted video or grant access.                                   |
 
+In **2026.11.0**, a confirmed yt-dlp filter rejection is recorded as a permanent failure instead of being retried automatically. Review the filter and the video's publication date or other matching fields, change the relevant setting, then use **Force Retry** if you want another attempt. An unexplained empty output or missing file is a different failure; this change does not establish that every such error is a filter rejection.
+
 Use **Retry Now** for a transient failure. **Force Retry** can attempt a permanent failure after you review its confirmation. Failed views can filter All, Transient or Permanent failures. A retry replaces work transactionally; an enqueue failure preserves the previous task and is reported rather than counted as success.
 
 Check the resulting queue state and, after completion, the media detail page and file playback. A queued response means work was accepted, not that the file is already downloaded. If a video's publication date falls before its source cutoff, review the dated warning and [protect it](Retention-and-protection#protect-a-video) before downloading when you want to keep it.
 
-For an age-restricted download that transferred its media file but failed while fetching its internal thumbnail, see [the upcoming thumbnail recovery fix and the 2026.10.20 workaround](Download-settings#upcoming-authenticated-thumbnail-recovery). The fixes are merged but unreleased. Update to the release containing them, then retry the affected item.
+For an age-restricted download that transferred its media file but failed while fetching its internal thumbnail, see [thumbnail recovery and the 2026.10.20 workaround](Download-settings#upcoming-authenticated-thumbnail-recovery). The fixes ship in **2026.11.0**. Upgrade, then retry the affected item.
 
 ## Replace a downloaded file safely
 
@@ -43,7 +45,7 @@ Include the application/image version, yt-dlp version, the action you took, queu
 
 ## Watched replacements and recovery
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 A watched replacement verifies and retains the first completed local artifact before replacing the active download. Holds, inconclusive/stale observations and unverified archives stop replacement. Startup and later mutation attempts reconcile durable replacement intents; uncertain files retain a recovery hold. Preserve saved-original manifests, pending staging and recovery files while correcting mounts, free space or permissions. Initial watched downloads can also use staging even when global staging is unset. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery) for disk use, recovery limits and explicit release.
 

@@ -1,6 +1,6 @@
 # Pinchflat-ngx feature guides
 
-Choose the task you want to complete. These guides describe the released **2026.10.19** application; each guide identifies its applicable version. Release notes explain what changed, while these pages explain how to use it.
+Choose the task you want to complete. These guides describe the released **2026.11.0** application; each guide identifies its applicable version. Release notes explain what changed, while these pages explain how to use it.
 
 ## Sources
 
@@ -34,16 +34,20 @@ Find related channels from local metadata and subscriptions, then accept or dism
 | Understand cutoff deletion, retention days or per-video protection | [Retention, cutoffs and protection](Retention-and-protection) |
 | Configure cookies, yt-dlp, concurrency, staging or source policies | [Download settings](Download-settings)                        |
 
-## Upcoming download monitoring
+<a id="upcoming-download-monitoring"></a>
 
-[Watch downloaded videos](Watch-downloaded-videos) covers opt-in duration/visibility checks, notifications and saved-original protection from [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173). This is not included in stable **2026.10.20**.
+## Download monitoring
 
-## Upcoming plugin management
+[Watch downloaded videos](Watch-downloaded-videos) covers opt-in duration/visibility checks, notifications and saved-original protection from [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173). Available in **2026.11.0**; not included in **2026.10.20**.
 
-Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+<a id="upcoming-plugin-management"></a>
 
-| I want to... | Guide |
-| --- | --- |
+## Plugin management
+
+Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+
+| I want to...                                                         | Guide                            |
+| -------------------------------------------------------------------- | -------------------------------- |
 | Install, update or remove yt-dlp plugins and configure their options | [yt-dlp plugins](yt-dlp-plugins) |
 
 ## Operations and access

@@ -2,7 +2,7 @@
 
 Pinchflat-ngx is a self-hosted YouTube media manager built on [Pinchflat](https://github.com/kieraneglin/pinchflat). This wiki covers the released application's features, setup and day-to-day operation.
 
-**Using 2026.10.19?** Start with the [feature guides](Pinchflat-ngx-Features), or read [what changed in the release](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.10.19). Guides identify their applicable release; older versions can have different controls or behavior.
+**Using 2026.11.0?** Start with the [feature guides](Pinchflat-ngx-Features), or read [what changed in the release](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.0). Guides identify their applicable release; older versions can have different controls or behavior.
 
 ## Start here
 

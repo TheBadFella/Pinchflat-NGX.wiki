@@ -1,6 +1,6 @@
 # Roadmap
 
-Reconciled on **20 October 2026** against release [2026.10.20](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.10.20), commit `108906e6d2f59ba025c69bac71a66df3999c719d`. A merge into `master` alone does not establish that a release or container image has been published.
+Reconciled on **4 November 2026** against release [2026.11.0](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.0), commit `4bdf048454ee5842e6736fe0b9525df60d71dd5c`. A merge into `master` alone does not establish that a release or container image has been published.
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
 
@@ -20,16 +20,20 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 | Optional notification titles                                              | 2026.10.19, [#140](https://github.com/TheBadFella/Pinchflat-NGX/pull/140). [Notifications](Notifications).                                                                                                                                                     |
 | Separate development images and build identification                      | 2026.10.19, [#138](https://github.com/TheBadFella/Pinchflat-NGX/pull/138), [#144](https://github.com/TheBadFella/Pinchflat-NGX/pull/144). [Upgrading and rollback](Upgrading-and-Rollback#stable-and-development-images).                                      |
 | SQLite-to-PostgreSQL transfer                                             | Core flow in 2026.10.15 via [#87](https://github.com/TheBadFella/Pinchflat-NGX/pull/87); current-schema corrections in 2026.10.19 via [#135](https://github.com/TheBadFella/Pinchflat-NGX/pull/135). [Migration guide](SQLite-to-PostgreSQL-migration).        |
-| Separate Shorts output paths | 2026.10.20, [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153). [Download settings](Download-settings#separate-output-paths-for-youtube-shorts). |
-| Shared-video titles and safe output paths | 2026.10.20, [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155). [Sharing guide](Sharing-and-bookmarklets#video-names-and-output-paths). |
+| Separate Shorts output paths                                              | 2026.10.20, [#153](https://github.com/TheBadFella/Pinchflat-NGX/pull/153). [Download settings](Download-settings#separate-output-paths-for-youtube-shorts).                                                                                                    |
+| Shared-video titles and safe output paths                                 | 2026.10.20, [#155](https://github.com/TheBadFella/Pinchflat-NGX/pull/155). [Sharing guide](Sharing-and-bookmarklets#video-names-and-output-paths).                                                                                                             |
 
-## Upcoming: watch windows and saved originals
+<a id="upcoming-watch-windows-and-saved-originals"></a>
 
-[PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173), merged as [`76c8ccf`](https://github.com/TheBadFella/Pinchflat-NGX/commit/76c8ccf3b5a261f56d32fe444c74a0c18abc7804) on November 1, 2026, adds opt-in monitoring after a new download completes, confirmed-change notifications and saved-original protection. See [Watch downloaded videos](Watch-downloaded-videos). This feature is not yet in a stable release. Live YouTube changes, external Matrix delivery and ARM64 runtime verification remain outside the original PR test evidence.
+## Watch windows and saved originals
 
-## Upcoming: yt-dlp plugin management
+[PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173), merged as [`76c8ccf`](https://github.com/TheBadFella/Pinchflat-NGX/commit/76c8ccf3b5a261f56d32fe444c74a0c18abc7804) on November 1, 2026, adds opt-in monitoring after a new download completes, confirmed-change notifications and saved-original protection. See [Watch downloaded videos](Watch-downloaded-videos). This feature ships in **2026.11.0**. Live YouTube changes, external Matrix delivery and ARM64 runtime verification remain outside the original PR test evidence.
 
-[PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179), merged as [`940207a`](https://github.com/TheBadFella/Pinchflat-NGX/commit/940207aeea17e49a044367a18c998d20bf1d2e26) on November 4, 2026, is not yet in a stable release. Native archive and URL installation, manual updates, per-plugin config and import-failure alerts are documented in [yt-dlp plugins](yt-dlp-plugins). Plugins execute arbitrary Python inside the container. Release-image runtime and completed live-provider download verification are outside the current PR evidence.
+<a id="upcoming-yt-dlp-plugin-management"></a>
+
+## Yt-dlp plugin management
+
+[PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179), merged as [`940207a`](https://github.com/TheBadFella/Pinchflat-NGX/commit/940207aeea17e49a044367a18c998d20bf1d2e26) on November 4, 2026, ships in **2026.11.0**. Native archive and URL installation, manual updates, per-plugin config and import-failure alerts are documented in [yt-dlp plugins](yt-dlp-plugins). Plugins execute arbitrary Python inside the container. The release images were smoke-tested on AMD64 with synthetic local data. Completed live-provider downloads and ARM64 runtime remain unverified.
 
 ## Subscription import extensions
 

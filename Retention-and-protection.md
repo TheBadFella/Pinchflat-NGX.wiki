@@ -1,6 +1,6 @@
 # Retention, cutoffs and deletion protection
 
-Applies to **2026.10.19**. The clearer warnings and configurable retention schedule shipped in this release. Per-video deletion protection already existed.
+Applies to **2026.11.0**. The clearer warnings and configurable retention schedule first shipped in **2026.10.19**; profile inheritance is included in **2026.11.0**. Per-video deletion protection already existed.
 
 Use this guide when a downloaded video disappears earlier than expected, or when you want to keep a particular video regardless of automatic cleanup.
 
@@ -8,15 +8,19 @@ Use this guide when a downloaded video disappears earlier than expected, or when
 
 Open a source and choose **Edit** to review **Download Cutoff Date** and **Retention Period (days)**. Switch to Advanced editing mode if a setting is hidden.
 
-| Rule                 | Compared fields                                             | When automatic cleanup can remove files                                                                             |
-| -------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Download cutoff      | Video publication date and source Download Cutoff Date      | The publication date is earlier than the configured cutoff date. Videos published on the cutoff day are included.   |
-| Age-based retention  | Video download time, source retention days and current time | The download time plus the configured number of days has passed. Deletion happens when scheduled cleanup next runs. |
-| Per-video protection | Prevent Automatic Deletion                                  | When enabled, both automatic cleanup rules skip that video. Manual deletion is still allowed.                       |
+| Rule                 | Compared fields                                                | When automatic cleanup can remove files                                                                             |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Download cutoff      | Video publication date and source Download Cutoff Date         | The publication date is earlier than the configured cutoff date. Videos published on the cutoff day are included.   |
+| Age-based retention  | Video download time, effective retention days and current time | The download time plus the configured number of days has passed. Deletion happens when scheduled cleanup next runs. |
+| Per-video protection | Prevent Automatic Deletion                                     | When enabled, both automatic cleanup rules skip that video. Manual deletion is still allowed.                       |
 
-The download cutoff affects both automatic download eligibility and cleanup of existing downloads. A manual download does not automatically protect a video from later cleanup. Blank or zero retention means **No age-based deletion**; cutoff cleanup can still apply. Pausing downloads does not disable these cleanup rules.
+The download cutoff affects both automatic download eligibility and cleanup of existing downloads. A manual download does not automatically protect a video from later cleanup. In **2026.11.0**, blank source retention inherits **Default retention period (days)** from its media profile. A positive source value overrides the profile; source `0` explicitly disables age-based expiry. If neither source nor profile supplies a positive value, there is no age-based expiry. Cutoff cleanup still applies. Changing a profile default or reassigning a source can make existing downloads eligible for deletion at the next cleanup run. Pausing downloads does not disable these cleanup rules.
 
 **Indexing Cutoff Date** is a different field: it limits which publication dates are indexed. When both cutoffs are set, the indexing cutoff must be on or before the download cutoff. Moving the download cutoff earlier cannot recover videos that were never indexed; review indexing settings as well.
+
+## Inherit or override retention
+
+Set **Default retention period (days)** on the media profile, then review the source's effective-value preview. Blank inherits the profile, `0` disables age-based expiry, and a positive number overrides the profile. For example, a video downloaded on **November 1, 2026** with inherited **30 days** reaches its age-based expiry on **December 1, 2026**. A source override of **7 days** instead reaches expiry on **November 8, 2026**. Source `0` disables those age-based dates, while publication-date cutoff cleanup and deletion protection remain separate.
 
 ## Worked example
 
@@ -62,7 +66,7 @@ For unexpected deletion, record the publication date, download time, source cuto
 
 ## Watch protection and saved originals
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. Stable **2026.10.20** does not include it.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
 
 An open watch window or an incident hold protects active media from automatic cutoff and age-based cleanup. Expiry stops checks without deleting a saved original or clearing an incident hold. Without a hold, the current file can follow normal cleanup rules after expiry. Manual **Prevent Automatic Deletion** remains independent. Deleting a watched media/source/profile record requires explicitly ending watch protection first; that confirmation permanently deletes any saved original and its archived sidecars, while retaining the current file. Download anything you want to keep before confirming. See [Watch downloaded videos](Watch-downloaded-videos).
 

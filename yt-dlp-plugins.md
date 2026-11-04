@@ -1,6 +1,6 @@
 # yt-dlp plugins
 
-Upcoming, not yet in a stable release. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
+Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179).
 
 Plugins add extractors or postprocessors to yt-dlp. Open **Settings > yt-dlp > Plugins**.
 

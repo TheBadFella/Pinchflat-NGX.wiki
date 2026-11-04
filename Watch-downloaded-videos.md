@@ -1,6 +1,6 @@
 # Watch downloaded videos for changes
 
-**Upcoming, not yet in a stable release:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173), merged as [`76c8ccf`](https://github.com/TheBadFella/Pinchflat-NGX/commit/76c8ccf3b5a261f56d32fe444c74a0c18abc7804), adds opt-in watch windows and saved originals. The latest stable release, **2026.10.20**, does not include these controls.
+**Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173), merged as [`76c8ccf`](https://github.com/TheBadFella/Pinchflat-NGX/commit/76c8ccf3b5a261f56d32fe444c74a0c18abc7804), adds opt-in watch windows and saved originals. These controls require **2026.11.0** or later.
 
 Use a watch window to check a newly downloaded video's remote duration and visibility for a fixed period. A suspected change blocks replacement; a confirmed change appears in history and queues an Apprise notification. This feature does not compare the remote video's actual content byte by byte.
 
