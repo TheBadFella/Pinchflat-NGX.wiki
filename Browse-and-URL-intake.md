@@ -16,7 +16,7 @@ Library status depends on existing copies and the selected profile. An existing,
 
 ## Paste one video URL
 
-**Upcoming on `dev` ([PR #194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)):** **Paste URL** sits beside **Search** in the search card. On stable **2026.11.0**, it is in the header above that card. Opening and closing the dialog preserves the typed query and selected profile. Closing an untouched dialog leaves an ongoing search running. Escape, the close button and a backdrop click return focus to **Paste URL**.
+**Available in 2026.11.1 ([PR #194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)):** **Paste URL** sits beside **Search** in the search card. On **2026.11.0**, it is in the header above that card. Opening and closing the dialog preserves the typed query and selected profile. Closing an untouched dialog leaves an ongoing search running. Escape, the close button and a backdrop click return focus to **Paste URL**.
 
 1. Choose **Paste URL** on Browse.
 2. Select the media profile and paste a YouTube video, Short or live-stream link.

@@ -18,9 +18,11 @@ The download cutoff affects both automatic download eligibility and cleanup of e
 
 **Indexing Cutoff Date** is a different field: it limits which publication dates are indexed. When both cutoffs are set, the indexing cutoff must be on or before the download cutoff. Moving the download cutoff earlier cannot recover videos that were never indexed; review indexing settings as well.
 
-### Upcoming: channel indexing stops with combined cutoffs
+<a id="upcoming-channel-indexing-stops-with-combined-cutoffs"></a>
 
-The fix in [PR #193](https://github.com/TheBadFella/Pinchflat-NGX/pull/193), addressing [issue #192](https://github.com/TheBadFella/Pinchflat-NGX/issues/192), is upcoming and is **not included in 2026.11.0**. In that release, setting a download cutoff or an effective retention scan date can cause the date filter to skip older uploads before the indexing cutoff can stop the crawl. The result is an unnecessarily long scan.
+### Channel indexing stops with combined cutoffs
+
+The fix in [PR #193](https://github.com/TheBadFella/Pinchflat-NGX/pull/193), addressing [issue #192](https://github.com/TheBadFella/Pinchflat-NGX/issues/192), is included in **2026.11.1**. It is **not included in 2026.11.0**. In that release, setting a download cutoff or an effective retention scan date can cause the date filter to skip older uploads before the indexing cutoff can stop the crawl. The result is an unnecessarily long scan.
 
 With the fix, a YouTube channel tab with an **Indexing Cutoff Date** stops at the first upload rejected by either its indexing cutoff or its download/retention scan date. For example, with an indexing cutoff of **October 1, 2026** and a download cutoff of **November 1, 2026**, the scan stops at the first video whose publication date falls before **November 1**. Videos published on November 1 remain eligible. Entries without an upload date do not trigger this stop.
 

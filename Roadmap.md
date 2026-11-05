@@ -1,8 +1,12 @@
 # Roadmap
 
-Reconciled on **4 November 2026** against release [2026.11.0](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.0), commit `4bdf048454ee5842e6736fe0b9525df60d71dd5c`. A merge into `master` alone does not establish that a release or container image has been published.
+Reconciled on **5 November 2026** against release [2026.11.1](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.1), commit `891d417d2b7ff75730b391b2f4e48301b421c3b2`. A merge into `master` alone does not establish that a release or container image has been published.
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
+
+## Patch release 2026.11.1
+
+Released channel indexing cutoff handling ([#193](https://github.com/TheBadFella/Pinchflat-NGX/pull/193)) and PostgreSQL migration routing, source controls and Browse draft retention ([#194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)). See [cutoffs](Retention-and-protection#upcoming-channel-indexing-stops-with-combined-cutoffs), [migration](SQLite-to-PostgreSQL-migration) and [Browse](Browse-and-URL-intake).
 
 ## Released
 

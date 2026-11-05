@@ -22,6 +22,12 @@ When upgrading to **2026.10.19**, review [API authentication](API-access) if you
 
 Read the [feature guides](Pinchflat-ngx-Features) for the released controls rather than using a PR description as a permanent manual.
 
+## Upgrading to 2026.11.1
+
+This patch fixes channel indexing with combined cutoffs and the SQLite-to-PostgreSQL onboarding route, plus source and Browse controls. It adds no database schema migrations beyond 2026.11.0. See the [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.1), [cutoff guide](Retention-and-protection#upcoming-channel-indexing-stops-with-combined-cutoffs) and [migration guide](SQLite-to-PostgreSQL-migration).
+
+Use `2026.11.1` for SQLite or `2026.11.1-postgres` for PostgreSQL; the corresponding moving tags are `latest` and `latest-postgres`. If upgrading from a release before 2026.11.0, the migration and backup guidance below still applies.
+
 ## Upgrading to 2026.11.0
 
 Back up coherent database, configuration and media state before upgrading, including `.pinchflat-originals` when present. This release adds schema migrations; returning to 2026.10.20 requires restoring that pre-upgrade state, not swapping the image against the upgraded database. Allow startup migrations to finish; PostgreSQL may hold a media-table lock while widening recorded file sizes.
@@ -32,7 +38,7 @@ Version numbers now use **year.month.patch**, starting with **2026.11.0**. The f
 
 ## Stable and development images
 
-Stable SQLite images use `latest` or a version tag such as `2026.11.0`; PostgreSQL uses `latest-postgres` or `2026.11.0-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
+Stable SQLite images use `latest` or a version tag such as `2026.11.1`; PostgreSQL uses `latest-postgres` or `2026.11.1-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
 
 Development images publish through a separate workflow without moving stable tags. Development builds show a **Dev** indicator with commit information; Diagnostics also shows the build SHA. A development image is not a published stable release. Use the exact tag supplied for a test, preserve a coherent backup, and check its build identity before reporting results.
 
