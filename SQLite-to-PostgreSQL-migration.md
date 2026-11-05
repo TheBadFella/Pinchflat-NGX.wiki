@@ -29,7 +29,11 @@ Use your actual connection settings and keep them private. The database adapter 
 
 **Available in 2026.11.0:** [the settings navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169) adds **Config > PostgreSQL Migration** and **Settings > Database > Review PostgreSQL migration**, both opening `/postgres_migration`. The SQLite build shows setup guidance; it cannot start a transfer. The PostgreSQL build retains the existing prepare, migrate and review gates described below. Opening this page does not start a transfer.
 
-The PostgreSQL instance holds background processing and redirects library routes to `/postgres_migration`. Management API writes return 423 while migration review is pending; normal API authentication still applies. This protects the empty target and the copied library from downloads, retention and reconciliation before review. See [API access](API-access).
+The PostgreSQL instance holds background processing while migration review is pending. Management API writes return 423; normal API authentication still applies. This protects the copied library from downloads, retention and reconciliation before review. See [API access](API-access).
+
+**Upcoming on `dev` ([PR #194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)):** When the PostgreSQL transfer is pending, browser navigation goes to `/postgres_migration` before onboarding can change settings or create a source or media profile. Direct creation forms and their submissions are held too. Previously opened interactive pages return to migration review when they reconnect. If both legacy SQLite review and PostgreSQL transfer review are pending, PostgreSQL review opens first. Authentication still runs before the migration gate. On stable **2026.11.0**, open `/postgres_migration` directly before using onboarding; do not create profiles or sources in the target database.
+
+Opening the migration page does not start a copy. A failed or interrupted transfer stays held so you can inspect its status and retry. After confirmation, restart the PostgreSQL container to clear the boot hold. A completed transfer with its boot hold cleared allows normal navigation even if `SQLITE_MIGRATION_SOURCE` remains configured.
 
 Confirm that the old instance is stopped and coherent backups exist, then click **Migrate to Postgres**. The server:
 
