@@ -61,7 +61,7 @@ Transfer exceptions now log the exception type and, for server errors, the Postg
 
 ## Upcoming: large-library transfer fixes
 
-**Upcoming in dev ([PR #198](https://github.com/TheBadFella/Pinchflat-NGX/pull/198)):** These changes address [Discussion #197](https://github.com/TheBadFella/Pinchflat-NGX/discussions/197). They are not part of the stable images.
+**Available in dev ([PR #198](https://github.com/TheBadFella/Pinchflat-NGX/pull/198)):** These changes address [Discussion #197](https://github.com/TheBadFella/Pinchflat-NGX/discussions/197). They are not part of the stable images.
 
 Readback validation uses the last copied ID to fetch the next batch. It avoids repeatedly scanning earlier rows as a large table progresses. This does not guarantee a particular transfer time; database and storage performance still matter.
 
