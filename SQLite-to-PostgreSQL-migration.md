@@ -59,6 +59,20 @@ If a transfer failed because of a large size, keep the old instance stopped and 
 
 Transfer exceptions now log the exception type and, for server errors, the PostgreSQL error code. The review report still shows `transfer_failed`; inspect the container log for the cause. Exception messages and copied values are omitted because they can contain credentials.
 
+## Upcoming: large-library transfer fixes
+
+**Upcoming in dev ([PR #198](https://github.com/TheBadFella/Pinchflat-NGX/pull/198)):** These changes address [Discussion #197](https://github.com/TheBadFella/Pinchflat-NGX/discussions/197). They are not part of the stable images.
+
+Readback validation uses the last copied ID to fetch the next batch. It avoids repeatedly scanning earlier rows as a large table progresses. This does not guarantee a particular transfer time; database and storage performance still matter.
+
+Timestamps are normalized to the target column's precision before copying and validation. For second-precision columns, `2026-10-07 01:02:03.987654` becomes `2026-10-07 01:02:03`. Job timestamps in columns that support microseconds retain their fractions. The SQLite source remains unchanged.
+
+If validation fails, the log and migration report identify the table, source and target row counts, and whether the count or field checksum differed. Copied values and credentials are omitted. Keep the migration held and include these details when reporting the failure.
+
+The migration screen explains the automatic checks before starting. If an attempt fails, it shows the next action for the reported error and, for a validation mismatch, the table and counts. Correct the cause, confirm the stopped-instance and backup checkboxes again, then choose **Retry migration**. Processing stays held until a successful copy is reviewed and the container is restarted. Integrity failures require a coherent source or backup; the importer does not delete source rows to bypass them.
+
+Before creating a new snapshot, each attempt removes earlier `sqlite-before-postgres-*.db` files in the backup directory, then checks free space. The currently opened source and backups with other names are retained. Keep your separate coherent config/download backup: an earlier migration snapshot is removed even if the new attempt fails. Do not use the migration snapshot directory to retain historical copies with this filename pattern.
+
 ## Errors and retry
 
 A failed copy rolls back the target application rows. The original database and unique snapshots remain available. Keep the old container stopped and fix the reported condition before retrying:
