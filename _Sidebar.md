@@ -22,6 +22,7 @@
 
 - [Source settings](Source-settings)
 - [Download settings](Download-settings)
+- [Scoped yt-dlp options](Download-settings#custom-yt-dlp-options-for-a-profile-source-or-video)
 - [yt-dlp plugins](yt-dlp-plugins)
 - [API access](API-access)
 - [Installation](Installation)

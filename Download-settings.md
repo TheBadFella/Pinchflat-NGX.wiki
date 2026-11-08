@@ -8,6 +8,45 @@ Applies to **2026.11.0**. Use this page to locate existing download settings; us
 2. Open the source's **Edit** form for its Cookie Behaviour, player client, availability rules and profile. Switch to Advanced editing mode if needed.
 3. Save changes, then check the next indexing or download job. Provider requirements still apply; changing a setting does not grant access to restricted media.
 
+## Custom yt-dlp options for a profile, source or video
+
+Checked against the released **2026.11.2** source on November 8, 2026. Scoped config files are existing functionality; they do not require a new application release.
+
+The extra yt-dlp options editor in Settings changes `base-config.txt`, which applies to every download. To limit an option to one media profile, source or video, create a separate text file in your config directory's `extras/yt-dlp-configs/` folder. Scoped files are created manually.
+
+| Apply options to | Filename |
+| --- | --- |
+| Every download | `base-config.txt` |
+| Sources assigned to one media profile | `media-profile-<profile-id>-config.txt` |
+| One source | `source-<source-id>-config.txt` |
+| One video | `media-item-<media-item-id>-config.txt` |
+
+Use the saved record's numeric ID, not its name or YouTube ID. Open the profile, source or video in the app and read the ID from its URL. For example, `/media_profiles/1` or `/media_profiles/1/edit` identifies media profile `1`.
+
+### Example: download only videos published on or before August 19, 2020
+
+1. Open the media profile and check its numeric ID. This example uses `1`.
+2. In the host folder mounted as `/config`, create `extras/yt-dlp-configs/media-profile-1-config.txt`. With the standard Docker mount, its container path is `/config/extras/yt-dlp-configs/media-profile-1-config.txt`. If you set `EXTRAS_PATH`, use that directory's `yt-dlp-configs/` folder instead; see [Environment variables](Environment-Variables).
+3. Put this option in the file and save it:
+
+   ```text
+   --datebefore 20200819
+   ```
+
+4. Ensure the intended sources use that media profile. The file is read when download options are built; no restart is needed. Put additional options on separate lines.
+
+For those sources, yt-dlp excludes downloads whose publication date is after August 19, 2020. The date refers to publication, not when Pinchflat-ngx downloads the video. Other media profiles do not load this profile's file. Keep the option out of `base-config.txt` if you want it limited to this profile.
+
+### Scope, precedence and recovery
+
+- These files apply to **downloads only**, not indexing. Videos outside the date limit can still appear in the library. Saving a config file does not delete or move existing downloads.
+- Non-empty files are combined. For conflicting options, priority is **media item > source > media profile > base config**. More specific files can therefore override a profile option.
+- Source download cutoffs, indexing cutoffs and retention remain separate rules. A source download cutoff excludes publications before its configured date; combining it with `--datebefore` can leave no eligible dates. Review [Retention and protection](Retention-and-protection) when combining filters.
+- To remove a scoped option, edit the file, empty it or delete it. This affects later download attempts. In 2026.11.2, a download rejected by a yt-dlp filter is recorded as a permanent failure rather than repeatedly retried. After correcting the filter, use **Force Retry** for an affected item; see [Download recovery](Download-recovery).
+- Custom yt-dlp options can conflict with the arguments Pinchflat-ngx uses to track downloads. Keep changes focused and remove the custom option first when troubleshooting unexpected behavior.
+
+For the inherited file format and precedence rules, see the [upstream custom yt-dlp options guide](https://github.com/kieraneglin/pinchflat/wiki/%5BAdvanced%5D-Custom-yt%E2%80%90dlp-options#scoped-configs).
+
 ## Available controls
 
 - Upload, paste, and inspect the shared `cookies.txt` file in Settings.
@@ -18,7 +57,7 @@ Applies to **2026.11.0**. Use this page to locate existing download settings; us
 - Use **Retry Now** for transient failures. **Force Retry** can attempt a permanent failure. On Home > Failed, filter by All, Transient, or Permanent failures.
 - Treat YouTube rate limits and similar bot-challenge responses as transient, not as a permanent download block.
 - Select stable, nightly, frozen-nightly, fallback, or pinned yt-dlp update policies.
-- Maintain extra yt-dlp options through Settings.
+- Maintain global extra yt-dlp options through Settings, or use [scoped config files](#custom-yt-dlp-options-for-a-profile-source-or-video) for one profile, source or video.
 - Configure source-specific cookie behavior where authentication requirements differ.
 - Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices.
 - Preserve structured error text and queue state for diagnostics and retry workflows.
