@@ -1,6 +1,6 @@
 # Move an existing SQLite library to PostgreSQL
 
-Applies to **2026.11.0**. Upgrade the SQLite source to the matching version before preparing its retained snapshot.
+Applies to **2026.11.2**. Upgrade the SQLite source to the matching version before preparing its retained snapshot.
 
 SQLite remains supported. Switching images alone does not transfer your library. This optional flow copies data only after you click **Migrate to Postgres** in the configured PostgreSQL build.
 
@@ -59,23 +59,27 @@ If a transfer failed because of a large size, keep the old instance stopped and 
 
 Transfer exceptions now log the exception type and, for server errors, the PostgreSQL error code. The review report still shows `transfer_failed`; inspect the container log for the cause. Exception messages and copied values are omitted because they can contain credentials.
 
-## Upcoming: large-library transfer fixes
+<a id="upcoming-large-library-transfer-fixes"></a>
 
-**Available in dev ([PR #198](https://github.com/TheBadFella/Pinchflat-NGX/pull/198)):** These changes address [Discussion #197](https://github.com/TheBadFella/Pinchflat-NGX/discussions/197). They are not part of the stable images.
+## Large-library transfer fixes
+
+**Available in 2026.11.2 ([PR #198](https://github.com/TheBadFella/Pinchflat-NGX/pull/198), [PR #199](https://github.com/TheBadFella/Pinchflat-NGX/pull/199)):** These changes address [Discussion #197](https://github.com/TheBadFella/Pinchflat-NGX/discussions/197). Stable releases through **2026.11.1** do not include them.
 
 Readback validation uses the last copied ID to fetch the next batch. It avoids repeatedly scanning earlier rows as a large table progresses. This does not guarantee a particular transfer time; database and storage performance still matter.
 
-Timestamps are normalized to the target column's precision before copying and validation. For second-precision columns, `2026-10-07 01:02:03.987654` becomes `2026-10-07 01:02:03`. Job timestamps in columns that support microseconds retain their fractions. The SQLite source remains unchanged.
+Timestamps are normalized to the target column's precision before copying and validation. For second-precision columns, `2026-10-07 01:02:03.987654` becomes `2026-10-07 01:02:03`. Job timestamps in columns that support microseconds retain their fractions. The SQLite source remains unchanged. Whole-number progress values such as `100` and `100.0` are normalized before validation, so equivalent SQLite and PostgreSQL float values do not produce a false checksum mismatch.
 
-If validation fails, the log and migration report identify the table, source and target row counts, and whether the count or field checksum differed. Copied values and credentials are omitted. Keep the migration held and include these details when reporting the failure.
+If validation fails, the log and migration report identify the table, source and target row counts, and whether the count or field checksum differed. For field-checksum mismatches, diagnostics can also identify the differing row ID, column and value types without revealing the copied values. Copied values and credentials are omitted. Keep the migration held and include these details when reporting the failure.
 
 The migration screen explains the automatic checks before starting. If an attempt fails, it shows the next action for the reported error and, for a validation mismatch, the table and counts. Correct the cause, confirm the stopped-instance and backup checkboxes again, then choose **Retry migration**. Processing stays held until a successful copy is reviewed and the container is restarted. Integrity failures require a coherent source or backup; the importer does not delete source rows to bypass them.
 
 Before creating a new snapshot, each attempt removes earlier `sqlite-before-postgres-*.db` files in the backup directory, then checks free space. The currently opened source and backups with other names are retained. Keep your separate coherent config/download backup: an earlier migration snapshot is removed even if the new attempt fails. Do not use the migration snapshot directory to retain historical copies with this filename pattern.
 
+The same release widens all three task progress byte counters to 64 bits on PostgreSQL. This fixes progress-update crashes during new downloads above 2 GiB as well as transfers containing large task counters. The earlier media-size fix alone did not cover these task columns. See [large-download recovery](Download-recovery#postgresql-progress-errors-above-2-gib).
+
 ## Errors and retry
 
-A failed copy rolls back the target application rows. The original database and unique snapshots remain available. Keep the old container stopped and fix the reported condition before retrying:
+A failed copy rolls back the target application rows. The original database remains available, along with any snapshot created by the current attempt; earlier matching migration snapshots may already have been pruned as described above. Keep the old container stopped and fix the reported condition before retrying:
 
 | Result                                                                                    | Action                                                                                                                                            |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

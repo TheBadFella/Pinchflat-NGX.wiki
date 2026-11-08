@@ -22,6 +22,16 @@ When upgrading to **2026.10.19**, review [API authentication](API-access) if you
 
 Read the [feature guides](Pinchflat-ngx-Features) for the released controls rather than using a PR description as a permanent manual.
 
+## Upgrading to 2026.11.2
+
+This release adds [bulk failed-download retries](Download-recovery#retry-failed-downloads-in-bulk), [discarded-job reset controls](Diagnostics#queue-controls), and [large-library transfer fixes](SQLite-to-PostgreSQL-migration#large-library-transfer-fixes). It also fixes new PostgreSQL downloads failing above 2 GiB, including [issue #201](https://github.com/TheBadFella/Pinchflat-NGX/issues/201).
+
+Back up coherent database, config and media state first. PostgreSQL startup automatically widens the task progress downloaded-byte, total-byte and speed columns to 64 bits. Allow it to finish; changing these columns may hold a table lock. SQLite keeps its existing 64-bit task counters without rebuilding the table. Retry affected downloads after the migration; discarded jobs need an explicit retry. Changing image tags does not reverse the schema change or restore a pre-upgrade database.
+
+For SQLite-to-PostgreSQL transfers, upgrade the SQLite source to the matching version first. New transfer attempts prune earlier `sqlite-before-postgres-*.db` snapshots before checking free space. Keep a separate coherent config/media backup; do not rely on that snapshot directory for history.
+
+Use `2026.11.2` for SQLite or `2026.11.2-postgres` for PostgreSQL; moving tags are `latest` and `latest-postgres`. See the [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.2).
+
 ## Upgrading to 2026.11.1
 
 This patch fixes channel indexing with combined cutoffs and the SQLite-to-PostgreSQL onboarding route, plus source and Browse controls. It adds no database schema migrations beyond 2026.11.0. See the [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.1), [cutoff guide](Retention-and-protection#upcoming-channel-indexing-stops-with-combined-cutoffs) and [migration guide](SQLite-to-PostgreSQL-migration).
@@ -38,7 +48,7 @@ Version numbers now use **year.month.patch**, starting with **2026.11.0**. The f
 
 ## Stable and development images
 
-Stable SQLite images use `latest` or a version tag such as `2026.11.1`; PostgreSQL uses `latest-postgres` or `2026.11.1-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
+Stable SQLite images use `latest` or a version tag such as `2026.11.2`; PostgreSQL uses `latest-postgres` or `2026.11.2-postgres`. Existing `ghcr.io/thebadfella/pinchyt` aliases remain supported.
 
 Development images publish through a separate workflow without moving stable tags. Development builds show a **Dev** indicator with commit information; Diagnostics also shows the build SHA. A development image is not a published stable release. Use the exact tag supplied for a test, preserve a coherent backup, and check its build identity before reporting results.
 

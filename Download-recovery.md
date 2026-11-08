@@ -1,6 +1,6 @@
 # Recover failed downloads and replace existing media
 
-Applies to **2026.11.0**. Failure guidance and preservation of existing playable media during replacement downloads remain available; this release also stops automatic retries for confirmed filter skips.
+Applies to **2026.11.2**. This release adds separate bulk retries for transient and permanent failures. Existing failure guidance, filter-skip handling and preservation of playable media during replacement downloads remain available.
 
 ## Find the actual failure
 
@@ -28,6 +28,23 @@ Use **Retry Now** for a transient failure. **Force Retry** can attempt a permane
 Check the resulting queue state and, after completion, the media detail page and file playback. A queued response means work was accepted, not that the file is already downloaded. If a video's publication date falls before its source cutoff, review the dated warning and [protect it](Retention-and-protection#protect-a-video) before downloading when you want to keep it.
 
 For an age-restricted download that transferred its media file but failed while fetching its internal thumbnail, see [thumbnail recovery and the 2026.10.20 workaround](Download-settings#upcoming-authenticated-thumbnail-recovery). The fixes ship in **2026.11.0**. Upgrade, then retry the affected item.
+
+## Retry failed downloads in bulk
+
+**Available in 2026.11.2:** Open **Home > Failed** to retry across all sources, or open a source's **Failed** media tab to limit the action to that source.
+
+- **Retry Transient Failed** queues another attempt for transient failures. It does not force permanently blocked downloads.
+- **Force Retry Permanent** asks for confirmation, then queues forced attempts for permanently failed, download-prevented items. Correct cookies, filters, access or storage problems first; forcing a retry cannot make unavailable media accessible.
+
+These bulk actions apply to all matching failures in that scope, including rows hidden by search, filters or pagination. Each control appears only when its failure type is present. Check the feedback and resulting queue state; successful queueing is not proof of a completed download.
+
+If the job exhausted its attempts, inspect **Settings > Diagnostics > Failed Jobs > Discarded** and use **Reset All Discarded Jobs** when appropriate. That action covers discarded jobs across worker types, not only downloads. See [queue controls](Diagnostics#queue-controls).
+
+## PostgreSQL progress errors above 2 GiB
+
+**2026.11.2** widens the task table's downloaded bytes, total bytes and download speed to PostgreSQL `bigint`. Earlier versions through **2026.11.1** can stop a new large download with `Postgrex expected an integer in -2147483648..2147483647`, even when the media-size column is already 64-bit. See [issue #201](https://github.com/TheBadFella/Pinchflat-NGX/issues/201).
+
+Back up, upgrade and allow the automatic startup migration to finish, then retry affected work as needed. A retryable job can run automatically; a discarded job needs an explicit retry. Existing media files do not need deletion to correct the schema. See [upgrading and rollback](Upgrading-and-Rollback#upgrading-to-2026112).
 
 ## Replace a downloaded file safely
 

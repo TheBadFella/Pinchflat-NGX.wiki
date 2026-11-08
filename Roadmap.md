@@ -1,8 +1,14 @@
 # Roadmap
 
-Reconciled on **5 November 2026** against release [2026.11.1](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.1), commit `891d417d2b7ff75730b391b2f4e48301b421c3b2`. A merge into `master` alone does not establish that a release or container image has been published.
+Reconciled on **7 November 2026** against release [2026.11.2](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.2), commit `2c26184cbcd7a669e8217b1c12dc745f3ffa6bc7`. A merge into `master` alone does not establish that a release or container image has been published.
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
+
+## Patch release 2026.11.2
+
+Released bulk retries for permanently failed downloads, separate transient retry controls and bulk reset for discarded jobs. See [download recovery](Download-recovery#retry-failed-downloads-in-bulk) and [Diagnostics](Diagnostics#queue-controls).
+
+PostgreSQL fixes cover large-library transfers, timestamp and float validation mismatches ([#198](https://github.com/TheBadFella/Pinchflat-NGX/pull/198), [#199](https://github.com/TheBadFella/Pinchflat-NGX/pull/199)), and new downloads whose task progress exceeds 2 GiB ([#201](https://github.com/TheBadFella/Pinchflat-NGX/issues/201)). See [migration recovery](SQLite-to-PostgreSQL-migration#large-library-transfer-fixes) and [upgrade notes](Upgrading-and-Rollback#upgrading-to-2026112). The maintainer release automation is also included; it does not change installation settings.
 
 ## Patch release 2026.11.1
 

@@ -33,15 +33,18 @@ Remove client secrets, cookies, tokens, local paths, and private media details b
 
 For item-level failure explanations, actual queue states, Retry Now/Force Retry and replacement safety, start with [download recovery](Download-recovery). For deletion after a cutoff or retention expiry, use [retention and protection](Retention-and-protection).
 
-The queue diagnostics page can reset or cancel individual jobs and clear discarded queues. Read the job's error before
-changing it: repeated authentication, rate-limit, or filesystem errors usually need their root cause fixed first.
+Read the job's error before changing it: repeated authentication, rate-limit or filesystem errors usually need their root cause fixed first.
+
+**Available in 2026.11.2:** Under **Failed Jobs**, **Reset All Retryable Jobs** makes retryable work available immediately while preserving attempt counts and error history. **Reset All Discarded Jobs** gives jobs that exhausted their attempts another chance. These are separate actions with confirmations and apply to all jobs in the chosen state, across worker types, including jobs beyond the displayed rows. Neither action resets currently executing jobs.
+
+Individual reset/requeue controls remain available. **Requeue** stops the current job and submits a fresh copy behind waiting work; use it carefully for a genuinely hung or blocking job. Deleting a discarded job removes its queue record; it does not repair the underlying failure. Startup recovery handles jobs interrupted by shutdown.
 
 Lower download concurrency in Settings if YouTube rate-limits the server. Rate-limit and similar bot-challenge
 responses are treated as transient download failures, not as a permanent download block. If a
 `YT_DLP_*_WORKER_CONCURRENCY` environment variable is set, it overrides the interface until removed.
 
 On Home and source media tables, **Retry Now** retries a transient failure. **Force Retry** can attempt a permanent
-failure. Failed history can be filtered by All, Transient, or Permanent.
+failure. Failed history can be filtered by All, Transient, or Permanent. In **2026.11.2**, separate **Retry Transient Failed** and **Force Retry Permanent** bulk controls cover all sources on Home or the current source on its failed-media tab. See [bulk retry scope and limits](Download-recovery#retry-failed-downloads-in-bulk).
 
 ## PO-token provider
 
