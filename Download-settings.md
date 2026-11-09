@@ -47,6 +47,19 @@ For those sources, yt-dlp excludes downloads whose publication date is after Aug
 
 For the inherited file format and precedence rules, see the [upstream custom yt-dlp options guide](https://github.com/kieraneglin/pinchflat/wiki/%5BAdvanced%5D-Custom-yt%E2%80%90dlp-options#scoped-configs).
 
+<a id="upcoming-scoped-yt-dlp-options-ui"></a>
+
+### In-app scoped options editor (upcoming in next release)
+
+Merged to `dev` in [PR #209](https://github.com/TheBadFella/Pinchflat-NGX/pull/209) for the next release.
+
+In addition to manual file editing on disk, custom yt-dlp options can be managed directly in the Pinchflat-ngx interface:
+- **Media Profiles**: Open **Media Profiles > Edit > Advanced** to configure profile-scoped options.
+- **Sources**: Open **Sources > Edit > Advanced** to configure source-scoped options.
+- **Media Items**: Open any video edit page to set item-scoped options, or provide options directly in the Browse intake dialogs (**Paste URL** and **Video details** modal).
+- **Inheritance indicators**: The editor displays active status badges for inherited parent scopes (Base, Profile, and Source) without modifying parent files.
+- **Limits and concurrency protection**: Input is bounded to 64,000 bytes per file. Saves use atomic replacement with concurrent-edit collision detection (`:stale_conflict`), preserving submitted drafts in the view so edits are not lost. Options submitted during intake are buffered durably in `media_item_option_handoffs` across application restarts until the media item record is persisted.
+
 ## Available controls
 
 - Upload, paste, and inspect the shared `cookies.txt` file in Settings.
