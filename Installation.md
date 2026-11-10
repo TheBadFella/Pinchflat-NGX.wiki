@@ -120,10 +120,227 @@ writable and different from the media root. See [Environment Variables](Environm
 
 ## File permissions
 
-Both mounted directories must be writable by the user that runs the container. Do not run the container as root solely
-to bypass a permissions error; files created as root can become inaccessible to media servers and backup jobs.
+**Upcoming, merged to dev in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
 
-The image uses a default `UMASK` of `022`. Override it only when your storage layout requires different permissions.
+The container starts as root (`0:0`) by default. Startup supports three identity
+modes:
+
+1. **Legacy root** (default): neither `PUID` nor `PGID` is set. Startup behaviour is
+   unchanged.
+2. **Direct Docker user**: set Docker's `user: 'UID:GID'` (or `docker run --user
+   UID:GID`). Startup runs as that identity and checks the mounted paths. Privileged
+   ownership preparation is not available.
+3. **Root preparation then drop**: start as root and set both `PUID` and `PGID`.
+   Startup validates the pair, prepares the configured application directories,
+   optionally repairs existing application-state ownership, and permanently drops to
+   `PUID:PGID` before runtime setup, migrations and the application.
+
+`PUID` and `PGID` are the only supported names. `GID`, `GUID` and `TUID` are not
+aliases. Both values must be nonzero decimal integers no greater than 2147483647.
+The numeric identity does not need an entry in `/etc/passwd`.
+
+### Prepare directories and drop privileges
+
+```yaml
+services:
+  pinchflat-ngx:
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest
+    environment:
+      TZ: America/Regina
+      PUID: "1000"
+      PGID: "1000"
+      # FIX_PERMISSIONS: "1" # explicit repair of existing application state
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    restart: unless-stopped
+```
+
+When the container starts as root and both IDs are set:
+
+- `PUID` and `PGID` are validated before any filesystem change.
+- Setting only one of them, an empty value, zero, a negative or nonnumeric value, an
+  ID above 2147483647, or an unsupported `FIX_PERMISSIONS` value stops startup before
+  any write.
+- Missing top-level directories are created and changed to `PUID:PGID`:
+  `CONFIG_PATH`, `MEDIA_PATH`, the SQLite `DATABASE_PATH` parent, `EXTRAS_PATH`, the
+  `LOG_PATH` parent, `POSTGRES_BACKUP_PATH`, `METADATA_PATH`, `TZ_DATA_PATH` and the
+  optional `DOWNLOAD_STAGING_PATH`. The image's dedicated
+  `/etc/elixir_tzdata_data` directory is included when it exists.
+- **Existing descendants are not changed by default.** Existing root-owned files can
+  still block startup. Use `FIX_PERMISSIONS=1` or repair them explicitly after a
+  backup.
+- After preparation, startup drops to `PUID:PGID` with `setpriv`, clears root
+  capabilities and retains nonzero supplementary groups supplied through
+  `group_add`. Group `0` is discarded.
+- Runtime setup, permission probes, migrations and Pinchflat then run as `PUID:PGID`.
+  The private runtime directory is created after the drop, by the selected user.
+
+### `FIX_PERMISSIONS`
+
+`FIX_PERMISSIONS` defaults to `0`. Only `0` and `1` are accepted, and it is valid only
+when the container starts as root with both `PUID` and `PGID` set.
+
+With `FIX_PERMISSIONS=1`, startup recursively repairs ownership of application state:
+
+- `CONFIG_PATH`;
+- the configured `TZ_DATA_PATH` (including `/etc/elixir_tzdata_data` when configured).
+
+It does **not** recurse into `MEDIA_PATH` or any download tree. Only the top-level
+download destination is prepared. Directories outside those two repair roots, such as
+an overridden extras, metadata, log, backup, staging or PostgreSQL backup path, get
+top-level preparation only.
+
+The repair changes ownership, not file contents or permission modes. Before the first
+change it rejects:
+
+- protected system roots such as `/`, `/etc`, `/usr`, `/app` and `/bin`;
+- a `CONFIG_PATH` or `TZ_DATA_PATH` that overlaps `MEDIA_PATH`;
+- symlinked roots or ancestors;
+- nested mounts under a repair root.
+
+A rejected configuration stops without writing. A later `chown` failure is reported as
+a partial repair; startup does not continue with root fallback. Repair can be slow on
+large trees and can fail on read-only storage, NFS root-squash, SMB or ACL-controlled
+mounts. Stop other writers and back up the data first.
+
+Ownership changes apply to the host files behind a bind mount. They do not repair
+storage-server ACL rules, root-squash settings or read-only mounts.
+
+### Direct Docker `user:`
+
+Docker's native `user:` value works without `PUID`/`PGID`:
+
+```yaml
+services:
+  pinchflat-ngx:
+    image: ghcr.io/thebadfella/pinchflat-ngx:latest
+    user: '99:100'
+    environment:
+      TZ: America/Regina
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    restart: unless-stopped
+```
+
+The same value works with `docker run --user 99:100`. There is no separate non-root
+image. The UID does not need an entry in `/etc/passwd`.
+
+If you combine `user:` with `PUID`/`PGID`, the actual starting UID and GID must match
+the pair. A mismatch stops startup before any write. A matching pair uses the direct
+path and reports that privileged ownership preparation is unavailable. Leaving
+`PUID`/`PGID` unset is simpler when you use `user:`.
+
+`user:` changes the container process identity. It does not configure a rootless Docker
+daemon. See the [rootless mode documentation](https://docs.docker.com/engine/security/rootless/)
+if you need that separate host-level change.
+
+### Prepare host directories
+
+- `./config`, `./downloads`, and any path you override must be writable by the selected
+  UID and GID.
+- With `PUID`/`PGID`, root can prepare the top-level directories in the container. The
+  host bind mount must still allow `chown`; read-only, NFS root-squash, SMB and
+  ACL-controlled mounts may reject it.
+- Add supplementary groups when shared media storage needs them:
+
+  ```yaml
+  services:
+    pinchflat-ngx:
+      user: '99:100'
+      group_add:
+        - '1000'
+  ```
+
+  The same `group_add` groups are retained after a `PUID`/`PGID` privilege drop. Group
+  `0` is never retained.
+- Stop other writers and back up the data before changing ownership. Do not run a blanket
+  recursive `chown -R` or `chmod -R` over an existing library; it can change files you did
+  not intend to touch.
+- `UMASK` defaults to `022` and is applied after the identity is selected. Override it
+  only when your storage layout requires different permissions.
+
+### What startup checks
+
+Before migrations and the web server, startup checks that it can write to the paths the
+application actually uses:
+
+- media, metadata, extras, temporary files and tzdata;
+- the parent directory of the log file;
+- the parent directory of the SQLite database, or the PostgreSQL backup directory;
+- the download staging directory when configured;
+- the directory containing `yt-dlp`, so updates can replace it.
+
+Each check writes a unique hidden probe file and removes it. Existing files are not
+touched. A failure exits with the exact path and the running `uid:gid`, and no jobs start.
+The message also lists the matching path environment variables.
+
+### Private runtime directory
+
+Startup creates `/tmp/pinchflat-runtime-<uid>/` with `bin/`, `home/` and `tmp/` owned by
+the running UID with mode `0700`. This happens after a `PUID`/`PGID` privilege drop, so the
+tree is owned by the selected user, not root.
+
+- `/usr/local/bin/yt-dlp` stays a root-owned `0755` seed. Startup copies it to
+  `bin/yt-dlp` only when that file does not exist yet, then prepends `bin/` to `PATH`.
+- Existing runtime directories, the yt-dlp copy, and the seed target are checked for
+  symlinks, foreign ownership, group/world permissions and unreadable modes. Startup
+  refuses to use an unsafe path. It does not chown, chmod or fall back to root.
+- `HOME` is preserved when it is an existing writable directory other than `/`.
+  Otherwise it becomes the private `home/`.
+- `TMPDIR` becomes the private `tmp/` when it is unset or `/tmp`. An explicitly set
+  `TMPDIR` must be a real directory owned by the running UID and writable; otherwise
+  startup fails. Python and the JavaScript challenge solver then use that directory.
+
+`TMPFILE_PATH` defaults to `<TMPDIR>/pinchflat/data`, outside the private `bin/`
+directory. An explicit `TMPFILE_PATH` still takes precedence.
+
+`PATH`, `HOME` and `TMPDIR` are set before the release loads runtime configuration, so
+`MEDIA_PATH`, `CONFIG_PATH`, `METADATA_PATH`, `EXTRAS_PATH`, `LOG_PATH`, `TZ_DATA_PATH`,
+`DATABASE_PATH`, `DOWNLOAD_STAGING_PATH` and `POSTGRES_BACKUP_PATH` keep working as
+overrides. An unusable override fails the permission check with its path.
+
+### Restart and recreation
+
+- `docker compose restart` keeps `/tmp/pinchflat-runtime-<uid>/bin/yt-dlp`, so a completed
+  update stays in place.
+- Recreating the container (`docker compose up --force-recreate`, an image update, or a
+  new container) removes that runtime tree. Startup seeds the image's yt-dlp again, then
+  the boot update policy re-applies the configured version. Until that job finishes, the
+  container runs the baked-in version.
+- The runtime directory is separate from application temporary-data cleanup. Cleanup of
+  `TMPFILE_PATH` does not delete the active yt-dlp copy.
+
+### QuickJS-NG instead of Deno
+
+Upcoming images include QuickJS-NG `0.18.0` at `/usr/local/bin/qjs` as yt-dlp's
+JavaScript runtime. Deno is no longer installed. Node remains in the image only as a
+build tool for assets.
+
+The application passes
+`--no-js-runtimes --js-runtimes quickjs:/usr/local/bin/qjs`
+after user and plugin config locations. A base or plugin config file therefore cannot
+select a missing runtime or disable JavaScript solving. There is no remote EJS component
+download.
+
+The upstream MIT license notice is installed at
+`/usr/share/licenses/quickjs-ng/LICENSE`.
+
+### yt-dlp updates
+
+An update is written to a sibling candidate file and validated before it replaces the
+working executable. Validation requires:
+
+- the packaged `qjs` to run `--version`;
+- the candidate to return a non-empty `--version`;
+- the candidate to accept `--no-js-runtimes --js-runtimes quickjs:<path>` during real
+  option parsing, not only the short `--version` path.
+
+If validation fails, the previous executable stays in place and the candidate is removed.
+The update policy keeps its existing stable, nightly, frozen, nightly-until-stable and
+pinned behaviour. The direct nightly fallback writes to a sibling file in the writable
+runtime `bin/` directory, validates it, and renames it into place.
 
 ## Secure the web interface
 

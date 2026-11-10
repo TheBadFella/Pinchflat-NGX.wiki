@@ -107,6 +107,93 @@ These defaults match the published image and normally should not be changed.
 | `TMPFILE_PATH`  | System temporary directory under `pinchflat/data` |
 | `TZ_DATA_PATH`  | `/config/extras/elixir_tz_data`                   |
 
+## Container identity
+
+**Upcoming, merged to dev in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
+
+
+| Variable | Default | Behaviour |
+| --- | --- | --- |
+| `PUID` | unset | Numeric user ID to prepare for and run as. Must be set together with `PGID`. |
+| `PGID` | unset | Numeric group ID to prepare for and run as. Must be set together with `PUID`. |
+| `FIX_PERMISSIONS` | `0` | Accepts `0` or `1`. With `1`, recursively repair ownership of application state after a root start. |
+| `UMASK` | `022` | Applied after the identity is selected. |
+
+`PUID` and `PGID` are the only supported names. `GID`, `GUID` and `TUID` are not
+aliases. Both values must be nonzero decimal integers no greater than 2147483647. The
+identity does not need an entry in `/etc/passwd`.
+
+The pair behaves as follows:
+
+| Starting identity | `PUID`/`PGID` | Result |
+| --- | --- | --- |
+| Root | neither set | Existing root startup is unchanged. |
+| Root | both set | Prepare permitted directories, then permanently drop to `PUID:PGID` before runtime setup, migrations and the application. |
+| Non-root | neither set | Direct Docker `user:` startup is unchanged. |
+| Non-root | both set and matching | Direct path. Privileged ownership preparation is unavailable. |
+| Non-root | both set and different | Startup fails before writes. Docker `user:`/`--user` conflicts with the requested pair. |
+| Any | only one, empty, zero, negative, nonnumeric or above 2147483647 | Startup fails before writes. |
+
+When combined with Docker's `user:`/`--user`, the actual starting UID and GID must match
+the pair. Remove `user:` or set it to the same IDs.
+
+`FIX_PERMISSIONS=1` is valid only when the container starts as root with both `PUID` and
+`PGID` set. It repairs ownership of `CONFIG_PATH` and the configured `TZ_DATA_PATH`
+recursively. It never recurses into `MEDIA_PATH` or any download tree, and it does not
+change file contents or permission modes. Dangerous roots, config/media overlaps,
+symlinked paths and nested mounts are rejected before the first change. Stop other
+writers and back up the data first; repair can fail on read-only, NFS root-squash, SMB or
+ACL-controlled mounts.
+
+Without `FIX_PERMISSIONS`, startup creates missing top-level directories and changes only
+their ownership. Existing descendants stay as they are, so existing root-owned files may
+still need an explicit repair. See [Installation](Installation#file-permissions) for the
+full directory list and Compose examples.
+
+## Running as a numeric user
+
+Docker's native `user: 'UID:GID'` (or `docker run --user UID:GID`) runs the container as
+that numeric identity. The default is still root (`0:0`). The UID does not need an entry
+in `/etc/passwd`.
+
+A `PUID`/`PGID` privilege drop ends at the same effective identity as `user:` would. Both
+paths then use the same runtime preparation below.
+
+Startup prepares `/tmp/pinchflat-runtime-<uid>/` for every identity and sets:
+
+| Variable | Behaviour |
+| --- | --- |
+| `PATH` | Prepends the private `bin/`, which holds a writable copy of `yt-dlp`. |
+| `HOME` | Keeps an existing writable directory other than `/`. Otherwise uses the private `home/`. |
+| `TMPDIR` | Uses the private `tmp/` when unset or `/tmp`. An explicit value must be a real directory owned by the running UID and writable, or startup fails. |
+
+The private directories are mode `0700` and owned by the running UID. Startup rejects
+symlinks, foreign ownership and group/world permissions. It does not repair them and does
+not fall back to root. With `PUID`/`PGID`, this tree is created after the privilege drop,
+so the selected user owns it.
+
+`TMPFILE_PATH` defaults to `<TMPDIR>/pinchflat/data`. Set it explicitly to keep
+application temporary data somewhere else. `MEDIA_PATH`, `CONFIG_PATH`,
+`METADATA_PATH`, `EXTRAS_PATH`, `LOG_PATH`, `TZ_DATA_PATH`, `DATABASE_PATH`,
+`DOWNLOAD_STAGING_PATH` and `POSTGRES_BACKUP_PATH` remain the supported path overrides;
+startup checks the parent directory each one needs.
+
+`UMASK` defaults to `022` and is applied by the startup script after the permission
+check. See [Installation](Installation#file-permissions) for host directory preparation
+and Compose examples.
+
+### yt-dlp runtime and updates
+
+Images include QuickJS-NG `0.18.0` at `/usr/local/bin/qjs`. The application passes
+`--no-js-runtimes --js-runtimes quickjs:/usr/local/bin/qjs` after user and plugin config
+locations. Deno is not installed.
+
+The private `bin/yt-dlp` is seeded from the image only when absent. `docker compose
+restart` keeps an updated copy; recreating the container reseeds it and the boot update
+policy re-applies the configured version. A candidate update is validated against the
+QuickJS runtime before it replaces the working executable. A failed update leaves the old
+binary in place.
+
 ## Worker concurrency
 
 Worker limits can be changed in Settings. Environment variables override those saved values while they remain set.
