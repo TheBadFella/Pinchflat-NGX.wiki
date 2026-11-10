@@ -2,7 +2,15 @@
 
 Pinchflat-ngx is a self-hosted YouTube media manager built on [Pinchflat](https://github.com/kieraneglin/pinchflat). This wiki covers the released application's features, setup and day-to-day operation.
 
-**Using 2026.11.1?** Start with the [feature guides](Pinchflat-ngx-Features), or read [what changed in the release](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.1). Guides identify their applicable release; older versions can have different controls or behavior.
+**Using 2026.11.2?** Start with the [feature guides](Pinchflat-ngx-Features), or read [what changed in the release](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.2). Guides identify their applicable release; older versions can have different controls or behavior.
+
+## Library UI refresh (upcoming)
+
+**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+
+Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. **Active Tasks**, **Job Queue** and **System Health** move to **Activity** in the sidebar. See [Activity and existing bookmarks](Latest-across-sources#activity-upcoming).
+
+The refresh also adds [local video thumbnails](Download-settings#library-thumbnails-upcoming), [new source-page defaults](Source-settings#library-navigation-upcoming), and a [row action menu](Bulk-source-management#individual-source-actions-upcoming). These are development-branch instructions until a release includes them.
 
 ## Start here
 

@@ -4,6 +4,12 @@ Reconciled on **7 November 2026** against release [2026.11.2](https://github.com
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
 
+## Library UI refresh (merged, unreleased)
+
+**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+
+Checked against the published release list on November 9, 2026. The library refresh adds video thumbnails, a separate Activity page, new source-page defaults and simpler source-row controls. See [Latest and Activity](Latest-across-sources#library-navigation-and-artwork-upcoming), [source navigation](Source-settings#library-navigation-upcoming), [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [thumbnail requirements](Download-settings#library-thumbnails-upcoming).
+
 ## Patch release 2026.11.2
 
 Released bulk retries for permanently failed downloads, separate transient retry controls and bulk reset for discarded jobs. See [download recovery](Download-recovery#retry-failed-downloads-in-bulk) and [Diagnostics](Diagnostics#queue-controls).

@@ -24,4 +24,26 @@ Latest includes status information rather than only completed downloads. Queued,
 
 Other Home tabs remain available for focused views of pending, failed, active and downloaded work. If you cannot find an item in Latest, widen the indexed range or open its source. See [download recovery](Download-recovery) for failure/queue guidance and [retention and protection](Retention-and-protection) before manually downloading older videos.
 
+## Library navigation and artwork (upcoming)
+
+**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+
+Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. Its counts and library size appear in one compact strip. History cards and rows show [saved video thumbnails](Download-settings#library-thumbnails-upcoming); the **Action** column is hidden when no listed item has a task with an available stop action.
+
+When **Latest > 1 day** has no results, the message reads **Nothing was indexed in the past 24 hours.** Choose **Show past 7 days** to widen the indexed-date range, or **View downloaded** to open completed downloads. These links only change the view; they do not index sources, queue downloads or alter files. Other empty date ranges keep their existing message.
+
+<a id="activity-upcoming"></a>
+
+### Activity (upcoming)
+
+Open **Activity** in the sidebar for **Active Tasks**, **Job Queue** and **System Health**. Existing operational Home bookmarks redirect as follows:
+
+| Existing URL | Destination |
+| --- | --- |
+| `/?tab=active-tasks` | `/activity?tab=active-tasks` |
+| `/?tab=job-queue` | `/activity?tab=job-queue` |
+| `/?tab=system-health` | `/activity?tab=system-health` |
+
+Opening `/activity` without a tab selects **Active Tasks**. The page uses the same management authentication and migration gates as Home. Moving these views does not change jobs or queue settings. For troubleshooting, see [Diagnostics](Diagnostics) and [download recovery](Download-recovery).
+
 [All feature guides](Pinchflat-ngx-Features)

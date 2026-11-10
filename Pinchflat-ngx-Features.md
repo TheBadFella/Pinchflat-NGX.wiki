@@ -18,6 +18,7 @@ Choose the task you want to complete. These guides describe the released **2026.
 | I want to...                                                               | Guide                                          |
 | -------------------------------------------------------------------------- | ---------------------------------------------- |
 | See recently indexed media across sources, filter dates or group by source | [Latest across sources](Latest-across-sources) |
+| Find Active Tasks, Job Queue and System Health after the library UI refresh (upcoming) | [Activity](Latest-across-sources#activity-upcoming) |
 | Understand source health and indexing status                               | [Indexing health](Indexing-health)             |
 
 Detail-page Actions stays beside the tabs on small screens; overflowing tabs scroll independently. Open a video's Actions menu to reach editing and protection settings. See [retention and protection](Retention-and-protection#protect-a-video).

@@ -11,6 +11,18 @@ Available in **2026.10.19**. Use the Sources selection toolbar to pause/resume d
 
 Selection works in the table, phone cards and poster grid. **It covers the current page, not every source in the library.** Paging or sorting clears it. Changing layout retains the selection for the visible page.
 
+<a id="individual-source-actions-upcoming"></a>
+
+## Individual source actions (upcoming)
+
+**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+
+In **Sources > Table**, including its phone-card layout, open a source's **More actions** (`⋯`) menu for **Start all**, **Pause all**, **Stop all** or **Delete source**. Review the confirmation before submitting. The monitoring toggle and **Edit** action remain outside the menu. In Poster grid, use the monitoring toggle and selection toolbar, or switch to Table for the row menu.
+
+These remain individual-source actions. **Start all** enables source monitoring and downloads; **Pause all** cancels active/queued downloads when present and pauses further downloads; **Stop all** also disables monitoring. Existing files are retained. **Delete source** removes the source without deleting its downloaded media files and still respects deletion protection. Follow [retention and protection](Retention-and-protection) before changing a source you need to preserve.
+
+The bulk selection toolbar below keeps its existing behavior; opening or closing the row menu makes no changes.
+
 ## Pause or resume downloads
 
 Use the toolbar's Pause or Resume control; its accessible label is **Pause selected downloads** or **Resume selected downloads**. Review and accept the confirmation.

@@ -77,6 +77,22 @@ On **Sources**, use **Table** or **Poster grid**. Filters, sort, and pagination 
 
 Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skipped. Media lists on that page are grouped by upload year. The newest year starts expanded.
 
+<a id="library-navigation-upcoming"></a>
+
+### Library navigation (upcoming)
+
+**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+
+The released-version instructions above remain applicable to 2026.11.2. In the development version:
+
+- Opening `/sources/<id>` selects **Videos**. The **Source** tab moves after **Podcast**; use `?tab=source` to open it directly. Saving an edited source returns to that tab. Existing `?tab=downloaded` links still open Videos.
+- **Sources** defaults to **Poster grid**. Choose **Table** or **Poster grid** to set `?view=table` or `?view=grid` in the current URL. Reloading or bookmarking that URL preserves the choice. An absent or invalid view value selects the grid.
+- [Video thumbnails](Download-settings#library-thumbnails-upcoming) appear in history and source media lists when a local thumbnail has been saved. Missing artwork uses a placeholder.
+- Table rows and phone cards keep monitoring and editing controls visible, with **Start all**, **Pause all**, **Stop all** and **Delete source** in the **More actions** (`⋯`) menu. See [individual source actions](Bulk-source-management#individual-source-actions-upcoming).
+- Playlist links display **Open playlist on YouTube**, with the original URL retained as the destination and tooltip.
+
+Changing tabs or layouts does not queue work, change source settings, or move/delete media files.
+
 ## Change several sources
 
 Use [bulk source management](Bulk-source-management) for page-scoped Pause/Resume, profile assignment and reviewed cutoff updates. These actions do not rewrite existing media files.

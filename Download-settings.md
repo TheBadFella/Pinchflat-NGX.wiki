@@ -60,6 +60,16 @@ In addition to manual file editing on disk, custom yt-dlp options can be managed
 - **Inheritance indicators**: The editor displays active status badges for inherited parent scopes (Base, Profile, and Source) without modifying parent files.
 - **Limits and concurrency protection**: Input is bounded to 64,000 bytes per file. Saves use atomic replacement with concurrent-edit collision detection (`:stale_conflict`), preserving submitted drafts in the view so edits are not lost. Options submitted during intake are buffered durably in `media_item_option_handoffs` across application restarts until the media item record is persisted.
 
+<a id="library-thumbnails-upcoming"></a>
+
+## Library thumbnails (upcoming)
+
+**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+
+Home history and source media lists show local video artwork in 16:9 frames in their card and table layouts. To save artwork for future downloads, enable **Download Thumbnail** on the media profile. Existing items display their saved thumbnail when one is available; changing the profile setting does not backfill missing images just by opening the library.
+
+An item with no saved thumbnail, or a thumbnail file that cannot be loaded, shows a film-icon placeholder. Browsing does not fetch replacement artwork from YouTube. Sorting or paging should keep each image and its fallback associated with the correct video. These display changes do not start downloads or modify media files.
+
 ## Available controls
 
 - Upload, paste, and inspect the shared `cookies.txt` file in Settings.
