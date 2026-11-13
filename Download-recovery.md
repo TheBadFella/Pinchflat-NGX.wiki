@@ -66,4 +66,12 @@ Include the application/image version, yt-dlp version, the action you took, queu
 
 A watched replacement verifies and retains the first completed local artifact before replacing the active download. Holds, inconclusive/stale observations and unverified archives stop replacement. Startup and later mutation attempts reconcile durable replacement intents; uncertain files retain a recovery hold. Preserve saved-original manifests, pending staging and recovery files while correcting mounts, free space or permissions. Initial watched downloads can also use staging even when global staging is unset. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery) for disk use, recovery limits and explicit release.
 
+### Interrupted first watched download (upcoming)
+
+**Upcoming in [PR #214](https://github.com/TheBadFella/Pinchflat-NGX/pull/214), merged to `dev` as [`6c240f8`](https://github.com/TheBadFella/Pinchflat-NGX/commit/6c240f84c6dbd85ad2d4a2e1c92e97f4349b798f); not included in stable 2026.11.2.** This addresses [issue #213](https://github.com/TheBadFella/Pinchflat-NGX/issues/213). In the stable release, a failed first transfer can leave `first_artifact_needs_recovery` on every retry, including **Force download**, even after storage is repaired.
+
+With the development fix, restore write access and free space on the final media storage, then retry the job or choose **Force download** on the video page. Recovery verifies the saved media and sidecars, keeps matching files already transferred, and copies missing files into their original destinations without another provider download. Successful processing then saves the completed download and starts its watch window.
+
+Keep the `first-artifact-<uuid>` recovery directory and its pending staging files in place. Missing or changed sidecars, edited destination files, symlinks, or a destination filesystem without hard-link support retain the hold. Recovery uses a temporary file and hard link to publish verified bytes without overwriting a file that appears during recovery. Force download does not bypass these checks. Preserve the files and report the error if recovery remains blocked; do not delete the journal to force a new download.
+
 [All feature guides](Pinchflat-ngx-Features)
