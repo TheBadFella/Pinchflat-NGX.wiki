@@ -54,3 +54,7 @@ existing action, not an automatic response to a warning.
 Media-profile presets update native checkbox states and emit normal input/change
 events. Disabled custom selectors reject selection even when their menu was open
 before the controlling setting changed.
+
+## Fast checks that find videos but do not add them (upcoming)
+
+**Upcoming on `dev`, not included in 2026.11.2:** [PR #217](https://github.com/TheBadFella/Pinchflat-NGX/pull/217) adds an authenticated metadata retry to Fast Indexing. See [fast indexing cookie recovery](Download-settings#fast-indexing-cookie-recovery-upcoming) for settings, verification and the stable-version workaround. A successful fast-check job can still contain individual metadata failures; check whether the video was added and its download completed.

@@ -158,3 +158,13 @@ Mixed sources with different Shorts templates still collect full metadata so arb
 ## Yt-dlp plugins
 
 Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). See [yt-dlp plugins](yt-dlp-plugins) for installation, global per-plugin options, security limits and recovery.
+
+## Fast indexing cookie recovery (upcoming)
+
+**Upcoming on `dev`, not included in 2026.11.2:** [PR #217](https://github.com/TheBadFella/Pinchflat-NGX/pull/217), reported in [issue #215](https://github.com/TheBadFella/Pinchflat-NGX/issues/215).
+
+Fast Indexing can discover a video through RSS or the YouTube API but still need yt-dlp to fetch its details before adding it to the source. With **Cookie Behaviour > When Needed**, that metadata request starts without cookies. A recognized sign-in or members-only error now allows one retry with cookies when the selected player client supports them. A successful retry adds the video and queues its download if the source and profile allow it. This works with source artwork disabled too.
+
+**Disabled** never enables cookies. **All Operations** sends cookies on the first request. Other errors do not trigger this retry, and an unsuccessful authenticated retry still leaves the video unindexed. Check the logs for the metadata error; a completed fast-indexing job alone does not prove that every discovered video was added. Valid cookies and permission to access the video are still required.
+
+After installing the development image, set the affected source back to **When Needed** and wait for the next fast check. Confirm that the video appears in the source's **Videos** tab and that its download completes. On stable **2026.11.2**, **All Operations** is the workaround for this specific failure; it also sends cookies on other supported operations.
