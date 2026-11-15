@@ -73,3 +73,5 @@ database.
 ## Moving from upstream Pinchflat
 
 For an existing upstream installation, follow [Migrating from Pinchflat](Migrating-from-Pinchflat). An optional [config backup and rollback guide](Backing-up-config-before-migration) is available separately.
+
+Development builds also include [fast-indexing cookie recovery](Download-settings#fast-indexing-cookie-recovery-upcoming) and [legacy channel-type repair](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming). These changes are not in **2026.11.2**. The channel repair runs as a startup data migration; changing the image tag back does not restore the previous type. Keep the pre-upgrade backup for a full restore.

@@ -106,3 +106,15 @@ When the results look right, choose **Looks good, continue** at the bottom of th
 - Sources list looks complete.
 - Open a source you know has downloads; paths still work.
 - No unexpected mass re-download (if the welcome screen reported mount problems, fix mounts first).
+
+## Channel sources marked as playlists (upcoming)
+
+**Upcoming on `dev`, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218), reported in [issue #216](https://github.com/TheBadFella/Pinchflat-NGX/issues/216).
+
+Some channels carried over from upstream retain the stored type **Playlist**. When a metadata refresh asks yt-dlp for one playlist entry at a channel URL, yt-dlp can write both the inner Videos playlist and the outer channel as separate JSON documents. The refresh then fails with `Error decoding JSON response` and the source's artwork is not saved.
+
+The development build corrects these records during the startup database migration. It requires both a valid YouTube channel ID (`UC` followed by 22 letters, digits, underscores or hyphens) and a recognized YouTube channel URL: a handle, `/channel/<matching-id>`, `/c/<name>`, or `/user/<name>`. Supported handle tabs and `/channel/` tabs are included. URLs containing a `list` parameter, real playlists, and ambiguous records are left alone. The repair does not contact YouTube during startup.
+
+Back up the config/database before testing. Use copies in a separate development instance with the same container paths. After startup, open an affected source and choose **Actions > Refresh Metadata**. Confirm that its metadata job completes and its images appear. Downloaded source images and NFO files still depend on the media profile settings and a usable series directory. Existing media, source IDs, names, locks, download settings and stored paths are preserved; the migration itself moves no files and starts no downloads. Later scans use the corrected channel type. Rolling the migration back does not restore the incorrect playlist type.
+
+On stable **2026.11.2**, the reporter's workaround is to change the source URL to an equivalent channel URL ending in `/videos`, save it to rerun detection, then restore the original URL. Saving a changed URL also schedules indexing and metadata work. Do not delete and recreate sources or clear downloaded media to repair this problem.

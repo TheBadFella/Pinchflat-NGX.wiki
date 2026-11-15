@@ -126,3 +126,7 @@ Locks and edits committed during a fetch are preserved. Ordinary unlocked standa
 Source names used in paths are literal filename components: directory separators, reserved characters and controls become underscores, and template expressions inside names are not evaluated. Put folder nesting and expressions in the output path template. Templates escaping the media root are rejected.
 
 Saving settings does not move existing downloads. Future downloads use the resolved name and selected output template; a later re-download or quality upgrade can relocate a file after a successful replacement. See [download recovery](Download-recovery#replace-a-downloaded-file-safely).
+
+## Legacy channels stored as playlists (upcoming)
+
+**Upcoming on `dev`, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218) corrects clearly identified YouTube channel sources that still have the stored type **Playlist** after an upstream upgrade. See [channel sources marked as playlists](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming) for the repair criteria, **Refresh Metadata** steps, preserved settings and stable-version workaround.
