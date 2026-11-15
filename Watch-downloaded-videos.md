@@ -63,6 +63,10 @@ Startup and later mutation attempts reconcile interrupted replacement intents. U
 
 For a first watched download stuck at `first_artifact_needs_recovery`, see [interrupted first-download recovery](Download-recovery#interrupted-first-watched-download-upcoming). That fix is development-only and is not included in stable 2026.11.2.
 
+### Separate config and media filesystems (upcoming)
+
+**Upcoming in [PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), not included in stable 2026.11.2:** watched replacement recovery can quarantine internal files across config and media filesystems after verifying a durable copy. See [cross-filesystem recovery](Download-recovery#config-and-media-on-separate-filesystems-upcoming) for storage requirements, retry steps and preserved recovery files. Keep your existing mounts and saved originals in place.
+
 ## API and verification limits
 
 Media profile and source inputs accept `watch_window_days` from `0` to `365`; source `null` inherits the profile. The media API includes a read-only `watch` object for enrolled items. Existing [management API authentication](API-access) still applies.

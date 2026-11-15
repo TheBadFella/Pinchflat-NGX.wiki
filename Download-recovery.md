@@ -75,3 +75,13 @@ With the development fix, restore write access and free space on the final media
 Keep the `first-artifact-<uuid>` recovery directory and its pending staging files in place. Missing or changed sidecars, edited destination files, symlinks, or a destination filesystem without hard-link support retain the hold. Recovery uses a temporary file and hard link to publish verified bytes without overwriting a file that appears during recovery. Force download does not bypass these checks. Preserve the files and report the error if recovery remains blocked; do not delete the journal to force a new download.
 
 [All feature guides](Pinchflat-ngx-Features)
+
+### Config and media on separate filesystems (upcoming)
+
+**Upcoming in [PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), not included in stable 2026.11.2.** This addresses [issue #219](https://github.com/TheBadFella/Pinchflat-NGX/issues/219), where watched replacement recovery can fail with `{"internal-thumbnail", :exdev}` when `/config` and `/downloads` are on different filesystems. You do not need to move config onto the media volume.
+
+Recovery keeps displaced files under `<media_directory>/.pinchflat-replacements/quarantine-<watch-id>-<operation-id>/`. With the development fix, a cross-device move copies the file, verifies and syncs the saved bytes, and only then removes the matching source. Recovery can restore the approved original and a later replacement can complete. The original archive is retained; failed replacement bytes remain in quarantine.
+
+Allow free space on the media volume for the quarantine copy. A copy or sync failure, an edited source, a conflicting saved file, or missing hard-link support retains a recovery hold. Keep the database, config, media, `.pinchflat-originals`, pending staging and recovery files together while investigating. Do not clear a journal or delete a quarantine file to force a retry.
+
+After upgrading a separate test copy with the same container paths, let startup finish its recovery checks, then retry the affected item or choose **Force download**. Confirm that the job completes, the active media plays, the error clears, and saved-original files remain available. Other watch holds still require their stated cause to be resolved; Force download does not bypass them.
