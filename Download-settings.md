@@ -200,9 +200,19 @@ After installing the development image, set the affected source back to **When N
 
 ## Ordered video and audio codec preferences (upcoming)
 
-**Upcoming on `dev`, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
+**Upcoming on `dev`, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2), with the list editor reworked in [PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249), commit [`e9f2908`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e9f2908026a802901fecb415fd483ccb46d92369). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
 
 Pinchflat-ngx supports ordered codec preferences for video and audio streams via **Settings > Codec Options**. Rather than choosing only a single preferred codec or accepting hardcoded defaults, you can define an ordered priority list for video codecs and audio codecs.
+
+### Set the order
+
+Each list shows every supported codec once:
+
+1. Tick the codecs you want Pinchflat-ngx to prefer. Ticked codecs are tried from the top down and are numbered 1, 2, 3 in that order.
+2. Reorder rows by dragging the handle on the left with a mouse, or with the up and down arrows on the right. The arrows also work from the keyboard and on touch screens.
+3. Select **Save Settings**.
+
+Unticked codecs are listed below in yt-dlp's own order and are not part of the preference. **Reset to yt-dlp order** unticks every codec in that list, which leaves the stream's codec choice to yt-dlp (see *Cleared / empty lists* below). A list holds at most nine codecs, enough to tick every audio codec.
 
 ### Format selection behavior and precedence
 
@@ -212,7 +222,7 @@ Pinchflat-ngx supports ordered codec preferences for video and audio streams via
   - Single-entry preferences (e.g. Video: `avc`, Audio: `m4a`) pass that preference directly through the plugin, ensuring your explicit choice is honored even when yt-dlp's default codec weighting would prefer another codec (such as Opus over AAC).
   - Multi-entry preferences pass the full priority list to the plugin to sort candidates accordingly.
 - **Cleared / empty lists**: Clearing either list leaves that stream's codec selection entirely to yt-dlp's native sorting defaults without forcing a fallback codec. For example, clearing Video while ordering Audio sorts video according to yt-dlp defaults (such as AV1/VP9) while applying your custom audio order.
-- **Supported codecs and aliases**: Supported video codecs include `avc` (h264), `vp9`, `av1`, and `hevc` (h265). Supported audio codecs include `m4a` (aac), `opus`, `mp3`, `flac`, and `wav`. Aliases such as `aiff` automatically canonicalize to `wav` to maintain compatibility with validation and yt-dlp.
+- **Supported codecs and aliases**: Supported video codecs are `avc` (h264), `vp9`, `av1`, `hevc` (h265), `vp8` and `mp4v` (h263). Supported audio codecs are `m4a` (aac), `opus`, `vorbis` (ogg), `mp3`, `flac`, `wav` (aiff), `ac3` (dts), `eac3` and `ac4`. Aliases such as `aiff` automatically canonicalize to `wav` to maintain compatibility with validation and yt-dlp.
 
 ### Settings storage and upgrade/downgrade behavior
 

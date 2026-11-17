@@ -14,7 +14,7 @@ Checked against the published release list on November 9, 2026. The library refr
 
 **Upcoming, merged to `dev` in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.**
 
-Adds ordered video and audio codec preferences with fallback to yt-dlp native sorting when cleared, bundled `pinchflat_ngx_codec_order` plugin, settings management UI with keyboard reordering, and transient snooze recovery. See [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences).
+Adds ordered video and audio codec preferences with fallback to yt-dlp native sorting when cleared, bundled `pinchflat_ngx_codec_order` plugin, a settings list that shows every codec once with tick boxes, drag and keyboard reordering and a reset ([PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249)), and transient snooze recovery. See [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences).
 
 ## Source and settings form navigation (merged, unreleased)
 
