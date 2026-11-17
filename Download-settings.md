@@ -31,7 +31,7 @@ The **Standard/Advanced editing mode is removed**. Every setting is on the page;
 | Media item | **Custom yt-dlp options** |
 | Settings | **Plex Media Server**, **Jellyfin** and **Emby** under **Media Server Integrations** (shows **Off** or **Refresh on**) |
 
-Settings sections are Notifications, Extractor, Database, Channel discovery, yt-dlp, Codecs, Storage, Media servers, yt-dlp plugins, Cookies, and API and access. Source sections and the title-filter test are in [source form layout](Source-settings#source-form-layout-upcoming).
+Settings sections are Notifications, Extractor, Channel discovery, yt-dlp, Codecs, Storage, Media servers, yt-dlp plugins, Cookies, and API and access. Source sections and the title-filter test are in [source form layout](Source-settings#source-form-layout-upcoming).
 
 Minimum/maximum duration, audio track language, media container and the codec preferences are ordinary fields that are always shown. In Settings, **Include video titles** and cookie health monitoring are switches, and **Time Format** is a 24-hour/12-hour list. Saved values are unchanged by this update.
 
