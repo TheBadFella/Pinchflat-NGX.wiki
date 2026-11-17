@@ -3,6 +3,14 @@
 Back up the config directory before changing image versions. It contains the database and application state needed for a
 restore.
 
+## Session key upgrade (upcoming)
+
+Upcoming in [PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255). Not included in **2026.11.2**.
+
+Self-hosted containers without an explicit `SECRET_KEY_BASE` generate and persist their own session key on first start after this upgrade. Existing browser sessions are invalidated; OIDC users need to sign in again once. The library, downloaded media and scheduled jobs are unchanged by this fix. Installations with an explicit key continue using it.
+
+Keep the `/config` mount persistent, writable by the application user, and backed up with hidden files included. The generated key must survive container recreation. If startup reports that it cannot store the key, correct the config-directory permissions or configure a stable random key as described in the [environment-variable reference](Environment-Variables#session-signing-key-upcoming). This fix adds no database schema migration; other changes included in an upgrade can still require one.
+
 ## Upgrade
 
 From the directory containing `compose.yaml`:

@@ -35,6 +35,16 @@ Recreate the application container after changing these values. URLs must use HT
 
 See [management API access](API-access) for authentication behavior and a read-only request example.
 
+## Session signing key (upcoming)
+
+Upcoming in [PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255). Not included in **2026.11.2**.
+
+In the self-hosted Docker image, `SECRET_KEY_BASE` becomes optional. A non-empty value still takes precedence. When it is unset or empty, the application generates a random key and saves it as `.secret_key_base` under `CONFIG_PATH` (default: `/config/.secret_key_base`). The file is readable and writable only by its owner (`0600`) and is reused on later starts. Other production run contexts still require `SECRET_KEY_BASE`.
+
+Keep the config mount persistent and include this hidden file in config backups. Treat it as a secret. Losing or changing the key invalidates existing browser sessions; it does not delete the library or media. An existing explicit key keeps its current sessions. The upgrade invalidates browser sessions signed with the former built-in key; OIDC users need to sign in again once.
+
+If the application cannot store the generated key, startup stops with the path and a recovery message. Make the config directory writable by the container's application user, or provide a stable random `SECRET_KEY_BASE`. Do not repeatedly generate a new value on each restart. See [upgrade guidance](Upgrading-and-Rollback#session-key-upgrade-upcoming).
+
 ## Retention schedule
 
 Available in **2026.10.19**. These variables schedule existing cleanup rules; they do not change which media is protected or eligible for deletion.
