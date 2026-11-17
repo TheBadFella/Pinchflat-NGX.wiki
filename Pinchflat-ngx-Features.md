@@ -10,6 +10,7 @@ Choose the task you want to complete. These guides describe the released **2026.
 | Import a Google Takeout subscription CSV or a text URL list                     | [Import subscriptions](Import-subscriptions)           |
 | Pause/resume sources, change profiles or preview several cutoff changes         | [Manage sources in bulk](Bulk-source-management)       |
 | Configure source type, metadata locks, posters, availability and player clients | [Source settings](Source-settings)                     |
+| Find a source, profile or Settings field without scrolling the form (upcoming) | [Find settings in long forms](Download-settings#upcoming-settings-navigation) |
 | Register files already on disk without downloading them again                   | [Import existing downloads](Import-existing-downloads) |
 | Use a YouTube show URL                                                          | [YouTube show URLs](YouTube-show-URLs)                 |
 

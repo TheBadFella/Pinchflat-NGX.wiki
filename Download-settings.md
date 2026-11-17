@@ -12,23 +12,25 @@ Applies to **2026.11.0**. Use this page to locate existing download settings; us
 
 ## Find settings in long forms (upcoming)
 
-**Upcoming on `dev`, merged in [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [PR #233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [PR #234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234) (commit [`981d347`](https://github.com/TheBadFella/Pinchflat-NGX/commit/981d347e18be1b9fd3d3c0a479f518610697bfde)) and [PR #235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) (commit [`eed11b5`](https://github.com/TheBadFella/Pinchflat-NGX/commit/eed11b5c5754edaaf3210591914d3bb98c46e2e9)). Not included in stable 2026.11.2.**
+**Upcoming on `dev`, merged in [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [PR #233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [PR #234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234) (commit [`981d347`](https://github.com/TheBadFella/Pinchflat-NGX/commit/981d347e18be1b9fd3d3c0a479f518610697bfde)), [PR #235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) (commit [`eed11b5`](https://github.com/TheBadFella/Pinchflat-NGX/commit/eed11b5c5754edaaf3210591914d3bb98c46e2e9)) and [PR #237](https://github.com/TheBadFella/Pinchflat-NGX/pull/237) (commit [`cc637c7`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cc637c75b142fc957077d67d883cd4d1ef20b336)). Not included in stable 2026.11.2.**
 
 The source form, the media profile form and **Settings** share the same navigation:
 
-- A section list sits beside the form on wide screens and as a row of section buttons above it on phones. It highlights the section you are reading. On wide screens it also lists that section's settings; hover one to read its help text, or select it to scroll to the field and focus it.
-- **Find a setting** filters the page to matching settings. Every word you type must match. A section's name, such as "storage" or "extractor", shows all of its settings.
+- A section list sits beside the form on wide screens and as a row of section buttons above it on phones. The section you are reading, and the setting you last jumped to, use the same selected tint as the main menu. On wide screens the current section also lists its settings; hover one to read its help text, or select it to scroll to the field and focus it. A bar appears beside that field for about two seconds.
+- **Find a setting** filters the page to matching settings. Every word you type must match. A section's name, such as "storage" or "extractor", shows all of its settings. A match inside a closed group opens that group.
 - **Save** stays at the bottom of the screen while you scroll.
-- A field id after `#` in the address opens the page on that field, for example `/settings#settings-form_plex_url`.
+- A field id after `#` in the address opens the page on that field, for example `/settings#settings-form_plex_url` or `/sources/12/edit#source_retention_period_days`.
 
 The **Standard/Advanced editing mode is removed**. Every setting is on the page; less common ones are in closed groups whose header shows the current value, and a group opens by itself when one of its fields has an error:
 
 | Page | Closed groups |
 | --- | --- |
-| Source | **YouTube player client**, **Retention and watch window**, and under **Advanced Options**: **Title filter** (shows the regex or "None"), **Output path template overrides**, **Custom yt-dlp options** |
+| Source | **YouTube player client** (primary client, then the fallback chain), **Retention and watch window**, and under **Advanced Options**: **Title filter** (the regex, or None), **Output path template overrides** (Customized for this source, or Using the media profile templates), **Custom yt-dlp options** (Local options active, or No local options) |
 | Media profile | **Custom yt-dlp options** under **Advanced Options** |
 | Media item | **Custom yt-dlp options** |
 | Settings | **Plex Media Server**, **Jellyfin** and **Emby** under **Media Server Integrations** (shows **Off** or **Refresh on**) |
+
+Settings sections are Notifications, Extractor, Database, Channel discovery, yt-dlp, Codecs, Storage, Media servers, yt-dlp plugins, Cookies, and API and access. Source sections and the title-filter test are in [source form layout](Source-settings#source-form-layout-upcoming).
 
 Minimum/maximum duration, audio track language, media container and the codec preferences are ordinary fields that are always shown. In Settings, **Include video titles** and cookie health monitoring are switches, and **Time Format** is a 24-hour/12-hour list. Saved values are unchanged by this update.
 

@@ -22,6 +22,8 @@
 **Configure and operate**
 
 - [Source settings](Source-settings)
+- [Source form layout (upcoming)](Source-settings#source-form-layout-upcoming)
+- [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation)
 - [Download settings](Download-settings)
 - [Ordered codec preferences (upcoming)](Download-settings#upcoming-ordered-codec-preferences)
 - [Scoped yt-dlp options](Download-settings#custom-yt-dlp-options-for-a-profile-source-or-video)

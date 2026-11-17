@@ -16,6 +16,12 @@ Checked against the published release list on November 9, 2026. The library refr
 
 Adds ordered video and audio codec preferences with fallback to yt-dlp native sorting when cleared, bundled `pinchflat_ngx_codec_order` plugin, settings management UI with keyboard reordering, and transient snooze recovery. See [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences).
 
+## Source and settings form navigation (merged, unreleased)
+
+**Upcoming on `dev`, not included in stable 2026.11.2.** [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [#233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [#234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234), [#235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) and [#237](https://github.com/TheBadFella/Pinchflat-NGX/pull/237), through commit [`cc637c7`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cc637c75b142fc957077d67d883cd4d1ef20b336).
+
+Source, media profile and Settings forms keep a section list and a setting search. Standard/Advanced editing mode is gone on those forms. See [Find settings in long forms](Download-settings#upcoming-settings-navigation) and [source form layout](Source-settings#source-form-layout-upcoming).
+
 ## Patch release 2026.11.2
 
 Released bulk retries for permanently failed downloads, separate transient retry controls and bulk reset for discarded jobs. See [download recovery](Download-recovery#retry-failed-downloads-in-bulk) and [Diagnostics](Diagnostics#queue-controls).
