@@ -100,7 +100,7 @@ Changing tabs or layouts does not queue work, change source settings, or move/de
 **Upcoming on `dev`, not included in stable 2026.11.2.** The shared section list, search and closed groups are described in [Find settings in long forms](Download-settings#upcoming-settings-navigation). On **New Source** and **Edit Source** the sections are General, Name and description, Indexing, Downloading, Cutoff and retention, and Advanced.
 
 - **Media Profile** and **Source folder** are in General. Click **Source folder** to list folders other sources already use, type to narrow the list, or type a new folder. With the keyboard, press the Down arrow to reach the list and Enter to choose.
-- **Download Cutoff Date** and **Indexing Cutoff Date** use a calendar field. You can still type `YYYY-MM-DD`. The download cutoff stays visible, keeps its presets, and its clear button removes the cutoff. Retention and the watch window stay in the closed group beside it.
+- **Download Cutoff Date** and **Indexing Cutoff Date** use a calendar field that opens when you select the field. You can still type `YYYY-MM-DD`. The download cutoff stays visible, keeps its presets, and its clear button removes the cutoff. Retention and the watch window stay in the closed group beside it.
 - **What is fast indexing?** sits under the Fast Indexing toggle, and **How source folders work?** sits under Source folder.
 - **Shared cookies.txt** is one row under **Cookie Behaviour**, with **Upload cookies.txt**, **Paste contents** and **Inspect**. Cookie health checks remain in **Settings > Cookies**.
 

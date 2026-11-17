@@ -27,7 +27,7 @@ Use your actual connection settings and keep them private. The database adapter 
 
 ## Transfer and review
 
-**Available in 2026.11.0:** [the settings navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169) adds **Config > PostgreSQL Migration** and **Settings > Database > Review PostgreSQL migration**, both opening `/postgres_migration`. The SQLite build shows setup guidance; it cannot start a transfer. The PostgreSQL build retains the existing prepare, migrate and review gates described below. Opening this page does not start a transfer.
+**Available in 2026.11.0:** [the settings navigation fix](https://github.com/TheBadFella/Pinchflat-NGX/pull/169) adds **Config > PostgreSQL Migration** and **Settings > Database > Review PostgreSQL migration**, both opening `/postgres_migration`. On `dev`, [PR #247](https://github.com/TheBadFella/Pinchflat-NGX/pull/247) removes the Settings entry; use **Config > PostgreSQL Migration** or the link on **Config > PostgreSQL Backups**. The SQLite build shows setup guidance; it cannot start a transfer. The PostgreSQL build retains the existing prepare, migrate and review gates described below. Opening this page does not start a transfer.
 
 The PostgreSQL instance holds background processing while migration review is pending. Management API writes return 423; normal API authentication still applies. This protects the copied library from downloads, retention and reconciliation before review. See [API access](API-access).
 
