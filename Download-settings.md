@@ -173,6 +173,25 @@ Channel tabs keep compact metadata and need no extra path-rendering process. Mix
 
 Mixed sources with different Shorts templates still collect full metadata so arbitrary yt-dlp template fields work; channel tabs keep the original compact output. If that local render fails, the prediction is left empty and logged; the download still selects its template from the item's content type.
 
+<a id="playlist-index-padding-upcoming"></a>
+
+## Pad playlist numbers to more digits (upcoming)
+
+**Upcoming, merged to `dev` in [PR #253](https://github.com/TheBadFella/Pinchflat-NGX/pull/253), commit [`6dfc875`](https://github.com/TheBadFella/Pinchflat-NGX/commit/6dfc8757c8f767bce18c92394ac3f18d14ffeac6), for [issue #248](https://github.com/TheBadFella/Pinchflat-NGX/issues/248). Not included in stable 2026.11.2.**
+
+`{{ media_playlist_index }}` is the item's position in the playlist, saved when the source is indexed. It is padded to two digits, so the third video becomes `03`. Add `:N` to choose another width from 1 to 6:
+
+| Template | Position 3 | Position 120 |
+| --- | --- | --- |
+| `{{ media_playlist_index }} - {{ title }}.{{ ext }}` | `03 - Title.mp4` | `120 - Title.mp4` |
+| `{{ media_playlist_index:3 }} - {{ title }}.{{ ext }}` | `003 - Title.mp4` | `120 - Title.mp4` |
+
+Numbers longer than the width are never cut short. `{{ media_upload_date_index }}` accepts the same `:N` width. Other variables do not, and the Media Profile or Source form rejects a template that sets a width on them, uses a width outside 1 to 6, or has a `{{ }}` variable it can't read. Aliases such as `{{ static_season__episode_by_index }}` keep their two-digit numbers.
+
+yt-dlp's own `%(playlist_index)03d` does not work here because Pinchflat-ngx downloads each video by its own URL, so yt-dlp has no playlist position. Use it only for playlists whose order does not change. Avoid it for channels, where positions shift as new videos are posted.
+
+Changing the width affects later downloads only. Existing files keep their names until reconciliation applies the new paths, or a forced re-download or quality upgrade replaces them.
+
 ## Related guides
 
 - [Source settings](Source-settings) for locks, posters, player clients and availability.

@@ -27,6 +27,7 @@
 - [Download settings](Download-settings)
 - [Ordered codec preferences (upcoming)](Download-settings#upcoming-ordered-codec-preferences)
 - [Scoped yt-dlp options](Download-settings#custom-yt-dlp-options-for-a-profile-source-or-video)
+- [Pad playlist numbers (upcoming)](Download-settings#playlist-index-padding-upcoming)
 - [yt-dlp plugins](yt-dlp-plugins)
 - [API access](API-access)
 - [Installation](Installation)
