@@ -42,6 +42,10 @@ A new empty source has no video filename yet, so artwork and NFO placement that 
 
 On **Edit Source**, name and description refresh from fetched metadata unless you lock the field. A locked field can still be edited and saved on that form; the lock only blocks automated refreshes. Unlocking does not immediately restore the last fetched value.
 
+<a id="upcoming-automatic-metadata-locks"></a>
+
+**Upcoming on `dev`, merged in [PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251) (commit [`e3d6b2f`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e3d6b2f09639e212a15141089ed099ef2bd7f225)). Not included in stable 2026.11.2.** The **Lock Source Name** and **Lock Description** toggles are replaced by automatic locking. Typing in either field locks it, so later metadata refreshes keep your version. A line under each field says *Follows the channel* or *Kept as you set it*. Select **Follow the channel again** to clear the lock; the field keeps its current text until the next metadata refresh replaces it. The `custom_name_locked` and `description_locked` API fields are unchanged.
+
 ## Custom posters
 
 On **Edit Source**, under **Custom Source Poster**:
@@ -59,7 +63,7 @@ On **Edit Source**, under **Downloading Options**:
 - **Download Members-only Media** applies to subscriber-only, premium-only, and media that requires authentication. Cookies are usually required; Pinchflat-ngx does not turn cookies on automatically.
 - Private media is never downloaded.
 
-Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. Blocked items show as prevented by policy, not as ordinary download failures.
+Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. **Upcoming on `dev` ([PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251)):** new sources start with **Download Members-only Media** off; existing sources keep their setting. Blocked items show as prevented by policy, not as ordinary download failures.
 
 ## YouTube player client
 
