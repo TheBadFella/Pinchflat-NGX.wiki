@@ -19,6 +19,8 @@ Selection works in the table, phone cards and poster grid. **It covers the curre
 
 In **Sources > Table**, including its phone-card layout, open a source's **More actions** (`⋯`) menu for **Start all**, **Pause all**, **Stop all** or **Delete source**. Review the confirmation before submitting. The monitoring toggle and **Edit** action remain outside the menu. In Poster grid, use the monitoring toggle and selection toolbar, or switch to Table for the row menu.
 
+**Also upcoming in [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084).** The selection checkbox stays on the same line as the source name. **Edit** and **More actions** sit in a column pinned to the right edge, so they stay visible when the table is wider than the page. The menu opens above the button when there is no room below, and it closes if the page or the table scrolls. Phone cards use that same menu. Poster grid is unchanged.
+
 These remain individual-source actions. **Start all** enables source monitoring and downloads; **Pause all** cancels active/queued downloads when present and pauses further downloads; **Stop all** also disables monitoring. Existing files are retained. **Delete source** removes the source without deleting its downloaded media files and still respects deletion protection. Follow [retention and protection](Retention-and-protection) before changing a source you need to preserve.
 
 The bulk selection toolbar below keeps its existing behavior; opening or closing the row menu makes no changes.

@@ -18,7 +18,9 @@ Library status depends on existing copies and the selected profile. An existing,
 
 **Available in 2026.11.1 ([PR #194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)):** **Paste URL** sits beside **Search** in the search card. On **2026.11.0**, it is in the header above that card. Opening and closing the dialog preserves the typed query and selected profile. Closing an untouched dialog leaves an ongoing search running. Escape, the close button and a backdrop click return focus to **Paste URL**.
 
-1. Choose **Paste URL** on Browse.
+On a development build ([PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084)), **Sources** has **Download video** beside **New Source**. On a narrow screen the label is **Download**. It opens Browse with this same dialog empty (`/browse?paste=1`). Nothing is downloaded until you resolve a URL and choose the download action, and closing the dialog leaves you on Browse.
+
+1. Choose **Paste URL** on Browse, or **Download video** on Sources.
 2. Select the media profile and paste a YouTube video, Short or live-stream link.
 3. Choose **Resolve** and review the returned video and library status.
 4. Choose the download action to submit it. Closing the dialog before submission leaves the library unchanged.

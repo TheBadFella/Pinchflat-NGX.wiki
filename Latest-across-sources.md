@@ -28,7 +28,7 @@ Other Home tabs remain available for focused views of pending, failed, active an
 
 **Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
 
-Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. Its counts and library size appear in one compact strip. History cards and rows show [saved video thumbnails](Download-settings#library-thumbnails-upcoming); the **Action** column is hidden when no listed item has a task with an available stop action.
+Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. Its profile, source, download and library-size counts appear in one compact strip. From [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084), that strip is two by two on a phone and one row on a wider screen, with title-size numbers. History cards and rows show [saved video thumbnails](Download-settings#library-thumbnails-upcoming); the **Action** column is hidden when no listed item has a task with an available stop action.
 
 When **Latest > 1 day** has no results, the message reads **Nothing was indexed in the past 24 hours.** Choose **Show past 7 days** to widen the indexed-date range, or **View downloaded** to open completed downloads. These links only change the view; they do not index sources, queue downloads or alter files. Other empty date ranges keep their existing message.
 

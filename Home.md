@@ -10,7 +10,7 @@ Pinchflat-ngx is a self-hosted YouTube media manager built on [Pinchflat](https:
 
 Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. **Active Tasks**, **Job Queue** and **System Health** move to **Activity** in the sidebar. See [Activity and existing bookmarks](Latest-across-sources#activity-upcoming).
 
-The refresh also adds [local video thumbnails](Download-settings#library-thumbnails-upcoming), [new source-page defaults](Source-settings#library-navigation-upcoming), and a [row action menu](Bulk-source-management#individual-source-actions-upcoming). These are development-branch instructions until a release includes them.
+The refresh also adds [local video thumbnails](Download-settings#library-thumbnails-upcoming), [new source-page defaults](Source-settings#library-navigation-upcoming), and a [row action menu](Bulk-source-management#individual-source-actions-upcoming). [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236) puts Home's profile, source, download and library-size counts in four cells: two by two on a phone, one row on a wider screen. These are development-branch instructions until a release includes them.
 
 ## Start here
 

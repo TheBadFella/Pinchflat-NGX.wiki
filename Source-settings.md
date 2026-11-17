@@ -88,7 +88,7 @@ The released-version instructions above remain applicable to 2026.11.2. In the d
 - Opening `/sources/<id>` selects **Videos**. The **Source** tab moves after **Podcast**; use `?tab=source` to open it directly. Saving an edited source returns to that tab. Existing `?tab=downloaded` links still open Videos.
 - **Sources** defaults to **Poster grid**. Choose **Table** or **Poster grid** to set `?view=table` or `?view=grid` in the current URL. Reloading or bookmarking that URL preserves the choice. An absent or invalid view value selects the grid.
 - [Video thumbnails](Download-settings#library-thumbnails-upcoming) appear in history and source media lists when a local thumbnail has been saved. Missing artwork uses a placeholder.
-- Table rows and phone cards keep monitoring and editing controls visible, with **Start all**, **Pause all**, **Stop all** and **Delete source** in the **More actions** (`⋯`) menu. See [individual source actions](Bulk-source-management#individual-source-actions-upcoming).
+- Table rows and phone cards keep monitoring and editing controls visible, with **Start all**, **Pause all**, **Stop all** and **Delete source** in the **More actions** (`⋯`) menu. **Edit** and that menu stay pinned at the right edge of a wide table. See [individual source actions](Bulk-source-management#individual-source-actions-upcoming).
 - Playlist links display **Open playlist on YouTube**, with the original URL retained as the destination and tooltip.
 
 Changing tabs or layouts does not queue work, change source settings, or move/delete media files.
