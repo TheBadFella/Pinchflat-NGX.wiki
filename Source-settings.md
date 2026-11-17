@@ -1,6 +1,6 @@
 # Configure sources
 
-Applies to **2026.11.0**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. Use Advanced editing mode for additional fields.
+Applies to **2026.11.0**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. In 2026.11.2, use Advanced editing mode for additional fields; upcoming builds show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
 
 For choosing new sources, see [Browse and URL intake](Browse-and-URL-intake) and [subscription import](Import-subscriptions). For date and deletion behavior, use [retention and protection](Retention-and-protection).
 

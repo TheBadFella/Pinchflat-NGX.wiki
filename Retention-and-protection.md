@@ -6,7 +6,7 @@ Use this guide when a downloaded video disappears earlier than expected, or when
 
 ## Understand the two cleanup rules
 
-Open a source and choose **Edit** to review **Download Cutoff Date** and **Retention Period (days)**. Switch to Advanced editing mode if a setting is hidden.
+Open a source and choose **Edit** to review **Download Cutoff Date** and **Retention Period (days)**. In 2026.11.2, switch to Advanced editing mode if a setting is hidden; upcoming builds show every setting, with retention in the closed **Retention and watch window** group whose header shows the effective retention. See [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
 
 | Rule                 | Compared fields                                                | When automatic cleanup can remove files                                                                             |
 | -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
