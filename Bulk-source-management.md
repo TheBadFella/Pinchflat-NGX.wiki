@@ -27,7 +27,7 @@ The bulk selection toolbar below keeps its existing behavior; opening or closing
 
 ## Pause or resume downloads
 
-Use the toolbar's Pause or Resume control; its accessible label is **Pause selected downloads** or **Resume selected downloads**. Review and accept the confirmation.
+In the selection panel's **Downloads** row, select **Pause** or **Resume**. Screen readers announce them as **Pause selected downloads** and **Resume selected downloads**. Review and accept the confirmation.
 
 - Pause disables future media downloads and cancels active download jobs, including replacement downloads and quality upgrades. Existing media files are retained.
 - Resume enables downloads for the selected sources. Existing monitoring choices remain unchanged; a disabled source is not silently re-enabled for monitoring.
