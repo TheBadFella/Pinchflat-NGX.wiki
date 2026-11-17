@@ -168,3 +168,33 @@ Fast Indexing can discover a video through RSS or the YouTube API but still need
 **Disabled** never enables cookies. **All Operations** sends cookies on the first request. Other errors do not trigger this retry, and an unsuccessful authenticated retry still leaves the video unindexed. Check the logs for the metadata error; a completed fast-indexing job alone does not prove that every discovered video was added. Valid cookies and permission to access the video are still required.
 
 After installing the development image, set the affected source back to **When Needed** and wait for the next fast check. Confirm that the video appears in the source's **Videos** tab and that its download completes. On stable **2026.11.2**, **All Operations** is the workaround for this specific failure; it also sends cookies on other supported operations.
+
+<a id="upcoming-ordered-codec-preferences"></a>
+
+## Ordered video and audio codec preferences (upcoming)
+
+**Upcoming on `dev`, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
+
+Pinchflat-ngx supports ordered codec preferences for video and audio streams via **Settings > Downloading > Codec Preferences**. Rather than choosing only a single preferred codec or accepting hardcoded defaults, you can define an ordered priority list for video codecs and audio codecs.
+
+### Format selection behavior and precedence
+
+- **Resolution priority preserved**: Selected resolution still takes precedence over codec preferences. yt-dlp first narrows candidate streams by resolution bounds (such as 1080p), and codec ordering is applied within that resolution tier.
+- **Ordered list evaluation**: When multiple codecs are specified (for example, Video: `vp9, avc, av1`), the bundled yt-dlp plugin (`PinchflatNgxCodecOrderPP`) prioritizes formats matching the first codec in the list, then falls back to the second, and so on.
+- **Single vs. multi-entry lists**:
+  - Single-entry preferences (e.g. Video: `avc`, Audio: `m4a`) pass that preference directly through the plugin, ensuring your explicit choice is honored even when yt-dlp's default codec weighting would prefer another codec (such as Opus over AAC).
+  - Multi-entry preferences pass the full priority list to the plugin to sort candidates accordingly.
+- **Cleared / empty lists**: Clearing either list leaves that stream's codec selection entirely to yt-dlp's native sorting defaults without forcing a fallback codec. For example, clearing Video while ordering Audio sorts video according to yt-dlp defaults (such as AV1/VP9) while applying your custom audio order.
+- **Supported codecs and aliases**: Supported video codecs include `avc` (h264), `vp9`, `av1`, and `hevc` (h265). Supported audio codecs include `m4a` (aac), `opus`, `mp3`, `flac`, and `wav`. Aliases such as `aiff` automatically canonicalize to `wav` to maintain compatibility with validation and yt-dlp.
+
+### Settings storage and upgrade/downgrade behavior
+
+- Preferences are stored in the existing `settings` table as comma-separated multi-value strings in the `preferred_video_codec` and `preferred_audio_codec` columns (for example, `"vp9,avc,av1"`).
+- Existing installations with single-codec values (like `"avc"` or `"m4a"`) seamlessly upgrade to single-item ordered lists without requiring schema migrations.
+- If downgrading to a version without ordered codec preferences, the older application may read the comma-separated string as a literal single codec name unless reset in Settings.
+
+### Plugin failure and transient recovery
+
+- Pinchflat-ngx bundles the `pinchflat_ngx_codec_order` plugin inside the application image and validates plugin availability via preflight checks before invoking yt-dlp with ordered preferences.
+- If the plugin is missing, unloaded, or reports a postprocessor error at runtime, the download attempt fails with an actionable diagnostic message and enters a transient snooze state (retrying after 60 seconds) rather than marking the media permanently failed or getting stuck in an immediate rapid retry loop.
+- Once the container image or plugin environment is restored, the next retry automatically proceeds.

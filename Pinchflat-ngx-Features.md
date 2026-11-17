@@ -34,6 +34,7 @@ Find related channels from local metadata and subscriptions, then accept or dism
 | Understand failures, retry safely or replace an existing file      | [Download recovery and replacement safety](Download-recovery) |
 | Understand cutoff deletion, retention days or per-video protection | [Retention, cutoffs and protection](Retention-and-protection) |
 | Configure cookies, yt-dlp, concurrency, staging or source policies | [Download settings](Download-settings)                        |
+| Set priority order for video and audio codecs (upcoming)           | [Ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences) |
 | Apply custom yt-dlp options to one media profile, source or video | [Scoped yt-dlp config files](Download-settings#custom-yt-dlp-options-for-a-profile-source-or-video) |
 
 <a id="upcoming-download-monitoring"></a>

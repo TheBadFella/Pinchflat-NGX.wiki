@@ -10,6 +10,12 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 
 Checked against the published release list on November 9, 2026. The library refresh adds video thumbnails, a separate Activity page, new source-page defaults and simpler source-row controls. See [Latest and Activity](Latest-across-sources#library-navigation-and-artwork-upcoming), [source navigation](Source-settings#library-navigation-upcoming), [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [thumbnail requirements](Download-settings#library-thumbnails-upcoming).
 
+## Ordered codec preferences (merged, unreleased)
+
+**Upcoming, merged to `dev` in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.**
+
+Adds ordered video and audio codec preferences with fallback to yt-dlp native sorting when cleared, bundled `pinchflat_ngx_codec_order` plugin, settings management UI with keyboard reordering, and transient snooze recovery. See [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences).
+
 ## Patch release 2026.11.2
 
 Released bulk retries for permanently failed downloads, separate transient retry controls and bulk reset for discarded jobs. See [download recovery](Download-recovery#retry-failed-downloads-in-bulk) and [Diagnostics](Diagnostics#queue-controls).
