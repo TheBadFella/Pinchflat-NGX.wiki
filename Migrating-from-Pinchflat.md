@@ -76,6 +76,14 @@ Optional: rename the host folder (e.g. `./pinchflat-config` → `./pinchflat-ngx
 2. **Edit** `compose.yaml` as above, keeping the same config and downloads mounts.
 3. **Start** NGX: `docker compose pull && docker compose up -d`, then open `http://<host>:8945`.
 
+## Switch on Unraid
+
+1. From the **Docker** tab, stop the existing Pinchflat container. Back up the [entire host folder mapped to `/config`](Backing-up-config-before-migration) while the container is stopped. If you are running an older upstream release, update the original image and let its database upgrade finish first. Stop it and take a new backup before switching to Pinchflat-NGX.
+2. Edit that container and change **Repository** to `ghcr.io/thebadfella/pinchflat-ngx:latest`. Keep the existing host and container paths for configuration and downloads, along with the port and environment settings.
+3. Click **Apply**, start the container if it remains stopped, and open **WebUI**. Wait for Migration Review to finish checking the files. If it reports inaccessible files, verify the host share is mounted and the download mapping still points to the same location before continuing.
+
+To roll back, stop Pinchflat-NGX and restore the complete config backup before switching the Repository back to the upstream image.
+
 ## First start: migration welcome screen
 
 When a legacy Pinchflat installation is detected, NGX shows a **migration welcome** screen and holds background operations while you review the library. New installations and installations already migrated to NGX do not need this review again.

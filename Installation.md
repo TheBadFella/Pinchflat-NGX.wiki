@@ -45,6 +45,16 @@ docker compose ps
 
 Open `http://localhost:8945`. The first startup may take a short time to report `healthy`.
 
+## Unraid
+
+For a fresh SQLite installation, use the [Pinchflat-NGX Docker template](https://raw.githubusercontent.com/TheBadFella/Pinchflat-NGX/master/templates/pinchflat-ngx.xml). If you already run upstream Pinchflat on Unraid, follow [the migration guide](Migrating-from-Pinchflat#switch-on-unraid) to keep your library.
+
+1. In **Apps**, search for Pinchflat-NGX. If the listing is not available yet, save the linked XML as `/boot/config/plugins/dockerMan/templates-user/my-pinchflat-ngx.xml` on Unraid. Then go to **Docker > Add Container** and select the saved Pinchflat-NGX template.
+2. Keep **Appdata** on local Unraid storage. Set **Downloads** to a writable host share or folder. These two paths should be separate. Choose a different **WebUI Port** if host port `8945` is already in use.
+3. Set **Time Zone**, apply the template and open **WebUI** from the container menu. After your first download, verify it appears in the host folder you selected.
+
+If startup or a download fails, check the container logs and the host share permissions. Confirm both paths are mounted read-write and that the container can write to them. Report Pinchflat-NGX issues on [GitHub](https://github.com/TheBadFella/Pinchflat-NGX/issues).
+
 ## PostgreSQL image
 
 To start a **new** installation on PostgreSQL, use `ghcr.io/thebadfella/pinchflat-ngx:latest-postgres` and set
