@@ -72,6 +72,24 @@ Released channel indexing cutoff handling ([#193](https://github.com/TheBadFella
 3. Retry failed rows without repeating the full import, plus downloadable failure reports.
 4. Localized headers, other formats/encodings and column mapping when real files establish a need. Per-row profiles and cookie-based subscription discovery are outside the basic version.
 
+<a id="optional-youtube-userscript"></a>
+
+## Optional YouTube userscript (repository helper)
+
+**Upcoming (merged to `dev`, not yet in a stable release):** optional operator tooling; not part of the application image.
+
+Pinchflat-ngx supports deep links to the full **New Source** form via `GET /sources/new` query parameters (`original_url`, `custom_name`, `source_type`). The Browse bookmarklet on **Settings → API & Access** targets **Browse** for single-video review only.
+
+An optional userscript adds buttons on YouTube and opens the signed-in **New Source** page with those fields prefilled. Install via Tampermonkey or Violentmonkey using the hosted URL on **Settings → API & Access**, or follow [Sharing and bookmarklets](Sharing-and-bookmarklets#youtube-quick-add-userscript-optional). Source: [`extras/browser/userscripts/`](https://github.com/TheBadFella/Pinchflat-NGX/tree/dev/extras/browser/userscripts).
+
+The script relies on YouTube page markup and may break when YouTube changes layout. Pull requests against `extras/browser/userscripts/` are welcome. Adapted by TheBadFella; contributed originally by [@Asinin3](https://github.com/Asinin3) in [discussion #227](https://github.com/TheBadFella/Pinchflat-NGX/discussions/227).
+
+<a id="new-source-metadata-prefill-upcoming"></a>
+
+## New Source metadata prefill
+
+**Upcoming (merged to `dev` via [PR #241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241), not yet in a stable release):** when `original_url` is present on `/sources/new` but name or type are omitted, Pinchflat-ngx resolves the URL with the same yt-dlp inspection used at source creation and suggests `custom_name` and `source_type` without failing the page when lookup fails. The New Source bookmarklet and optional YouTube userscript on **Settings → API & Access** use this. Browse, share tokens and scoped intake stay unchanged.
+
 ## Deferred proposals
 
 These are proposals, not promises for the next release. Reconsider them when a concrete user need justifies their ongoing cost.

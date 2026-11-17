@@ -13,6 +13,31 @@ These are two separate flows: the bookmarklet does not need a share token, and t
 
 Opening the bookmarklet alone does not enqueue a download. It uses the configured External Base URL when present, otherwise the current application origin/path. If it opens the wrong address, correct External Base URL and copy the bookmarklet again. A browser that blocks bookmarklets or new windows may require you to paste the URL manually instead.
 
+## New Source bookmarklet (upcoming)
+
+Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241)).
+
+1. Open **Settings → API & Access** and find **New Source bookmarklet**.
+2. Save it to your browser's bookmarks bar.
+3. On a YouTube channel, playlist, or video page, run the bookmarklet to open **New Source** with `original_url` filled in.
+
+When name or source type are omitted, Pinchflat-ngx can fill them from the URL on the server. You still complete and save the form in your signed-in browser session.
+
+<a id="youtube-quick-add-userscript-optional"></a>
+
+## YouTube quick add userscript (optional, upcoming)
+
+Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241)). Optional browser tooling in the application repository, not inside the Docker image. Use it when you want the full **New Source** form from YouTube instead of the Browse bookmarklet above.
+
+Adapted by TheBadFella; contributed originally by [@Asinin3](https://github.com/Asinin3) in [discussion #227](https://github.com/TheBadFella/Pinchflat-NGX/discussions/227).
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
+2. Open **Settings → API & Access** on your Pinchflat-ngx instance.
+3. Under **YouTube quick add userscript**, use **Install YouTube quick add** or copy the install URL (`/browser/userscripts/youtube-quick-add-source.user.js` on your **External base URL**). The hosted script does not contain credentials; set External base URL correctly before sharing the link.
+4. On YouTube, use the inline controls to open **New Source** with URL, name, and type prefilled where possible.
+
+The script does not store Pinchflat credentials. YouTube layout changes may require script updates; pull requests against `extras/browser/` are welcome. For development without the hosted URL, edit `PINCHFLAT_BASE` in the repository copy under [`extras/browser/userscripts/`](https://github.com/TheBadFella/Pinchflat-NGX/tree/dev/extras/browser/userscripts).
+
 ## Create a scoped token
 
 1. Create the intended media profile first.
