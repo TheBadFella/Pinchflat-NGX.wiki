@@ -219,7 +219,7 @@ After installing the development image, set the affected source back to **When N
 
 ## Ordered video and audio codec preferences (upcoming)
 
-**Upcoming on `dev`, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2), with the list editor reworked in [PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249), commit [`e9f2908`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e9f2908026a802901fecb415fd483ccb46d92369). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
+**Upcoming on `dev`, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2), with the list editor reworked in [PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249), commit [`e9f2908`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e9f2908026a802901fecb415fd483ccb46d92369), and the drag preview added in [PR #263](https://github.com/TheBadFella/Pinchflat-NGX/pull/263). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
 
 Pinchflat-ngx supports ordered codec preferences for video and audio streams via **Settings > Codec Options**. Rather than choosing only a single preferred codec or accepting hardcoded defaults, you can define an ordered priority list for video codecs and audio codecs.
 
@@ -228,7 +228,7 @@ Pinchflat-ngx supports ordered codec preferences for video and audio streams via
 Each list shows every supported codec once:
 
 1. Tick the codecs you want Pinchflat-ngx to prefer. Ticked codecs are tried from the top down and are numbered 1, 2, 3 in that order.
-2. Reorder rows by dragging the handle on the left with a mouse, or with the up and down arrows on the right. The arrows also work from the keyboard and on touch screens.
+2. Reorder rows by dragging the handle on the left with a mouse, or with the up and down arrows on the right. Rows slide aside while you drag to show where the codec will land. The arrows also work from the keyboard and on touch screens.
 3. Select **Save Settings**.
 
 Unticked codecs are listed below in yt-dlp's own order and are not part of the preference. **Reset to yt-dlp order** unticks every codec in that list, which leaves the stream's codec choice to yt-dlp (see *Cleared / empty lists* below). A list holds at most nine codecs, enough to tick every audio codec.

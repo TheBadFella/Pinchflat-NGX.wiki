@@ -78,9 +78,11 @@ Keep the `first-artifact-<uuid>` recovery directory and its pending staging file
 
 ### Config and media on separate filesystems (upcoming)
 
-**Upcoming in [PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), not included in stable 2026.11.2.** This addresses [issue #219](https://github.com/TheBadFella/Pinchflat-NGX/issues/219), where watched replacement recovery can fail with `{"internal-thumbnail", :exdev}` when `/config` and `/downloads` are on different filesystems. You do not need to move config onto the media volume.
+**Upcoming in [PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221) and [PR #263](https://github.com/TheBadFella/Pinchflat-NGX/pull/263). Stable 2026.11.2 predates these changes.** This addresses [issue #219](https://github.com/TheBadFella/Pinchflat-NGX/issues/219), where watched replacement recovery can fail with `{"internal-thumbnail", :exdev}` when `/config` and `/downloads` are on different filesystems. You do not need to move config onto the media volume.
 
 Recovery keeps displaced files under `<media_directory>/.pinchflat-replacements/quarantine-<watch-id>-<operation-id>/`. With the development fix, a cross-device move copies the file, verifies and syncs the saved bytes, and only then removes the matching source. Recovery can restore the approved original and a later replacement can complete. The original archive is retained; failed replacement bytes remain in quarantine.
+
+A watched replacement that already holds its database reservation can finish even if the lease timestamp passes. If the watch checks block the replacement, Pinchflat-ngx records the reason on the item and in the logs, then ends the job without another automatic download attempt. Resolve the reported hold before trying **Force download** again.
 
 Allow free space on the media volume for the quarantine copy. A copy or sync failure, an edited source, a conflicting saved file, or missing hard-link support retains a recovery hold. Keep the database, config, media, `.pinchflat-originals`, pending staging and recovery files together while investigating. Do not clear a journal or delete a quarantine file to force a retry.
 
