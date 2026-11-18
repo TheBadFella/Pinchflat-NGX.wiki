@@ -27,14 +27,16 @@ When name or source type are omitted, Pinchflat-ngx can fill them from the URL o
 
 ## YouTube quick add userscript (optional, upcoming)
 
-Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241)). Optional browser tooling in the application repository, not inside the Docker image. Use it when you want the full **New Source** form from YouTube instead of the Browse bookmarklet above.
+Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241), [#262](https://github.com/TheBadFella/Pinchflat-NGX/pull/262)). Your instance hosts the script. Install it in your browser to add the YouTube controls. Use it when you want the full **New Source** form from YouTube instead of the Browse bookmarklet above.
 
 Adapted by TheBadFella; contributed originally by [@Asinin3](https://github.com/Asinin3) in [discussion #227](https://github.com/TheBadFella/Pinchflat-NGX/discussions/227).
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
 2. Open **Settings → API & Access** on your Pinchflat-ngx instance.
 3. Under **YouTube quick add userscript**, use **Install YouTube quick add** or copy the install URL (`/browser/userscripts/youtube-quick-add-source.user.js` on your **External base URL**). The hosted script does not contain credentials; set External base URL correctly before sharing the link.
-4. On YouTube, use the inline controls to open **New Source** with URL, name, and type prefilled where possible.
+4. On a YouTube watch page, select the Pinchflat button and choose **Channel** or **Video**. On a thumbnail, channel, or playlist page, use the inline button to open **New Source** with its URL, name, and type prefilled where possible.
+
+Open the userscript manager's menu on YouTube to change **Skip upcoming streams & premieres** (on by default), **Only show thumbnail buttons on channel pages** (off by default), or **Hide buttons on Shorts** (off by default). To download members-only media, enable that setting yourself in the **New Source** form and configure cookies when needed.
 
 The script does not store Pinchflat credentials. YouTube layout changes may require script updates; pull requests against `extras/browser/` are welcome. For development without the hosted URL, edit `PINCHFLAT_BASE` in the repository copy under [`extras/browser/userscripts/`](https://github.com/TheBadFella/Pinchflat-NGX/tree/dev/extras/browser/userscripts).
 
