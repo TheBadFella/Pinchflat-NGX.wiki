@@ -152,6 +152,22 @@ Source names used in paths are literal filename components: directory separators
 
 Saving settings does not move existing downloads. Future downloads use the resolved name and selected output template; a later re-download or quality upgrade can relocate a file after a successful replacement. See [download recovery](Download-recovery#replace-a-downloaded-file-safely).
 
+<a id="translated-titles-upcoming"></a>
+
+## Translated titles (upcoming)
+
+**Upcoming on `dev`, merged in [PR #270](https://github.com/TheBadFella/Pinchflat-NGX/pull/270) (commit [`ffb8a7e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ffb8a7e95994d79b3b3dad8da16c913a1dddf3f1)) for [issue #229](https://github.com/TheBadFella/Pinchflat-NGX/issues/229). Not included in stable 2026.11.2.**
+
+Some channels give their videos translated titles on YouTube. To save one language's titles, open the source's **Edit** form, then **Advanced**, **Title language**, and enter a YouTube language code such as `en`, `ja`, `ko`, `pt-PT`, `zh-CN` or `es-419`. Any letter case works; the code is saved in the spelling yt-dlp needs (`zh-cn` becomes `zh-CN`). Codes YouTube doesn't offer are rejected when you save, for example `pt-br` (use `pt`) or `he` (use `iw`).
+
+On the next index, Pinchflat-ngx lists each of the source's tabs once in that language and stores the channel's translation next to the original title. Videos without a translation keep only the original title.
+
+- **File names:** use `{{ translated_title }}` in the media profile's output path template, for example `/{{ source_custom_name }}/{{ translated_title }} [{{ id }}].{{ ext }}`. It falls back to the original title when there is no translation.
+- **Title filter:** the regex matches either title, so an English filter works on a channel whose original titles are in Korean.
+- **Media page and API:** the media page shows **Translated title** under the original. API media responses include `translated_title`, and source responses include `title_language`.
+
+A translation is saved once and kept, so a channel testing different titles later doesn't rename your files. Videos indexed before you set the language keep their original title, and existing downloads aren't renamed. Clearing the language stops new translations but keeps saved ones. Each index run makes one extra listing request per tab; fast indexing checks only the 30 newest videos.
+
 ## Legacy channels stored as playlists (upcoming)
 
 **Upcoming on `dev`, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218) corrects clearly identified YouTube channel sources that still have the stored type **Playlist** after an upstream upgrade. See [channel sources marked as playlists](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming) for the repair criteria, **Refresh Metadata** steps, preserved settings and stable-version workaround.

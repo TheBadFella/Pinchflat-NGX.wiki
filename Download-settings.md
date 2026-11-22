@@ -26,7 +26,7 @@ The **Standard/Advanced editing mode is removed**. Every setting is on the page;
 
 | Page | Closed groups |
 | --- | --- |
-| Source | **YouTube player client** (primary client, then the fallback chain), **Retention and watch window**, and under **Advanced Options**: **Title filter** (the regex, or None), **Output path template overrides** (Customized for this source, or Using the media profile templates), **Custom yt-dlp options** (Local options active, or No local options) |
+| Source | **YouTube player client** (primary client, then the fallback chain), **Retention and watch window**, and under **Advanced Options**: **Title filter** (the regex, or None), **Title language** (the code, or Default (channel language); see [translated titles](Source-settings#translated-titles-upcoming)), **Output path template overrides** (Customized for this source, or Using the media profile templates), **Custom yt-dlp options** (Local options active, or No local options) |
 | Media profile | **Custom yt-dlp options** under **Advanced Options** |
 | Media item | **Custom yt-dlp options** |
 | Settings | **Plex Media Server**, **Jellyfin** and **Emby** under **Media Server Integrations** (shows **Off** or **Refresh on**) |
