@@ -26,6 +26,10 @@ The fix in [PR #193](https://github.com/TheBadFella/Pinchflat-NGX/pull/193), add
 
 With the fix, a YouTube channel tab with an **Indexing Cutoff Date** stops at the first upload rejected by either its indexing cutoff or its download/retention scan date. For example, with an indexing cutoff of **October 1, 2026** and a download cutoff of **November 1, 2026**, the scan stops at the first video whose publication date falls before **November 1**. Videos published on November 1 remain eligible. Entries without an upload date do not trigger this stop.
 
+<a id="upcoming-channel-indexing-stops-at-download-cutoff"></a>
+
+**Upcoming (merged to `dev` in [PR #272](https://github.com/TheBadFella/Pinchflat-NGX/pull/272), not in a release yet):** the stop no longer needs an **Indexing Cutoff Date**. A YouTube channel tab with only a **Download Cutoff Date** or a retention period also stops at the first video whose publication date falls before that scan date. For example, with a download cutoff of **November 1, 2026** and no indexing cutoff, the scan stops at the first video published before November 1 instead of reading the rest of the channel. In 2026.11.2 and earlier, such a source checks every video on the channel and skips the older ones, which can keep a large channel indexing for hours with no new items ([issue #264](https://github.com/TheBadFella/Pinchflat-NGX/issues/264)). The same videos are indexed either way.
+
 The retention scan date compares **publication dates** with today's date minus the effective source/profile retention days and a three-day buffer. This scan optimization is separate from automatic age-based deletion, which compares **download time** with retention days. Source `0` disables the retention scan bound as well as age-based expiry.
 
 The fix applies to first, scheduled and forced slow indexes of YouTube channel tabs. Playlists and non-YouTube sources keep their existing behavior because their listings may not be ordered by publication date. It does not delete files or change saved cutoff values. Once a version containing the fix is installed, the next slow index uses it; forcing an index also uses it.
