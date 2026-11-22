@@ -40,6 +40,16 @@ These bulk actions apply to all matching failures in that scope, including rows 
 
 If the job exhausted its attempts, inspect **Settings > Diagnostics > Failed Jobs > Discarded** and use **Reset All Discarded Jobs** when appropriate. That action covers discarded jobs across worker types, not only downloads. See [queue controls](Diagnostics#queue-controls).
 
+<a id="queue-outcomes-upcoming"></a>
+
+### Queued, already queued and failed counts (upcoming)
+
+**Upcoming on `dev`, merged in [PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267) (commit [`39e6304`](https://github.com/TheBadFella/Pinchflat-NGX/commit/39e630471fb746127eebd86f52644f7bf6887bd8)). Not included in stable 2026.11.2.**
+
+Download actions report what actually happened, for example *3 queued, 1 already queued, 0 failed.* Manual actions such as **Download Pending** replace waiting jobs, so *already queued* there usually means the download is already running. Neither needs a second attempt. After indexing, the log line `pending_download_enqueue` records the same three counts for the automatic download pass, so `enqueued` means new jobs only.
+
+**Download Pending** on a source with **Download Media** turned off now says *Downloads are disabled for this source. No jobs were queued.* instead of reporting nothing. The source page only offers the action when downloads are on, so you mostly see this message through the [API](API-access#check-outcomes-not-only-request-submission). Turn on **Download Media** in the source's settings to download its pending items.
+
 ## PostgreSQL progress errors above 2 GiB
 
 **2026.11.2** widens the task table's downloaded bytes, total bytes and download speed to PostgreSQL `bigint`. Earlier versions through **2026.11.1** can stop a new large download with `Postgrex expected an integer in -2147483648..2147483647`, even when the media-size column is already 64-bit. See [issue #201](https://github.com/TheBadFella/Pinchflat-NGX/issues/201).

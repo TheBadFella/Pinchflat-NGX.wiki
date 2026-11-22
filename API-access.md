@@ -38,6 +38,8 @@ During legacy or PostgreSQL migration review, management API writes are held wit
 
 Queue actions distinguish accepted work, duplicates and failures. A successful enqueue is not a completed download; batch operations can report partial failure with `503`. Read the returned outcomes and inspect [Diagnostics](Diagnostics) before retrying a whole batch. Use [download recovery](Download-recovery) for failed media.
 
+**Upcoming on `dev` ([PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267)):** `POST /api/sources/:id/actions/download_pending` reports the counts in its `message`, for example `"3 queued, 1 already queued, 0 failed."`. On a source with downloads turned off it returns `200` with `"Downloads are disabled for this source. No jobs were queued."`, which is not an error. See [queue outcome counts](Download-recovery#queue-outcomes-upcoming).
+
 ## Watch settings and deletion conflicts
 
 **Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
