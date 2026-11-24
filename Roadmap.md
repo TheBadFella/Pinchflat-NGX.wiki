@@ -10,6 +10,12 @@ Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](h
 
 Checked against the published release list on November 9, 2026. The library refresh adds video thumbnails, a separate Activity page, new source-page defaults and simpler source-row controls. [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084), keeps **Edit** and **More actions** pinned on a wide Sources table and adds **Download video** on Sources. See [Latest and Activity](Latest-across-sources#library-navigation-and-artwork-upcoming), [source navigation](Source-settings#library-navigation-upcoming), [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [thumbnail requirements](Download-settings#library-thumbnails-upcoming).
 
+## Sources page overhaul (merged, unreleased)
+
+**Upcoming, merged to `dev` in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320), commit [`97b6c29`](https://github.com/TheBadFella/Pinchflat-NGX/commit/97b6c295e2b88b257c25715aa4abaf0e16b9ce61). Not included in stable 2026.11.2.**
+
+[@Asinin3](https://github.com/Asinin3)'s overhaul from [PR #313](https://github.com/TheBadFella/Pinchflat-NGX/pull/313) adds search, a four-state status icon, a denser grid and table, per-source actions, bulk Delete and More actions, and Select All for up to 500 sources. Bulk actions confirm with a second click, and a bulk cutoff applies straight away unless downloaded media would become eligible for cleanup. Closes [#295](https://github.com/TheBadFella/Pinchflat-NGX/issues/295) and [#298](https://github.com/TheBadFella/Pinchflat-NGX/issues/298) at release. See [the Sources toolbar](Bulk-source-management#sources-toolbar-upcoming).
+
 ## Ordered codec preferences (merged, unreleased)
 
 **Upcoming, merged to `dev` in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.**
