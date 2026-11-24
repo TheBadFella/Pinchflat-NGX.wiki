@@ -10,11 +10,16 @@ Open a source and choose **Edit** to review **Download Cutoff Date** and **Reten
 
 | Rule                 | Compared fields                                                | When automatic cleanup can remove files                                                                             |
 | -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Download cutoff      | Video publication date and source Download Cutoff Date         | The publication date is earlier than the configured cutoff date. Videos published on the cutoff day are included.   |
+| Download cutoff      | Video publication date and source Download Cutoff (date or rolling days) | The publication date is earlier than the configured fixed date or dynamic rolling cutoff (`today - N days`). Videos published on the cutoff day are included. |
 | Age-based retention  | Video download time, effective retention days and current time | The download time plus the configured number of days has passed. Deletion happens when scheduled cleanup next runs. |
-| Per-video protection | Prevent Automatic Deletion                                     | When enabled, both automatic cleanup rules skip that video. Manual deletion is still allowed.                       |
+| Keep newest count    | Video publication date, ID, and source `keep_newest_count`     | The video is ranked beyond the newest N downloaded or pending-eligible videos for that source (ordered by `uploaded_at DESC NULLS LAST, id DESC`). Unprotected files beyond N are deleted during scheduled retention cleanup. |
+| Per-video protection | Prevent Automatic Deletion                                     | When enabled, automatic cleanup rules skip that video. Manual deletion is still allowed.                            |
 
 The download cutoff affects both automatic download eligibility and cleanup of existing downloads. A manual download does not automatically protect a video from later cleanup. In **2026.11.0**, blank source retention inherits **Default retention period (days)** from its media profile. A positive source value overrides the profile; source `0` explicitly disables age-based expiry. If neither source nor profile supplies a positive value, there is no age-based expiry. Cutoff cleanup still applies. Changing a profile default or reassigning a source can make existing downloads eligible for deletion at the next cleanup run. Pausing downloads does not disable these cleanup rules.
+
+**Rolling download cutoffs (upcoming in [PR #307](https://github.com/TheBadFella/Pinchflat-NGX/pull/307)):** Sources can specify a rolling cutoff in days instead of a static date. Because a rolling window advances daily, downloaded videos whose publication dates age out of the moving window become eligible for deletion during scheduled retention cleanup, exactly like files older than a fixed cutoff date. Unprotected files are deleted; videos protected with **Prevent Automatic Deletion** or active watch protection are preserved.
+
+**Keep newest N videos (upcoming in [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308)):** Sources can specify a maximum number of newest videos to keep (`keep_newest_count`). During scheduled cleanup, Pinchflat-ngx ranks downloaded and pending-eligible videos by publication date and deletes unprotected downloads outside the newest N. See [Keep newest N videos per source](#keep-newest-n-videos-per-source-upcoming) below.
 
 **Indexing Cutoff Date** is a different field: it limits which publication dates are indexed. When both cutoffs are set, the indexing cutoff must be on or before the download cutoff. Moving the download cutoff earlier cannot recover videos that were never indexed; review indexing settings as well.
 
@@ -79,6 +84,30 @@ A permitted successful replacement updates the recorded download time, which is 
 Use [bulk source management](Bulk-source-management#preview-a-download-cutoff-change) to preview affected downloads before confirming. Confirmation changes the source dates; scheduled cleanup acts later. Clearing a cutoff does not restore files already deleted.
 
 For unexpected deletion, record the publication date, download time, source cutoff, retention days, protection state and cleanup log. Those values distinguish the two rules. See [download recovery](Download-recovery) and [backups and restore](Backups-and-Restore).
+
+## Keep newest N videos per source (upcoming)
+
+**Upcoming on `dev` in [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308). Not included in stable 2026.11.2.**
+
+When `keep_newest_count` is set on a source, Pinchflat-ngx maintains a window of the newest N downloaded or pending-eligible videos for that source, ordered by publication date (`uploaded_at DESC NULLS LAST, id DESC`). During scheduled cleanup, any downloaded video that falls beyond rank N is deleted unless protected.
+
+### Detailed ranking and protection rules
+
+1. **Counted items:** Both completed downloads and pending-eligible items occupy slots within N. Items with **Prevent Automatic Deletion** enabled never consume a slot.
+2. **Watch-protected items:** Videos undergoing active watch monitoring occupy a slot within the newest N items, but are never deleted while watch protection remains active.
+3. **Active downloads:** A video with a queued, scheduled, retrying or running download job is not deleted.
+4. **Raising the limit:** Unlike age-based expiry, removing a file beyond N does not block the video from downloading again. If you raise N later, older videos inside the new limit become eligible to download automatically.
+
+### Dated example
+
+Consider a channel source with `keep_newest_count: 3` and five episodes:
+- **Episode 5** (Published Nov 24): Downloaded. Rank 1 of 3: **kept**.
+- **Episode 4** (Published Nov 20): Downloaded, active watch window. Rank 2 of 3: **kept**.
+- **Episode 3** (Published Nov 15): Pending download. Rank 3 of 3: **stays eligible to download**.
+- **Episode 2** (Published Nov 10): Downloaded, unprotected. Rank 4, outside the limit: **deleted at the next cleanup**.
+- **Episode 1** (Published Nov 01): Downloaded, **Prevent Automatic Deletion** enabled. Not counted: **kept**.
+
+In this scenario, exactly 3 non-exempt items are tracked within the limit (Episodes 5, 4, and 3). Episode 2 is deleted during scheduled cleanup because it exceeds the limit and has no protection. Episode 1 remains intact on disk regardless of N.
 
 ## Watch protection and saved originals
 

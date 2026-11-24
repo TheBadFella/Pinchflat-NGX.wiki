@@ -68,6 +68,7 @@ For those sources, yt-dlp excludes downloads whose publication date is after Aug
 
 - These files apply to **downloads only**, not indexing. Videos outside the date limit can still appear in the library. Saving a config file does not delete or move existing downloads.
 - Non-empty files are combined. For conflicting options, priority is **media item > source > media profile > base config**. More specific files can therefore override a profile option.
+- **Path prediction parity (upcoming on `dev`, [PR #306](https://github.com/TheBadFella/Pinchflat-NGX/pull/306)):** Path predictions that render offline using stored metadata (`--load-info-json`), including single-video indexing predictions, Shorts path predictions, and reconciliation file renames, now load the same scoped config files in the same priority order as downloads. Filename-affecting options (such as `--restrict-filenames`, `--windows-filenames`, or `--trim-filenames`) in scoped config files produce matching predicted and downloaded file paths.
 - Source download cutoffs, indexing cutoffs and retention remain separate rules. A source download cutoff excludes publications before its configured date; combining it with `--datebefore` can leave no eligible dates. Review [Retention and protection](Retention-and-protection) when combining filters.
 - To remove a scoped option, edit the file, empty it or delete it. This affects later download attempts. In 2026.11.2, a download rejected by a yt-dlp filter is recorded as a permanent failure rather than repeatedly retried. After correcting the filter, use **Force Retry** for an affected item; see [Download recovery](Download-recovery).
 - Custom yt-dlp options can conflict with the arguments Pinchflat-ngx uses to track downloads. Keep changes focused and remove the custom option first when troubleshooting unexpected behavior.
@@ -109,7 +110,7 @@ An item with no saved thumbnail, or a thumbnail file that cannot be loaded, show
 - Select stable, nightly, frozen-nightly, fallback, or pinned yt-dlp update policies.
 - Maintain global extra yt-dlp options through Settings, or use [scoped config files](#custom-yt-dlp-options-for-a-profile-source-or-video) for one profile, source or video.
 - Configure source-specific cookie behavior where authentication requirements differ.
-- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices.
+- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Upcoming on `dev` ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming).
 - Preserve structured error text and queue state for diagnostics and retry workflows.
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).

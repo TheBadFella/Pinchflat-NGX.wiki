@@ -80,6 +80,74 @@ On **Edit Source**, under **Downloading Options**:
 
 Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. **Upcoming on `dev` ([PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251)):** new sources start with **Download Members-only Media** off; existing sources keep their setting. Blocked items show as prevented by policy, not as ordinary download failures.
 
+## SponsorBlock overrides (upcoming)
+
+**Upcoming on `dev` in [PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305). Not included in stable 2026.11.2.**
+
+By default, every source inherits its SponsorBlock categories from its assigned media profile. You can now override or disable SponsorBlock for an individual source without duplicating media profiles.
+
+On **Sources > Edit > SponsorBlock > Mark and remove segments**:
+
+- **Inherit from the media profile** (default): Uses the categories configured on the source's assigned media profile. The form shows a preview of what the selected profile will use before saving.
+- **Off for this source**: Disables segment removal or marking for this source entirely, even if the media profile has categories configured.
+- **Choose categories for this source**: Replaces the media profile's categories with a custom selection specifically for this source.
+
+### Important details
+
+- **Scope:** Applies to future downloads, quality upgrades, and manual redownloads. Existing downloaded files are never re-cut.
+- **Mark vs. Remove overlap:** A category cannot appear in both remove and mark for the same source. Overlaps are validated against the effective configuration (including categories inherited from the profile).
+- **Details panel:** On the source details view (**?tab=source**), the **Filters** group displays the effective status (e.g. `Inherit (Sponsor)`, `Off`, or `Custom (Sponsor, Self Promotion)`).
+- **API:** Source API responses include `sponsorblock_remove_categories` and `sponsorblock_mark_categories` (`null` for inherit, `[]` for off, or a list of category strings for custom overrides).
+
+## Rolling download cutoff (upcoming)
+
+**Upcoming on `dev` in [PR #307](https://github.com/TheBadFella/Pinchflat-NGX/pull/307). Not included in stable 2026.11.2.**
+
+Sources can restrict media downloads using either a fixed calendar cutoff date or a rolling window of recent days. A rolling cutoff moves forward automatically as time passes, keeping downloads bounded to a dynamic window without requiring manual date updates.
+
+On **Sources > Edit > Cutoff and Retention > Download cutoff**:
+
+- **No cutoff**: Disables publication-date restrictions. All indexed media remains eligible for download.
+- **Fixed date**: Downloads only media published on or after a specific calendar date (`YYYY-MM-DD`).
+- **Rolling window (last N days)**: Downloads only media published within the last N days (counted relative to the current date in UTC).
+
+### Important details
+
+- **Mutual exclusion:** A source can have either a fixed cutoff date (`download_cutoff_date`) or a rolling cutoff window in days (`download_cutoff_days`), never both. Choosing one clears the other.
+- **Live date preview:** When entering a rolling window, the form dynamically calculates and displays the effective cutoff date for today (e.g. `Effective cutoff: 2026-10-25 for 30 days on 2026-11-24`).
+- **Dynamic cleanup warning:** If unprotected downloaded videos published before the effective date already exist in the library, the form warns before saving exactly how many files will be deleted at the next scheduled retention cleanup.
+- **Scheduled cleanup:** Like fixed cutoffs, rolling cutoffs act on existing downloads. When scheduled retention cleanup runs, unprotected files published before the moving cutoff are deleted. Per-video protection (**Prevent Automatic Deletion**) and active watch protection completely exempt files from cutoff cleanup.
+- **Details view:** On the source overview (`?tab=source`), the download cutoff field displays `Rolling N days (currently YYYY-MM-DD)` so the current effective threshold is immediately visible.
+- **API:** Source API responses expose `download_cutoff_days` as an integer (or `null`) alongside `download_cutoff_date`.
+
+## Keep newest N videos (upcoming)
+
+**Upcoming on `dev` in [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308). Not included in stable 2026.11.2.**
+
+Sources can specify a maximum number of newest videos to keep (`keep_newest_count`). When configured, Pinchflat-ngx keeps only the newest N downloaded or pending-eligible videos for that source, ordered by publication date (`uploaded_at DESC NULLS LAST, id DESC`).
+
+On **Sources > Edit > Cutoff and Retention > Retention and watch window > Keep newest (videos)**:
+
+- **Blank (default)**: Disabled. All indexed and downloaded videos are kept subject to standard retention and cutoff policies.
+- **A whole number of 1 or more**: Restricts the source to keeping only its newest N videos. Older unprotected downloaded files outside this count are deleted at the next scheduled retention cleanup.
+
+### Confirmation flow when lowering or adding a limit
+
+When lowering N or setting N on a source with existing downloads that would be deleted:
+- Pinchflat-ngx calculates the exact count of older downloaded videos that will be removed at the next cleanup.
+- A confirmation review screen is presented showing the proposed limit and the number of older downloads to be deleted.
+- Confirming applies the limit; canceling returns to the edit form with no changes saved.
+- API requests (`application/json`) skip the confirmation screen and apply the change directly.
+
+### Important details
+
+- **Counted items:** Downloaded items and pending-eligible items count towards the N slots. Items with "Prevent Automatic Deletion" enabled are completely exempt; they never occupy a slot and are never removed by cleanup.
+- **Watch window protection:** Videos with active watch monitoring occupy a slot in the newest N count, but are never deleted while protected.
+- **Raising the limit:** Removing a file beyond N does not block the video from downloading again. If you raise N later, older videos inside the new limit become eligible to download automatically.
+- **Active downloads:** Videos that are downloading or queued to download are not deleted.
+- **Details view:** On the source overview (`?tab=source`), the Storage section displays `Keep newest: Newest N` when configured.
+- **API:** Source API responses expose `keep_newest_count` as an integer (or `null`).
+
 ## YouTube player client
 
 **YouTube Player Client** on the source form overrides yt-dlp's player-client selection for that source. **Default** sends no override.

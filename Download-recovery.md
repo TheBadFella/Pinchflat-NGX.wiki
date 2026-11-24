@@ -50,6 +50,20 @@ Download actions report what actually happened, for example *3 queued, 1 already
 
 **Download Pending** on a source with **Download Media** turned off now says *Downloads are disabled for this source. No jobs were queued.* instead of reporting nothing. The source page only offers the action when downloads are on, so you mostly see this message through the [API](API-access#check-outcomes-not-only-request-submission). Turn on **Download Media** in the source's settings to download its pending items.
 
+<a id="post-live-processing-upcoming"></a>
+
+### Streams processing after broadcast (`post_live`, upcoming)
+
+**Upcoming on `dev` ([PR #306](https://github.com/TheBadFella/Pinchflat-NGX/pull/306), issue #283). Not included in stable 2026.11.2.**
+
+When a YouTube live broadcast concludes, YouTube processes the recording before the standard video stream is available for download (`live_status: "post_live"`).
+
+- **Automatic recheck:** Pinchflat-ngx keeps the media item in its pending state and rechecks every 30 minutes without counting against the job's retry attempts or marking the item as failed.
+- **Queue status:** The job queue shows the active waiting status: `Stream ended; YouTube is still processing the recording. Next check at YYYY-MM-DD HH:MM UTC`.
+- **72-hour give-up limit:** If YouTube has still not completed processing 72 hours after publication (or job creation if the upload date is unknown), the worker transitions the item to a transient failure with the message `This stream ended but YouTube was still processing the recording after 72 hours. Retry the download later.`
+- Once YouTube completes processing, a subsequent scheduled check or manual retry downloads the recording normally.
+
+
 ## PostgreSQL progress errors above 2 GiB
 
 **2026.11.2** widens the task table's downloaded bytes, total bytes and download speed to PostgreSQL `bigint`. Earlier versions through **2026.11.1** can stop a new large download with `Postgrex expected an integer in -2147483648..2147483647`, even when the media-size column is already 64-bit. See [issue #201](https://github.com/TheBadFella/Pinchflat-NGX/issues/201).
