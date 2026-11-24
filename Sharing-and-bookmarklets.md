@@ -38,6 +38,15 @@ Adapted by TheBadFella; contributed originally by [@Asinin3](https://github.com/
 
 Open the userscript manager's menu on YouTube to change **Skip upcoming streams & premieres** (on by default), **Only show thumbnail buttons on channel pages** (off by default), or **Hide buttons on Shorts** (off by default). To download members-only media, enable that setting yourself in the **New Source** form and configure cookies when needed.
 
+<a id="upcoming-mark-added-and-close-after-save"></a>
+
+**Upcoming (merged to `dev` in [PR #278](https://github.com/TheBadFella/Pinchflat-NGX/pull/278), from [#268](https://github.com/TheBadFella/Pinchflat-NGX/pull/268) by [@Asinin3](https://github.com/Asinin3)):** the menu has two more options.
+
+- **Mark sources already in Pinchflat** (on by default): buttons for a channel, playlist or video you already have as a source show a green check and the label *Already in Pinchflat*. The script reads your source list from your instance with the browser's Pinchflat sign-in and keeps it for five minutes. The first time, your userscript manager asks you to allow requests to your Pinchflat host; allow it, or the marks never appear.
+- **Close Pinchflat tab after saving a source** (off by default): after you save the **New Source** form, the tab closes and you return to YouTube. It only closes tabs the script opened, and only after the new source's page loads. If saving fails, or your sign-in has expired, the tab stays open with the form or the sign-in page.
+
+Reinstall the script from **Settings → API & Access** after upgrading if your userscript manager does not update it automatically.
+
 The script does not store Pinchflat credentials. YouTube layout changes may require script updates; pull requests against `extras/browser/` are welcome. For development without the hosted URL, edit `PINCHFLAT_BASE` in the repository copy under [`extras/browser/userscripts/`](https://github.com/TheBadFella/Pinchflat-NGX/tree/dev/extras/browser/userscripts).
 
 ## Create a scoped token
