@@ -40,6 +40,24 @@ Queue actions distinguish accepted work, duplicates and failures. A successful e
 
 **Upcoming on `dev` ([PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267)):** `POST /api/sources/:id/actions/download_pending` reports the counts in its `message`, for example `"3 queued, 1 already queued, 0 failed."`. On a source with downloads turned off it returns `200` with `"Downloads are disabled for this source. No jobs were queued."`, which is not an error. See [queue outcome counts](Download-recovery#queue-outcomes-upcoming).
 
+## Find which channels your playlist sources cover (upcoming)
+
+**Upcoming on `dev` in [PR #314](https://github.com/TheBadFella/Pinchflat-NGX/pull/314). Not included in stable 2026.11.2.**
+
+Source responses include two fields:
+
+- `owner_channel_id` (read-only): the channel that owns the source. That is the playlist owner for a playlist, the channel itself for a channel, and the uploader for a single-video source. It is `null` when YouTube reports no owner, for example for a mix, and for existing sources until their next metadata refresh.
+- `only_owner_uploads`: when `true` on a playlist source, videos from other channels are listed but not downloaded. You can set it when creating or updating a source. See [Source settings](Source-settings#only-download-the-playlist-owners-uploads-upcoming).
+
+To list each source with its owner channel:
+
+```sh
+curl --user 'YOUR_USERNAME'   --header 'Accept: application/json'   'https://pinchflat.example.com/sources' |
+  jq -r '.data[] | [.id, .collection_type, .owner_channel_id, .only_owner_uploads, .custom_name] | @tsv'
+```
+
+A browser extension or userscript can use this list to tell whether a channel's videos are already covered by an existing source.
+
 ## Watch settings and deletion conflicts
 
 **Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.

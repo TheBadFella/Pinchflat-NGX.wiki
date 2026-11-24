@@ -148,6 +148,27 @@ When lowering N or setting N on a source with existing downloads that would be d
 - **Details view:** On the source overview (`?tab=source`), the Storage section displays `Keep newest: Newest N` when configured.
 - **API:** Source API responses expose `keep_newest_count` as an integer (or `null`).
 
+## Only download the playlist owner's uploads (upcoming)
+
+**Upcoming on `dev` in [PR #314](https://github.com/TheBadFella/Pinchflat-NGX/pull/314). Not included in stable 2026.11.2.**
+
+A playlist can include videos its owner added from other channels. To download only the owner's own uploads, turn on **Sources > Edit > Downloading Options > Only download videos uploaded by the playlist owner**. The toggle only appears for playlist sources.
+
+With it on, Pinchflat-ngx compares each video's uploader with the channel that owns the playlist:
+
+- **Owner's uploads** download as usual.
+- **Other channels' uploads** are still indexed and listed, but are not downloaded. They appear on the source's **Excluded** tab, like any video the source's rules skip.
+- **Unknown channel:** if either the playlist owner or the video's uploader is unknown, the video stays eligible for download. Turning the option on never silently drops a video it cannot classify.
+
+### Important details
+
+- **Mixes and playlists without an owner:** YouTube reports no owner for these, so the option has no effect on them.
+- **Videos indexed before this change** have no recorded uploader until their next full index or download, so they stay eligible until then. Existing sources learn their owner channel on their next metadata refresh.
+- **Files already downloaded are kept.** The option only affects future downloads.
+- **Keep newest N:** other channels' videos are left out before the keep-newest count is applied, so they never take a slot from the owner's videos.
+- **Details view:** for playlists, the source overview (`?tab=source`) shows **Owner channel** (or `Unknown`) and **Only owner uploads**.
+- **API:** source responses include the read-only `owner_channel_id` and the `only_owner_uploads` setting. See [API access](API-access#find-which-channels-your-playlist-sources-cover-upcoming).
+
 ## YouTube player client
 
 **YouTube Player Client** on the source form overrides yt-dlp's player-client selection for that source. **Default** sends no override.
