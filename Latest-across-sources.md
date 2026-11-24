@@ -18,6 +18,10 @@ The range filters **Indexed At**, when Pinchflat-ngx added the item to its libra
 
 **Sort by** can use **Indexed At**, **Upload Date**, or **Downloaded At**, with the selected order. Changing the sort does not change which field the date range filters. With **By source**, sources are ordered by their newest indexed item and the selected sorting applies within each source.
 
+<a id="sorting-upcoming"></a>
+
+**Upcoming (merged to `dev`, not yet released, [#321](https://github.com/TheBadFella/Pinchflat-NGX/pull/321)):** the **Sort by** and **Order** menus are removed. In the list layout, click the **Upload Date**, **Indexed At** or **Downloaded At** column header to sort by that date; click it again to reverse the order. The highlighted header shows the current sort. The grid layout and phone cards have no headers, so they show one **Sort** menu whose choices name the date: **Recently indexed** (the default), **Oldest indexed**, **Newest uploads**, **Oldest uploads**, **Recently downloaded** and **Oldest downloads**.
+
 ## Read status before downloading
 
 Latest includes status information rather than only completed downloads. Queued, running, downloaded, prevented or failed items can appear together. Available actions follow the item's state; a download action does not mean the item is already stored.

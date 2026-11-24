@@ -7,6 +7,10 @@ Applies to **2026.11.2**. This release adds separate bulk retries for transient 
 1. Open the source's failed media or **Home > Failed**.
 2. Read the plain-language explanation and suggested action. Follow its Settings or Diagnostics link when provided.
 3. Expand **Technical details** for the original error if the explanation is insufficient.
+
+<a id="collapsed-failure-upcoming"></a>
+
+**Upcoming (merged to `dev`, not yet released, [#321](https://github.com/TheBadFella/Pinchflat-NGX/pull/321)):** in Home and a source's Videos table, the explanation starts collapsed behind a red button that names the reason, for example **This video is unavailable to the app**. Select it to show the suggested action, Settings or Diagnostics links, the retry status and **Technical details**; select it again to hide them.
 4. Check whether the item is queued, running, scheduled for another attempt, or has no queued job.
 
 An unknown queue state means the app has not received enough job information to identify the state. It does not establish that the job is absent. Refresh or inspect [Diagnostics](Diagnostics) before submitting another retry.
