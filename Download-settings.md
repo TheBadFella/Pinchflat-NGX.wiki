@@ -192,6 +192,28 @@ yt-dlp's own `%(playlist_index)03d` does not work here because Pinchflat-ngx dow
 
 Changing the width affects later downloads only. Existing files keep their names until reconciliation applies the new paths, or a forced re-download or quality upgrade replaces them.
 
+<a id="upcoming-restrict-filenames-template-text"></a>
+
+## Restrict Filenames and template text (upcoming)
+
+**Upcoming, merged to `dev` in [PR #279](https://github.com/TheBadFella/Pinchflat-NGX/pull/279), commit [`83a224e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/83a224eace8ce493baab7f426c40632e96a5392c), with the change from [@Asinin3](https://github.com/Asinin3) in [PR #277](https://github.com/TheBadFella/Pinchflat-NGX/pull/277), for [issue #273](https://github.com/TheBadFella/Pinchflat-NGX/issues/273). Not included in stable 2026.11.2.**
+
+**Restrict Filenames** (Settings, Extractor) now also applies to the text in the filename part of an output path template, the part after the last `/`. Before, only the values yt-dlp fills in, such as the title, were restricted, so text you typed around them kept its spaces and symbols.
+
+With the template `/{{ source_custom_name }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}` and a source named `My Channel`:
+
+| Restrict Filenames | Result |
+| --- | --- |
+| Off | `My Channel/2026-11-20 - Video Title.mkv` |
+| On, stable 2026.11.2 | `My Channel/2026-11-20 - Video_Title.mkv` |
+| On, upcoming | `My Channel/2026-11-20_-_Video_Title.mkv` |
+
+- Folder names stay exactly as you typed them, in both modes. This includes `{{ source_custom_name }}`, `{{ source_collection_name }}` and the `Season 2026/` folders from the season aliases. Fields yt-dlp fills in, such as `{{ channel }}`, are still restricted by yt-dlp wherever they appear, as before.
+- In the filename, accented Latin letters lose their accents (`Café` becomes `Cafe`), while letters and digits with no ASCII form, such as Cyrillic, Greek or CJK, are kept as typed. This matters for `{{ translated_title }}`, which is inserted as text.
+- With Restrict Filenames off, only characters Windows can't use (`<>:"|?*`) typed into the filename part are replaced with `_`.
+
+**After upgrading,** with Restrict Filenames on, filenames that contain template text change, for example `2026-11-20 - Video_Title.mkv` becomes `2026-11-20_-_Video_Title.mkv`. Folders don't change. New downloads, thumbnails and NFO files use the new names. Existing files keep their old names until reconciliation applies the new paths, or a forced re-download or quality upgrade replaces them. Preview the moves in reconciliation first if your media server tracks files by name.
+
 ## Related guides
 
 - [Source settings](Source-settings) for locks, posters, player clients and availability.
