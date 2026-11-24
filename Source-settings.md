@@ -114,6 +114,41 @@ Open **Advanced**, then **Title filter**, then **Test this filter**. Enter sampl
 
 The test runs in your database, which is what decides downloads, so SQLite and PostgreSQL installations each see their own regex behaviour. A regex the database cannot use shows the database's message instead of results. A test does not save the regex, change the source, or queue any job; choose **Save Source** to apply the filter.
 
+<a id="upcoming-title-filter-builder"></a>
+
+#### Build a title filter from word lists (upcoming)
+
+**Upcoming on `dev` ([PR #276](https://github.com/TheBadFella/Pinchflat-NGX/pull/276), contributed by [@Asinin3](https://github.com/Asinin3)), not included in stable 2026.11.2.** In 2026.11.2 you type the regex yourself in **Title filter**.
+
+Open **Advanced**, then **Title filter**. Instead of writing a regex, add words to three lists:
+
+- **Title contains ANY of:** at least one of these has to appear in the title.
+- **Title contains ALL of:** every one of these has to appear.
+- **Title contains NONE of:** if the title has any of these, the video is skipped.
+
+Press Enter or type a comma to add a word. Put a phrase containing a comma in double quotes, use `*` as a wildcard, and press Backspace in an empty box to remove the last word. The **Title Filter Regex** field below shows the regex as you go, and that regex is what the source saves.
+
+Each list has two switches:
+
+- **Whole words only** (on by default): only complete words match, so `art` does not match `party`. This works for any alphabet, so `обзор` does not match `обзоры`.
+- **Match capital letters** (off by default): when off, `Review` and `review` count the same, including for letters outside A-Z.
+
+For example, with ANY `tutorial, review` and NONE `trailer`, the title *Rust Tutorial for beginners* is downloaded, *Movie review - official TRAILER* is skipped, and *Tutorials galore* is skipped because whole words are on.
+
+If a NONE word would block every title that one of your ANY or ALL words can match, the group shows **This filter contradicts itself** and lists the clash. **Save Source** is stopped until you change one of the words. A regex you wrote by hand, or one from 2026.11.2, is left unchanged; the word lists stay empty until you add a word, which replaces it. Use **Test this filter** to check the result before saving.
+
+<a id="upcoming-stored-title-filters"></a>
+
+##### Stored title filters (upcoming)
+
+**Stored Filters**, at the top of the group, keeps filters you use on several sources. They are shared by every source and every browser that uses your Pinchflat-ngx instance.
+
+- After you build a filter, choose **Store as new…**, give it a name and choose **Store filter**. Each name can only be used once.
+- Choose **Load** next to a stored filter to fill in this form with it, then **Save Source** to apply it. If you then change the lists, choose **Update** to save the change to that stored filter, **Store as new…** to keep both, or **Discard changes**.
+- **Delete** asks for a second click before it removes a stored filter.
+
+A source keeps its own copy of the regex, so updating or deleting a stored filter does not change sources that already use it. Load the filter again on each source you want to change. Stored filters are copied when you move from SQLite to PostgreSQL.
+
 #### Live updates
 
 The Sources list and the media lists on a source page refresh less often during downloads. Counts on the Sources list can be up to 3 seconds behind, and a source page's lists up to 1 second behind. Download progress bars still update as before. Reload the page if you need the current numbers immediately.
