@@ -126,3 +126,38 @@ The development build corrects these records during the startup database migrati
 Back up the config/database before testing. Use copies in a separate development instance with the same container paths. After startup, open an affected source and choose **Actions > Refresh Metadata**. Confirm that its metadata job completes and its images appear. Downloaded source images and NFO files still depend on the media profile settings and a usable series directory. Existing media, source IDs, names, locks, download settings and stored paths are preserved; the migration itself moves no files and starts no downloads. Later scans use the corrected channel type. Rolling the migration back does not restore the incorrect playlist type.
 
 On stable **2026.11.2**, the reporter's workaround is to change the source URL to an equivalent channel URL ending in `/videos`, save it to rerun detection, then restore the original URL. Saving a changed URL also schedules indexing and metadata work. Do not delete and recreate sources or clear downloaded media to repair this problem.
+
+## Startup stops before migration (upcoming)
+
+**Upcoming on `dev`, not included in 2026.11.2:** [PR #317](https://github.com/TheBadFella/Pinchflat-NGX/pull/317), reported in [discussion #265](https://github.com/TheBadFella/Pinchflat-NGX/discussions/265).
+
+Before running any migration, Pinchflat-NGX checks that the database in your config folder is a recognized Pinchflat or Pinchflat-NGX database. If it cannot tell, the container stops without changing the database and records the result in `legacy_migration_state.json` in the config folder.
+
+### Coming from another Pinchflat fork
+
+A database used by another fork usually carries that fork's extra migrations, and Pinchflat-NGX will not start on it. Before switching, follow that fork's own instructions for returning the database to upstream Pinchflat. Then check a copy of the database:
+
+```bash
+sqlite3 -readonly db/pinchflat.db 'SELECT count(*), max(version) FROM schema_migrations;'
+```
+
+An upstream Pinchflat database prints `77|20250317213740`. Any other count or a larger version means the fork's migrations are still present.
+
+### Startup error messages
+
+| Message | Meaning | What to do |
+|---|---|---|
+| `Migration provenance could not be established: <reason>` | The database was not recognized, for example because a fork's migrations are still present. | Back up the config folder, fix the database, then restart. The development build checks the database again on every start, so no other step is needed once it is fixed. |
+| `Migration provenance is locked: a pending migration review no longer matches the database at this path` | An earlier start found an upstream database and prepared the migration review, then the database file was replaced. | Put back the database that belongs to the review, or restore your config backup. |
+| `Cannot read migration provenance from <path>; ...` | The state file at that path is unreadable, corrupt or larger than 1 MB. | Check that the container user can read and write the config folder. If the file is corrupt, back up the config folder, move the file aside and restart. |
+
+When the development build replaces a blocked file written by 2026.11.2 or earlier, it first keeps a copy as `legacy_migration_state.json.blocked-<timestamp>`. Blocked files written by the development build are not copied, because they are recreated on each start.
+
+### Workaround on 2026.11.2
+
+On stable **2026.11.2**, a blocked state file is never checked again, even after the database is fixed. Every start fails with `Cannot read migration provenance; restore the config backup`. To recover:
+
+1. Stop the container and back up the whole config folder.
+2. Confirm the database prints `77|20250317213740` with the command above.
+3. Rename `legacy_migration_state.json` to `legacy_migration_state.json.old`. Do not delete it.
+4. Start the container. Pinchflat-NGX checks the database again and shows the migration welcome screen.
