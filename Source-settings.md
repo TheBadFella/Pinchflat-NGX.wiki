@@ -46,6 +46,21 @@ On **Edit Source**, name and description refresh from fetched metadata unless yo
 
 **Upcoming on `dev`, merged in [PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251) (commit [`e3d6b2f`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e3d6b2f09639e212a15141089ed099ef2bd7f225)). Not included in stable 2026.11.2.** The **Lock Source Name** and **Lock Description** toggles are replaced by automatic locking. Typing in either field locks it, so later metadata refreshes keep your version. A line under each field says *Follows the channel* or *Kept as you set it*. Select **Follow the channel again** to clear the lock; the field keeps its current text until the next metadata refresh replaces it. The `custom_name_locked` and `description_locked` API fields are unchanged.
 
+<a id="upcoming-show-title-in-tvshow-nfo"></a>
+
+### Show title in tvshow.nfo (upcoming)
+
+**Upcoming on `dev`, merged in [PR #282](https://github.com/TheBadFella/Pinchflat-NGX/pull/282) (commit [`b8b934d`](https://github.com/TheBadFella/Pinchflat-NGX/commit/b8b934d10f316887468afa132513cafb50dd8bfc)) for [issue #280](https://github.com/TheBadFella/Pinchflat-NGX/issues/280). Not included in stable 2026.11.2.**
+
+With a media profile that writes NFO files, the source's `tvshow.nfo` now uses the source's name as the show `<title>`. Before, it used YouTube's own title, which for a channel's Videos tab looks like `Channel Name - Videos`. This was reported upstream as [kieraneglin/pinchflat#636](https://github.com/kieraneglin/pinchflat/issues/636).
+
+- With **Lock Source Name** on, the title is your custom name exactly as typed.
+- With it off, the title follows the channel or playlist name from the latest metadata refresh, the same name the source itself gets.
+- Reconciliation uses the source's name when it recreates a missing `tvshow.nfo`.
+- Episode NFO files and folders are unchanged.
+
+**After upgrading,** existing `tvshow.nfo` files get the new title the next time the source's metadata is refreshed. Plex, Jellyfin or Emby may then rename those shows, and depending on their matching settings may match them again. Lock the source name first if you want a specific title in your library.
+
 ## Custom posters
 
 On **Edit Source**, under **Custom Source Poster**:
