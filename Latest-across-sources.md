@@ -24,6 +24,23 @@ Latest includes status information rather than only completed downloads. Queued,
 
 Other Home tabs remain available for focused views of pending, failed, active and downloaded work. If you cannot find an item in Latest, widen the indexed range or open its source. See [download recovery](Download-recovery) for failure/queue guidance and [retention and protection](Retention-and-protection) before manually downloading older videos.
 
+<a id="excluded-upcoming"></a>
+
+### Excluded items (upcoming)
+
+**Upcoming, merged to `dev` in [PR #296](https://github.com/TheBadFella/Pinchflat-NGX/pull/296), commit [`cbe4f8e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cbe4f8e0508ec24d4d80d82c810972c40fc92a22). Not included in stable 2026.11.2.**
+
+In 2026.11.2, Latest can label an item **Pending** even though its source's rules mean it will never download, for example a Short on a media profile that excludes Shorts. The **Pending** tab already leaves those items out.
+
+From this change, Latest leaves them out too. It lists items that are downloaded, waiting to download, prevented or failed. A new Home **Excluded** tab, after **Downloaded**, lists items the source's rules skip:
+
+- the media profile's Shorts or livestream setting;
+- the source's [title filter](Source-settings#test-a-title-filter) or the profile's duration limits;
+- a publication date (upload date) before the source's [download cutoff](Retention-and-protection), for example a video published on 2026-10-15 when the cutoff is 2026-10-17;
+- the source's availability policy, such as members-only media the source does not download.
+
+Excluded items stay indexed and nothing is deleted. To get one anyway, use its download button, which forces that single download. Once the file is stored it appears under **Downloaded**, and on **Latest** when its indexed date is in the selected range. To include similar items automatically, change the profile or source rule instead. Items you prevented yourself and failed downloads stay on **Latest** and **Failed**, not under **Excluded**.
+
 ## Library navigation and artwork (upcoming)
 
 **Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
