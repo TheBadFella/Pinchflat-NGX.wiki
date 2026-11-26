@@ -13,29 +13,29 @@ The development branch has a reworked Sources toolbar with search, Select All, b
 ### Search and select
 
 - Type in **Search channels & playlists** (or **Search individual videos** on that tab) to filter by source name and YouTube channel or playlist name. The summary shows, for example, "Showing 4 of 120 channels & playlists for “music”". Searching clears the current selection. Use the `×` in the field to clear the search.
-- Tick sources individually, or use the header checkbox in Table (**Select All** in Poster grid) to select every source in the tab or search results. If you tick every source on a page by hand, a banner offers **Select All _N_ Channels & Playlists**.
+- Select sources individually or use the selection button to select all matching sources. With a selection, the button reads **Selected: N** or **Selected: All** and clears the selection when clicked.
 - Bulk actions work on up to **500 sources** at a time. With more than 500 sources in the tab or search results, Select All selects only the current page and the banner asks you to search to narrow the list.
-- A page selection clears when you change page or sort order. A Select All selection stays while you page through the results. **Clear Selection**, or the `×` beside the count, clears it.
+- A page selection clears when you change page or sort order. A Select All selection stays while you page through the results.
 
-The toolbar shows **None selected** or the selected count. Its actions stay disabled until something is selected.
+The toolbar disables bulk actions until you select something. See [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350) for the updated controls.
 
 ### Click-twice confirmation
 
-**Pause**, **Resume**, each **Media Profile** option and each **More actions** job ask for a second click instead of a dialog. The first click changes the button to, for example, **Pause 12?** or **Use 4K for 12?**. Click it again to run the action. A second click within 400 ms of the first, such as an accidental double-click, does not count. Changing the selection cancels a pending confirmation.
+**Pause**, **Resume**, **Stop**, each **Media Profile** option and each **More actions** job ask for a second click instead of a dialog. The first click changes the button to, for example, **Pause 12?** or **Use 4K for 12?**. Click it again to run the action. A second click within 400 ms of the first, such as an accidental double-click, does not count. Changing the selection cancels a pending confirmation.
 
-- **Pause** stops future downloads and cancels active download jobs for the selected sources. **Resume** turns downloads back on without changing monitoring. Existing files are kept.
+- **Pause** stops future downloads and cancels active download jobs for the selected sources. **Resume** turns downloads back on without changing monitoring. **Stop** also disables indexing. Existing files are kept.
 - **Media Profile** changes which profile future downloads use. Existing files are not renamed, moved or transcoded.
 
 ### More actions
 
-The `⋮` **More actions** menu queues the same jobs as a source's page for every selected source: **Download Pending**, **Redownload Existing**, **Force Index**, **Refresh Metadata** and **Sync Files on Disk**. Download Pending and Redownload Existing skip sources with Download Media off, and the result message says how many were skipped. **Reconcile Files** works on one selected source at a time.
+The `⋮` **More actions** menu queues the same jobs as a source's page for every selected source: **Download Pending**, **Redownload Existing**, **Force Index**, **Refresh Metadata** and **Sync Files on Disk**, plus controls to enable or disable automatic downloads. Use **Index Frequency** to change the indexing schedule for the selection. Download Pending and Redownload Existing skip sources with Download Media off, and the result message says how many were skipped. **Reconcile Files** works on one selected source at a time.
 
 ### Download cutoff
 
-1. Choose **Download Cutoff** to open the date field, then pick a date, a preset or enter an ISO date such as `2026-10-17`. Leave it blank to remove the cutoff.
+1. Choose **Download Cutoff**, then select **Fixed date**, **Rolling window (last N days)** or **No cutoff**. Pick a date or enter the number of days for a rolling window.
 2. Choose **Apply Cutoff**.
 
-The cutoff applies straight away when no downloaded media would be affected. If downloaded media published before the new date would become eligible for cutoff cleanup, the [cutoff confirmation page](#preview-a-download-cutoff-change) shows the counts first, and you choose **Confirm cutoff change** or **Cancel**. For a cutoff of October 17, 2026, videos published before October 17 can become eligible for cleanup; videos published on October 17 stay within it. Applying a cutoff changes dates only; scheduled cleanup acts later. See [retention and protection](Retention-and-protection).
+The cutoff applies straight away when no downloaded media would be affected. If downloaded media published before the new date would become eligible for cutoff cleanup, the [cutoff confirmation page](#preview-a-download-cutoff-change) shows the counts first, and you choose **Confirm cutoff change** or **Cancel**. If the eligible download count changes before you save, review the updated count and confirm again. For a cutoff of October 17, 2026, videos published before October 17 can become eligible for cleanup; videos published on October 17 stay within it. Applying a cutoff changes dates only; scheduled cleanup acts later. See [retention and protection](Retention-and-protection).
 
 ### Delete sources
 
@@ -47,9 +47,11 @@ The cutoff applies straight away when no downloaded media would be affected. If 
 
 **Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211) and [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), and reworked in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320). Not included in stable 2026.11.2.**
 
-Every source row, phone card and poster in **Sources** has a Delete icon and a **More actions** (`⋮`) menu. The menu offers **Copy RSS Feed**, **Copy JSON**, **Use as Template**, the source page jobs that apply to that source (**Download Pending**, **Redownload Existing**, **Force Index**, **Refresh Metadata**, **Sync Files on Disk**), **Reconcile Files**, and **Start All**, **Pause All** and **Stop All**. When the table is narrow, **Edit** and **Delete** move into the menu. Menu actions use the same click-twice confirmation as the toolbar.
+Each source in **Sources** has a **More actions** menu (`⋮`). Use it to toggle automatic downloads, manage current downloads, run applicable source jobs or delete the source. Start, Pause and Stop are grouped under **Downloads**. Safe actions run on the first click. Copy the RSS link from the source page.
 
-**Start All** enables source monitoring and downloads; **Pause All** cancels active/queued downloads and pauses further downloads; **Stop All** also disables monitoring. Existing files are retained. Deleting a source uses the dialog described above and still respects deletion protection. Follow [retention and protection](Retention-and-protection) before changing a source you need to preserve.
+Starting enables monitoring and downloads. Pausing cancels active and queued downloads and pauses further downloads. Stopping also disables monitoring. Download controls you can't use in the current state are disabled. Deletion uses the dialog described above and respects deletion protection.
+
+On **Channels & Playlists**, change **Index Frequency** or **Download cutoff** directly from a row or poster. If a cutoff makes downloaded items eligible for removal, the cutoff menu displays a count and asks you to confirm. A count that changes before the save requires a fresh confirmation. See [retention and protection](Retention-and-protection) for what scheduled cleanup removes. These controls are included in [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350).
 
 ## Select the intended sources
 

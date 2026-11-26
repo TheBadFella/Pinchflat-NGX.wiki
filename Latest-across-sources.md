@@ -67,4 +67,8 @@ Open **Activity** in the sidebar for **Active Tasks**, **Job Queue** and **Syste
 
 Opening `/activity` without a tab selects **Active Tasks**. The page uses the same management authentication and migration gates as Home. Moving these views does not change jobs or queue settings. For troubleshooting, see [Diagnostics](Diagnostics) and [download recovery](Download-recovery).
 
+## Global search (upcoming)
+
+Use **Search** in the sidebar or phone bar, or press `Ctrl+K` (`⌘K` on Mac). **Everything** lists matching sources before media. Search by a channel name to find its videos as well as the source. When the video for a single-video source appears in Everything, the results omit the duplicate source entry. Clear the search to return to the page shortcuts. This is upcoming on `dev` in [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350).
+
 [All feature guides](Pinchflat-ngx-Features)
