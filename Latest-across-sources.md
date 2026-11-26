@@ -69,6 +69,6 @@ Opening `/activity` without a tab selects **Active Tasks**. The page uses the sa
 
 ## Global search (upcoming)
 
-Use **Search** in the sidebar or phone bar, or press `Ctrl+K` (`⌘K` on Mac). **Everything** lists matching sources before media. Search by a channel name to find its videos as well as the source. When the video for a single-video source appears in Everything, the results omit the duplicate source entry. Clear the search to return to the page shortcuts. This is upcoming on `dev` in [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350).
+Use **Search** in the sidebar or phone bar, or press `Ctrl+K` (`⌘K` on Mac). **Everything** lists matching sources before media. Search by a channel name to find its videos as well as the source. When the video for a single-video source appears in Everything, the results omit the duplicate source entry. Type a page name to find a sidebar destination. When the search field is empty, Everything and Pages and actions show only the Add a source quick action. Clearing the query brings that action back ([PR #353](https://github.com/TheBadFella/Pinchflat-NGX/pull/353)). This is upcoming on `dev` in [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350).
 
 [All feature guides](Pinchflat-ngx-Features)
