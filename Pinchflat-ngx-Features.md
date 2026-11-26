@@ -24,6 +24,14 @@ Choose the task you want to complete. These guides describe the released **2026.
 
 Detail-page Actions stays beside the tabs on small screens; overflowing tabs scroll independently. Open a video's Actions menu to reach editing and protection settings. See [retention and protection](Retention-and-protection#protect-a-video).
 
+### Search (upcoming)
+
+The command palette is on `dev` in [PR #340](https://github.com/TheBadFella/Pinchflat-NGX/pull/340). In **2026.11.2**, use the search field in the page header to find media.
+
+Open **Search** from the sidebar or the phone bar. You can also press **Ctrl+K**, **Cmd+K** on macOS, or **/** when you are outside a text field. Search finds media by title or description, sources and media profiles by name, and pages. Enter at least two characters to search media.
+
+Use the arrow keys to move through results and **Enter** to open the selected result. **Esc** clears the query first, then closes the palette. On phones, **Cancel** closes it. Choose **See all media results** to open the full search page with matching excerpts and publication and download details.
+
 ## Channel Discovery
 
 Find related channels from local metadata and subscriptions, then accept or dismiss them. Scanning is off until enabled. See [Channel Discovery](Channel-Discovery).

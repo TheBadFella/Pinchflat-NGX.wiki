@@ -82,6 +82,7 @@ provider's registered URI with `OIDC_REDIRECT_URI` character for character.
 - Management API reads and writes require `BASIC_AUTH_USERNAME` and `BASIC_AUTH_PASSWORD` when OIDC is enabled. Configure both for API clients even if browser users only sign in through OIDC; an OIDC browser session does not authorize these calls.
 - `/healthcheck` and `/api/spec` remain public. Scoped sharing has its own Bearer-token authorization.
 - Signing out clears the local Pinchflat-ngx session. It may not end the provider's browser session.
+- In **2026.11.2**, use **Sign out** in the page header. On `dev`, **Sign out** is at the bottom of the sidebar ([PR #340](https://github.com/TheBadFella/Pinchflat-NGX/pull/340)).
 
 See [management API access](API-access) for examples and [sharing and bookmarklets](Sharing-and-bookmarklets) for limited video-intake tokens. Basic Auth credentials for API clients do not replace OIDC browser login while OIDC is enabled.
 
