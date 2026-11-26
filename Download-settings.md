@@ -18,7 +18,7 @@ The source form, the media profile form and **Settings** share the same navigati
 
 - A section list sits beside the form on wide screens and as a row of section buttons above it on phones. The section you are reading uses the same selected tint as the main menu. Each section is its own card, and the list shows section names only.
 - **Find a setting** filters the page to matching settings. Every word you type must match. A section's name, such as "storage" or "extractor", shows all of its settings. A match inside a closed group opens that group.
-- **Save** stays at the bottom of the screen while you scroll.
+- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card in upcoming builds](#upcoming-settings-save-controls).
 - On/off settings show the label and help text beside the switch; selecting the label also flips the switch.
 - A field id after `#` in the address opens the page on that field, for example `/settings#settings-form_plex_url` or `/sources/12/edit#source_retention_period_days`. The field is focused and a bar appears beside it for about two seconds.
 
@@ -34,6 +34,14 @@ The **Standard/Advanced editing mode is removed**. Every setting is on the page;
 Settings sections are Notifications, Extractor, Channel discovery, yt-dlp, Codecs, Storage, Media servers, yt-dlp plugins, Cookies, and API and access. Source sections and the title-filter test are in [source form layout](Source-settings#source-form-layout-upcoming).
 
 Minimum/maximum duration, audio track language, media container and the codec preferences are ordinary fields that are always shown. In Settings, **Include video titles** and cookie health monitoring are switches, and **Time Format** is a 24-hour/12-hour list. Saved values are unchanged by this update.
+
+<a id="upcoming-settings-save-controls"></a>
+
+## Save changes on the Settings page (upcoming)
+
+**Upcoming on `dev` in [PR #345](https://github.com/TheBadFella/Pinchflat-NGX/pull/345).** In stable 2026.11.2, use **Save Settings** at the bottom of the page.
+
+Change a setting to show the **Unsaved changes** card in the lower-right corner, then select **Save changes**. If you restore the saved values before submitting, the card disappears. A successful save shows a brief **Settings saved** toast. If a field has an error, correct it and select **Save changes** again.
 
 ## Custom yt-dlp options for a profile, source or video
 
@@ -267,7 +275,7 @@ Each list shows every supported codec once:
 
 1. Tick the codecs you want Pinchflat-ngx to prefer. Ticked codecs are tried from the top down and are numbered 1, 2, 3 in that order.
 2. Reorder rows by dragging the handle on the left with a mouse, or with the up and down arrows on the right. Rows slide aside while you drag to show where the codec will land. The arrows also work from the keyboard and on touch screens.
-3. Select **Save Settings**.
+3. Save your changes. Builds with the [floating save card](#upcoming-settings-save-controls) use **Save changes**.
 
 Unticked codecs are listed below in yt-dlp's own order and are not part of the preference. **Reset to yt-dlp order** unticks every codec in that list, which leaves the stream's codec choice to yt-dlp (see *Cleared / empty lists* below). A list holds at most nine codecs, enough to tick every audio codec.
 

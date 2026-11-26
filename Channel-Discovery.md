@@ -27,7 +27,7 @@ Scheduled discovery is off by default.
 1. Open **Settings** and choose the **Channel Discovery** group.
 2. Enable **Enable Channel Discovery**.
 3. Enable **Discover Channels from Mentions** and/or **Discover Featured Channels**. Those toggles do nothing until Channel Discovery itself is enabled.
-4. Save Settings.
+4. Select **Save Settings**. On upcoming builds, use the [floating save card](Download-settings#upcoming-settings-save-controls).
 
 The Discovery page shows whether scheduled scans, mention discovery, and featured discovery are enabled. Change those values in Settings, not on the Discovery page.
 
