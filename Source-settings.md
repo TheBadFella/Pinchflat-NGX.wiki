@@ -1,6 +1,6 @@
 # Configure sources
 
-Applies to **2026.11.0**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. In 2026.11.2, use Advanced editing mode for additional fields; upcoming builds show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
+Applies to **2026.11.0**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. In 2026.11.2, use Advanced editing mode for additional fields; 2026.11.3 and later show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
 
 For choosing new sources, see [Browse and URL intake](Browse-and-URL-intake) and [subscription import](Import-subscriptions). For date and deletion behavior, use [retention and protection](Retention-and-protection).
 
@@ -22,7 +22,7 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 - **Automatic** inspects the URL the same way earlier Pinchflat-ngx releases did.
 - **Channel**, **Playlist**, and **Video** require a URL that resolves to that type. A mismatch is rejected.
-- Video sources are indexed once and Fast Indexing is disabled automatically. **Upcoming on `dev` ([PR #329](https://github.com/TheBadFella/Pinchflat-NGX/pull/329), [issue #327](https://github.com/TheBadFella/Pinchflat-NGX/issues/327)):** the **Indexing** section (index frequency, **Use Fast Indexing**, and **Indexing Cutoff Date**) is hidden on **New Source** and **Edit Source** when **Source Type** is **Video** (and for existing individual-video sources). **Also upcoming on `dev` ([PR #338](https://github.com/TheBadFella/Pinchflat-NGX/pull/338)):** **Download Cutoff**, **Minimum/Maximum Duration** and **Title filter** are hidden there too. A single video is downloaded whatever its publication date, length or title, so saving a Video source clears any of these values entered while it was set to Channel or Playlist. Upgrading also clears values already saved on Video sources, and the source page no longer lists them. Saving a source that had one of these values queues the video it was blocking. After the upgrade clears a saved value, use the source's **Download Pending** action to download that video.
+- Video sources are indexed once and Fast Indexing is disabled automatically. **Available in 2026.11.3 ([PR #329](https://github.com/TheBadFella/Pinchflat-NGX/pull/329), [issue #327](https://github.com/TheBadFella/Pinchflat-NGX/issues/327)):** the **Indexing** section (index frequency, **Use Fast Indexing**, and **Indexing Cutoff Date**) is hidden on **New Source** and **Edit Source** when **Source Type** is **Video** (and for existing individual-video sources). **Also upcoming on `dev` ([PR #338](https://github.com/TheBadFella/Pinchflat-NGX/pull/338)):** **Download Cutoff**, **Minimum/Maximum Duration** and **Title filter** are hidden there too. A single video is downloaded whatever its publication date, length or title, so saving a Video source clears any of these values entered while it was set to Channel or Playlist. Upgrading also clears values already saved on Video sources, and the source page no longer lists them. Saving a source that had one of these values queues the video it was blocking. After the upgrade clears a saved value, use the source's **Download Pending** action to download that video.
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
 
@@ -44,13 +44,15 @@ On **Edit Source**, name and description refresh from fetched metadata unless yo
 
 <a id="upcoming-automatic-metadata-locks"></a>
 
-**Upcoming on `dev`, merged in [PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251) (commit [`e3d6b2f`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e3d6b2f09639e212a15141089ed099ef2bd7f225)). Not included in stable 2026.11.2.** The **Lock Source Name** and **Lock Description** toggles are replaced by automatic locking. Typing in either field locks it, so later metadata refreshes keep your version. A line under each field says *Follows the channel* or *Kept as you set it*. Select **Follow the channel again** to clear the lock; the field keeps its current text until the next metadata refresh replaces it. The `custom_name_locked` and `description_locked` API fields are unchanged.
+**Available in 2026.11.3, merged in [PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251) (commit [`e3d6b2f`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e3d6b2f09639e212a15141089ed099ef2bd7f225)). Not included in stable 2026.11.2.** The **Lock Source Name** and **Lock Description** toggles are replaced by automatic locking. Typing in either field locks it, so later metadata refreshes keep your version. A line under each field says *Follows the channel* or *Kept as you set it*. Select **Follow the channel again** to clear the lock; the field keeps its current text until the next metadata refresh replaces it. The `custom_name_locked` and `description_locked` API fields are unchanged.
 
 <a id="upcoming-show-title-in-tvshow-nfo"></a>
 
-### Show title in tvshow.nfo (upcoming)
+<a id="show-title-in-tvshownfo-upcoming"></a>
 
-**Upcoming on `dev`, merged in [PR #282](https://github.com/TheBadFella/Pinchflat-NGX/pull/282) (commit [`b8b934d`](https://github.com/TheBadFella/Pinchflat-NGX/commit/b8b934d10f316887468afa132513cafb50dd8bfc)) for [issue #280](https://github.com/TheBadFella/Pinchflat-NGX/issues/280). Not included in stable 2026.11.2.**
+### Show title in tvshow.nfo
+
+**Available in 2026.11.3, merged in [PR #282](https://github.com/TheBadFella/Pinchflat-NGX/pull/282) (commit [`b8b934d`](https://github.com/TheBadFella/Pinchflat-NGX/commit/b8b934d10f316887468afa132513cafb50dd8bfc)) for [issue #280](https://github.com/TheBadFella/Pinchflat-NGX/issues/280). Not included in stable 2026.11.2.**
 
 With a media profile that writes NFO files, the source's `tvshow.nfo` now uses the source's name as the show `<title>`. Before, it used YouTube's own title, which for a channel's Videos tab looks like `Channel Name - Videos`. This was reported upstream as [kieraneglin/pinchflat#636](https://github.com/kieraneglin/pinchflat/issues/636).
 
@@ -78,11 +80,13 @@ On **Edit Source**, under **Downloading Options**:
 - **Download Members-only Media** applies to subscriber-only, premium-only, and media that requires authentication. Cookies are usually required; Pinchflat-ngx does not turn cookies on automatically.
 - Private media is never downloaded.
 
-Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. **Upcoming on `dev` ([PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251)):** new sources start with **Download Members-only Media** off; existing sources keep their setting. Blocked items show as prevented by policy, not as ordinary download failures.
+Missing or unknown availability stays eligible so incomplete metadata does not stop indexing. Existing sources keep both policy toggles enabled unless you change them. **Available in 2026.11.3 ([PR #251](https://github.com/TheBadFella/Pinchflat-NGX/pull/251)):** new sources start with **Download Members-only Media** off; existing sources keep their setting. Blocked items show as prevented by policy, not as ordinary download failures.
 
-## SponsorBlock overrides (upcoming)
+<a id="sponsorblock-overrides-upcoming"></a>
 
-**Upcoming on `dev` in [PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305). Not included in stable 2026.11.2.**
+## SponsorBlock overrides
+
+**Available in 2026.11.3, [PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305). Not included in stable 2026.11.2.**
 
 By default, every source inherits its SponsorBlock categories from its assigned media profile. You can now override or disable SponsorBlock for an individual source without duplicating media profiles.
 
@@ -99,9 +103,11 @@ On **Sources > Edit > SponsorBlock > Mark and remove segments**:
 - **Details panel:** On the source details view (**?tab=source**), the **Filters** group displays the effective status (e.g. `Inherit (Sponsor)`, `Off`, or `Custom (Sponsor, Self Promotion)`).
 - **API:** Source API responses include `sponsorblock_remove_categories` and `sponsorblock_mark_categories` (`null` for inherit, `[]` for off, or a list of category strings for custom overrides).
 
-## Rolling download cutoff (upcoming)
+<a id="rolling-download-cutoff-upcoming"></a>
 
-**Upcoming on `dev` in [PR #307](https://github.com/TheBadFella/Pinchflat-NGX/pull/307). Not included in stable 2026.11.2.**
+## Rolling download cutoff
+
+**Available in 2026.11.3, [PR #307](https://github.com/TheBadFella/Pinchflat-NGX/pull/307). Not included in stable 2026.11.2.**
 
 Sources can restrict media downloads using either a fixed calendar cutoff date or a rolling window of recent days. A rolling cutoff moves forward automatically as time passes, keeping downloads bounded to a dynamic window without requiring manual date updates.
 
@@ -120,9 +126,11 @@ On **Sources > Edit > Cutoff and Retention > Download cutoff**:
 - **Details view:** On the source overview (`?tab=source`), the download cutoff field displays `Rolling N days (currently YYYY-MM-DD)` so the current effective threshold is immediately visible.
 - **API:** Source API responses expose `download_cutoff_days` as an integer (or `null`) alongside `download_cutoff_date`.
 
-## Keep newest N videos (upcoming)
+<a id="keep-newest-n-videos-upcoming"></a>
 
-**Upcoming on `dev` in [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308). Not included in stable 2026.11.2.**
+## Keep newest N videos
+
+**Available in 2026.11.3, [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308). Not included in stable 2026.11.2.**
 
 Sources can specify a maximum number of newest videos to keep (`keep_newest_count`). When configured, Pinchflat-ngx keeps only the newest N downloaded or pending-eligible videos for that source, ordered by publication date (`uploaded_at DESC NULLS LAST, id DESC`).
 
@@ -148,9 +156,11 @@ When lowering N or setting N on a source with existing downloads that would be d
 - **Details view:** On the source overview (`?tab=source`), the Storage section displays `Keep newest: Newest N` when configured.
 - **API:** Source API responses expose `keep_newest_count` as an integer (or `null`).
 
-## Only download the playlist owner's uploads (upcoming)
+<a id="only-download-the-playlist-owners-uploads-upcoming"></a>
 
-**Upcoming on `dev` in [PR #314](https://github.com/TheBadFella/Pinchflat-NGX/pull/314). Not included in stable 2026.11.2.**
+## Only download the playlist owner's uploads
+
+**Available in 2026.11.3, [PR #314](https://github.com/TheBadFella/Pinchflat-NGX/pull/314). Not included in stable 2026.11.2.**
 
 A playlist can include videos its owner added from other channels. To download only the owner's own uploads, turn on **Sources > Edit > Downloading Options > Only download videos uploaded by the playlist owner**. The toggle only appears for playlist sources.
 
@@ -187,16 +197,16 @@ Open a source to see counts for Downloaded, Pending, Failed, Prevented, and Skip
 
 <a id="library-navigation-upcoming"></a>
 
-### Library navigation (upcoming)
+### Library navigation
 
-**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
 
 The released-version instructions above remain applicable to 2026.11.2. In the development version:
 
 - Opening `/sources/<id>` selects **Videos**. The **Source** tab moves after **Podcast**; use `?tab=source` to open it directly. Saving an edited source returns to that tab. Existing `?tab=downloaded` links still open Videos.
-- **Sources** defaults to **Poster grid**. Choose **Table** or **Poster grid** to set `?view=table` or `?view=grid` in the current URL. Reloading or bookmarking that URL preserves the choice. **Also upcoming in [PR #301](https://github.com/TheBadFella/Pinchflat-NGX/pull/301) (commit [`19a0c59`](https://github.com/TheBadFella/Pinchflat-NGX/commit/19a0c59177c6829144eda3cf8634bd4be5630adf)), contributed by [@Asinin3](https://github.com/Asinin3):** the browser also remembers the last layout you chose, so leaving Sources and coming back (from the sidebar, Home or a source page) reopens Table or Poster grid as you left it. A `?view=` value in the URL still wins. The choice is stored per browser in a `pinchflat_sources_view` cookie, so other browsers and devices keep their own. Without a URL value or a remembered choice, or with an invalid value, the grid opens.
+- **Sources** defaults to **Poster grid**. Choose **Table** or **Poster grid** to set `?view=table` or `?view=grid` in the current URL. Reloading or bookmarking that URL preserves the choice. **Also in 2026.11.3, [PR #301](https://github.com/TheBadFella/Pinchflat-NGX/pull/301) (commit [`19a0c59`](https://github.com/TheBadFella/Pinchflat-NGX/commit/19a0c59177c6829144eda3cf8634bd4be5630adf)), contributed by [@Asinin3](https://github.com/Asinin3):** the browser also remembers the last layout you chose, so leaving Sources and coming back (from the sidebar, Home or a source page) reopens Table or Poster grid as you left it. A `?view=` value in the URL still wins. The choice is stored per browser in a `pinchflat_sources_view` cookie, so other browsers and devices keep their own. Without a URL value or a remembered choice, or with an invalid value, the grid opens.
 - [Video thumbnails](Download-settings#library-thumbnails-upcoming) appear in history and source media lists when a local thumbnail has been saved. Missing artwork uses a placeholder.
-- Table rows, phone cards and posters have a Delete icon and a **More actions** (`⋮`) menu with a **Downloads** row for Start, Pause and Stop, plus applicable source jobs. **Edit** and that menu stay pinned at the right edge of a wide table, and move into the menu when the table is narrow. **Also upcoming in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320)**, contributed by [@Asinin3](https://github.com/Asinin3): search, Select All and bulk Delete on Sources. See [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [the Sources toolbar](Bulk-source-management#sources-toolbar-upcoming).
+- Table rows, phone cards and posters have a Delete icon and a **More actions** (`⋮`) menu with a **Downloads** row for Start, Pause and Stop, plus applicable source jobs. **Edit** and that menu stay pinned at the right edge of a wide table, and move into the menu when the table is narrow. **Also in 2026.11.3, [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320)**, contributed by [@Asinin3](https://github.com/Asinin3): search, Select All and bulk Delete on Sources. See [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [the Sources toolbar](Bulk-source-management#sources-toolbar-upcoming).
 - The Sources status switch shows whether a source is disabled, downloading, set to download automatically or set to skip automatic downloads. Clicking the switch enables or disables the source. Use **More actions** to change automatic downloads separately. On **Channels & Playlists**, the index frequency and download cutoff can be edited directly in the list. See [source actions](Bulk-source-management#individual-source-actions-upcoming) and [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350).
 - Playlist links display **Open playlist on YouTube**, with the original URL retained as the destination and tooltip.
 
@@ -204,11 +214,11 @@ Changing tabs or layouts does not queue work, change source settings, or move/de
 
 <a id="source-form-layout-upcoming"></a>
 
-### Source form layout (upcoming)
+### Source form layout
 
-**Upcoming on `dev`, not included in stable 2026.11.2.** The shared section list, search and closed groups are described in [Find settings in long forms](Download-settings#upcoming-settings-navigation). On **New Source** and **Edit Source** the sections are General, Name and description, Indexing, Downloading, Cutoff and retention, and Advanced.
+**Available in 2026.11.3, not included in stable 2026.11.2.** The shared section list, search and closed groups are described in [Find settings in long forms](Download-settings#upcoming-settings-navigation). On **New Source** and **Edit Source** the sections are General, Name and description, Indexing, Downloading, Cutoff and retention, and Advanced.
 
-- **Media Profile** and **Source folder** are in General. **Upcoming on `dev` ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324)):** **New Source** preselects your [default media profile](Download-settings#default-media-profile-upcoming) and excludes profiles pending deletion. Click **Source folder** to list folders other sources already use, type to narrow the list, or type a new folder. With the keyboard, press the Down arrow to reach the list and Enter to choose.
+- **Media Profile** and **Source folder** are in General. **Available in 2026.11.3 ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324)):** **New Source** preselects your [default media profile](Download-settings#default-media-profile-upcoming) and excludes profiles pending deletion. Click **Source folder** to list folders other sources already use, type to narrow the list, or type a new folder. With the keyboard, press the Down arrow to reach the list and Enter to choose.
 - **Download Cutoff Date** and **Indexing Cutoff Date** use a calendar field that opens when you select the field. You can still type `YYYY-MM-DD`. The download cutoff stays visible, keeps its presets, and its clear button removes the cutoff. Retention and the watch window stay in the closed group beside it.
 - **What is fast indexing?** sits under the Fast Indexing toggle, and **How source folders work?** sits under Source folder.
 - **Shared cookies.txt** is one row under **Cookie Behaviour**, with **Upload cookies.txt**, **Paste contents** and **Inspect**. Cookie health checks remain in **Settings > Cookies**.
@@ -221,9 +231,11 @@ The test runs in your database, which is what decides downloads, so SQLite and P
 
 <a id="upcoming-title-filter-builder"></a>
 
-#### Build a title filter from word lists (upcoming)
+<a id="build-a-title-filter-from-word-lists-upcoming"></a>
 
-**Upcoming on `dev` ([PR #276](https://github.com/TheBadFella/Pinchflat-NGX/pull/276), contributed by [@Asinin3](https://github.com/Asinin3)), not included in stable 2026.11.2.** In 2026.11.2 you type the regex yourself in **Title filter**.
+#### Build a title filter from word lists
+
+**Available in 2026.11.3 ([PR #276](https://github.com/TheBadFella/Pinchflat-NGX/pull/276), contributed by [@Asinin3](https://github.com/Asinin3)), not included in stable 2026.11.2.** In 2026.11.2 you type the regex yourself in **Title filter**.
 
 Open **Advanced**, then **Title filter**. Instead of writing a regex, add words to three lists:
 
@@ -244,7 +256,9 @@ If a NONE word would block every title that one of your ANY or ALL words can mat
 
 <a id="upcoming-stored-title-filters"></a>
 
-##### Stored title filters (upcoming)
+<a id="stored-title-filters-upcoming"></a>
+
+##### Stored title filters
 
 **Stored Filters**, at the top of the group, keeps filters you use on several sources. They are shared by every source and every browser that uses your Pinchflat-ngx instance.
 
@@ -294,9 +308,9 @@ Saving settings does not move existing downloads. Future downloads use the resol
 
 <a id="translated-titles-upcoming"></a>
 
-## Translated titles (upcoming)
+## Translated titles
 
-**Upcoming on `dev`, merged in [PR #270](https://github.com/TheBadFella/Pinchflat-NGX/pull/270) (commit [`ffb8a7e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ffb8a7e95994d79b3b3dad8da16c913a1dddf3f1)) for [issue #229](https://github.com/TheBadFella/Pinchflat-NGX/issues/229), updated in [PR #330](https://github.com/TheBadFella/Pinchflat-NGX/pull/330) for [issue #323](https://github.com/TheBadFella/Pinchflat-NGX/issues/323). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #270](https://github.com/TheBadFella/Pinchflat-NGX/pull/270) (commit [`ffb8a7e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ffb8a7e95994d79b3b3dad8da16c913a1dddf3f1)) for [issue #229](https://github.com/TheBadFella/Pinchflat-NGX/issues/229), updated in [PR #330](https://github.com/TheBadFella/Pinchflat-NGX/pull/330) for [issue #323](https://github.com/TheBadFella/Pinchflat-NGX/issues/323). Not included in stable 2026.11.2.**
 
 Some channels give their videos translated titles on YouTube. To save one language's titles, open the source's **Edit** form, then **Advanced**, **Title language**, and choose a language from the searchable selector (or leave it at **Default (channel language)**). You can search by language name or YouTube code. On the source API, `title_language` still accepts any offered YouTube code in any letter case and saves it in the spelling yt-dlp needs (`zh-cn` becomes `zh-CN`); unsupported codes such as `pt-br` (use `pt`) or `he` (use `iw`) are rejected.
 
@@ -308,6 +322,8 @@ On the next index, Pinchflat-ngx lists each of the source's tabs once in that la
 
 A translation is saved once and kept, so a channel testing different titles later doesn't rename your files. Videos indexed before you set the language keep their original title, and existing downloads aren't renamed. Clearing the language stops new translations but keeps saved ones. Each index run makes one extra listing request per tab; fast indexing checks only the 30 newest videos.
 
-## Legacy channels stored as playlists (upcoming)
+<a id="legacy-channels-stored-as-playlists-upcoming"></a>
 
-**Upcoming on `dev`, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218) corrects clearly identified YouTube channel sources that still have the stored type **Playlist** after an upstream upgrade. See [channel sources marked as playlists](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming) for the repair criteria, **Refresh Metadata** steps, preserved settings and stable-version workaround.
+## Legacy channels stored as playlists
+
+**Available in 2026.11.3, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218) corrects clearly identified YouTube channel sources that still have the stored type **Playlist** after an upstream upgrade. See [channel sources marked as playlists](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming) for the repair criteria, **Refresh Metadata** steps, preserved settings and stable-version workaround.

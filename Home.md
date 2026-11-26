@@ -4,9 +4,11 @@ Pinchflat-ngx is a self-hosted YouTube media manager built on [Pinchflat](https:
 
 **Using 2026.11.2?** Start with the [feature guides](Pinchflat-ngx-Features), or read [what changed in the release](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.2). Guides identify their applicable release; older versions can have different controls or behavior.
 
-## Library UI refresh (upcoming)
+<a id="library-ui-refresh-upcoming"></a>
 
-**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+## Library UI refresh
+
+**Available in 2026.11.3, merged in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
 
 Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. **Active Tasks**, **Job Queue** and **System Health** move to **Activity** in the sidebar. See [Activity and existing bookmarks](Latest-across-sources#activity-upcoming).
 

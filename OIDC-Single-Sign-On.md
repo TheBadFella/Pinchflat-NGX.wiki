@@ -6,9 +6,11 @@ Pinchflat-ngx can require an OAuth2/OpenID Connect provider for the web interfac
 issuer's `/.well-known/openid-configuration` document and uses the authorization-code flow with PKCE, state, and nonce
 validation.
 
-## LiveView login checks (upcoming)
+<a id="liveview-login-checks-upcoming"></a>
 
-Upcoming in [PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255). Not included in **2026.11.2**.
+## LiveView login checks
+
+Available in 2026.11.3 ([PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255)). Not included in **2026.11.2**.
 
 When OIDC is enabled, LiveView mounts, including the diagnostics dashboard, also require an SSO session and redirect unsigned-in users to `/auth/login`. The login page remains available and omits the protected upgrade component. Browser routes, feeds and management API clients retain their existing authentication settings.
 

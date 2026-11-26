@@ -10,7 +10,7 @@ Applies to **2026.11.2**. This release adds separate bulk retries for transient 
 
 <a id="collapsed-failure-upcoming"></a>
 
-**Upcoming (merged to `dev`, not yet released, [#321](https://github.com/TheBadFella/Pinchflat-NGX/pull/321)):** in Home and a source's Videos table, the explanation starts collapsed behind a red button that names the reason, for example **This video is unavailable to the app**. Select it to show the suggested action, Settings or Diagnostics links, the retry status and **Technical details**; select it again to hide them.
+**Available in 2026.11.3 ([#321](https://github.com/TheBadFella/Pinchflat-NGX/pull/321)):** in Home and a source's Videos table, the explanation starts collapsed behind a red button that names the reason, for example **This video is unavailable to the app**. Select it to show the suggested action, Settings or Diagnostics links, the retry status and **Technical details**; select it again to hide them.
 4. Check whether the item is queued, running, scheduled for another attempt, or has no queued job.
 
 An unknown queue state means the app has not received enough job information to identify the state. It does not establish that the job is absent. Refresh or inspect [Diagnostics](Diagnostics) before submitting another retry.
@@ -46,9 +46,11 @@ If the job exhausted its attempts, inspect **Settings > Diagnostics > Failed Job
 
 <a id="queue-outcomes-upcoming"></a>
 
-### Queued, already queued and failed counts (upcoming)
+<a id="queued-already-queued-and-failed-counts-upcoming"></a>
 
-**Upcoming on `dev`, merged in [PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267) (commit [`39e6304`](https://github.com/TheBadFella/Pinchflat-NGX/commit/39e630471fb746127eebd86f52644f7bf6887bd8)). Not included in stable 2026.11.2.**
+### Queued, already queued and failed counts
+
+**Available in 2026.11.3, merged in [PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267) (commit [`39e6304`](https://github.com/TheBadFella/Pinchflat-NGX/commit/39e630471fb746127eebd86f52644f7bf6887bd8)). Not included in stable 2026.11.2.**
 
 Download actions report what actually happened, for example *3 queued, 1 already queued, 0 failed.* Manual actions such as **Download Pending** replace waiting jobs, so *already queued* there usually means the download is already running. Neither needs a second attempt. After indexing, the log line `pending_download_enqueue` records the same three counts for the automatic download pass, so `enqueued` means new jobs only.
 
@@ -56,9 +58,11 @@ Download actions report what actually happened, for example *3 queued, 1 already
 
 <a id="post-live-processing-upcoming"></a>
 
-### Streams processing after broadcast (`post_live`, upcoming)
+<a id="streams-processing-after-broadcast-post_live-upcoming"></a>
 
-**Upcoming on `dev` ([PR #306](https://github.com/TheBadFella/Pinchflat-NGX/pull/306), issue #283). Not included in stable 2026.11.2.**
+### Streams processing after broadcast (`post_live`)
+
+**Available in 2026.11.3 ([PR #306](https://github.com/TheBadFella/Pinchflat-NGX/pull/306), issue #283). Not included in stable 2026.11.2.**
 
 When a YouTube live broadcast concludes, YouTube processes the recording before the standard video stream is available for download (`live_status: "post_live"`).
 
@@ -94,9 +98,11 @@ Include the application/image version, yt-dlp version, the action you took, queu
 
 A watched replacement verifies and retains the first completed local artifact before replacing the active download. Holds, inconclusive/stale observations and unverified archives stop replacement. Startup and later mutation attempts reconcile durable replacement intents; uncertain files retain a recovery hold. Preserve saved-original manifests, pending staging and recovery files while correcting mounts, free space or permissions. Initial watched downloads can also use staging even when global staging is unset. See [Watch downloaded videos](Watch-downloaded-videos#backups-transfer-and-recovery) for disk use, recovery limits and explicit release.
 
-### Interrupted first watched download (upcoming)
+<a id="interrupted-first-watched-download-upcoming"></a>
 
-**Upcoming in [PR #214](https://github.com/TheBadFella/Pinchflat-NGX/pull/214), merged to `dev` as [`6c240f8`](https://github.com/TheBadFella/Pinchflat-NGX/commit/6c240f84c6dbd85ad2d4a2e1c92e97f4349b798f); not included in stable 2026.11.2.** This addresses [issue #213](https://github.com/TheBadFella/Pinchflat-NGX/issues/213). In the stable release, a failed first transfer can leave `first_artifact_needs_recovery` on every retry, including **Force download**, even after storage is repaired.
+### Interrupted first watched download
+
+**Available in 2026.11.3, [PR #214](https://github.com/TheBadFella/Pinchflat-NGX/pull/214), merged as [`6c240f8`](https://github.com/TheBadFella/Pinchflat-NGX/commit/6c240f84c6dbd85ad2d4a2e1c92e97f4349b798f); not included in stable 2026.11.2.** This addresses [issue #213](https://github.com/TheBadFella/Pinchflat-NGX/issues/213). In the stable release, a failed first transfer can leave `first_artifact_needs_recovery` on every retry, including **Force download**, even after storage is repaired.
 
 With the development fix, restore write access and free space on the final media storage, then retry the job or choose **Force download** on the video page. Recovery verifies the saved media and sidecars, keeps matching files already transferred, and copies missing files into their original destinations without another provider download. Successful processing then saves the completed download and starts its watch window.
 
@@ -104,9 +110,11 @@ Keep the `first-artifact-<uuid>` recovery directory and its pending staging file
 
 [All feature guides](Pinchflat-ngx-Features)
 
-### Config and media on separate filesystems (upcoming)
+<a id="config-and-media-on-separate-filesystems-upcoming"></a>
 
-**Upcoming in development ([PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), [PR #263](https://github.com/TheBadFella/Pinchflat-NGX/pull/263) and [PR #266](https://github.com/TheBadFella/Pinchflat-NGX/pull/266)). Stable 2026.11.2 predates these changes.** This addresses [issue #219](https://github.com/TheBadFella/Pinchflat-NGX/issues/219), where watched replacements failed when `/config` and `/downloads` are on different filesystems. Affected items could fail with `{"internal-thumbnail", :exdev}` or `:lost_lease`, stall at "Downloading", or end up with their active media missing. You do not need to move config onto the media volume.
+### Config and media on separate filesystems
+
+**Available in 2026.11.3 ([PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), [PR #263](https://github.com/TheBadFella/Pinchflat-NGX/pull/263) and [PR #266](https://github.com/TheBadFella/Pinchflat-NGX/pull/266)). Stable 2026.11.2 predates these changes.** This addresses [issue #219](https://github.com/TheBadFella/Pinchflat-NGX/issues/219), where watched replacements failed when `/config` and `/downloads` are on different filesystems. Affected items could fail with `{"internal-thumbnail", :exdev}` or `:lost_lease`, stall at "Downloading", or end up with their active media missing. You do not need to move config onto the media volume.
 
 With the development fix, a cross-device move copies the file, verifies and syncs the saved bytes, and only then removes the matching source. Recovery can restore the approved original and a later replacement can complete. The original archive is retained; failed replacement bytes remain in quarantine.
 

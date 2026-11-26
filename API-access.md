@@ -38,11 +38,13 @@ During legacy or PostgreSQL migration review, management API writes are held wit
 
 Queue actions distinguish accepted work, duplicates and failures. A successful enqueue is not a completed download; batch operations can report partial failure with `503`. Read the returned outcomes and inspect [Diagnostics](Diagnostics) before retrying a whole batch. Use [download recovery](Download-recovery) for failed media.
 
-**Upcoming on `dev` ([PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267)):** `POST /api/sources/:id/actions/download_pending` reports the counts in its `message`, for example `"3 queued, 1 already queued, 0 failed."`. On a source with downloads turned off it returns `200` with `"Downloads are disabled for this source. No jobs were queued."`, which is not an error. See [queue outcome counts](Download-recovery#queue-outcomes-upcoming).
+**Available in 2026.11.3 ([PR #267](https://github.com/TheBadFella/Pinchflat-NGX/pull/267)):** `POST /api/sources/:id/actions/download_pending` reports the counts in its `message`, for example `"3 queued, 1 already queued, 0 failed."`. On a source with downloads turned off it returns `200` with `"Downloads are disabled for this source. No jobs were queued."`, which is not an error. See [queue outcome counts](Download-recovery#queue-outcomes-upcoming).
 
-## Find which channels your playlist sources cover (upcoming)
+<a id="find-which-channels-your-playlist-sources-cover-upcoming"></a>
 
-**Upcoming on `dev` in [PR #314](https://github.com/TheBadFella/Pinchflat-NGX/pull/314). Not included in stable 2026.11.2.**
+## Find which channels your playlist sources cover
+
+**Available in 2026.11.3, [PR #314](https://github.com/TheBadFella/Pinchflat-NGX/pull/314). Not included in stable 2026.11.2.**
 
 Source responses include two fields:
 

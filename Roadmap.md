@@ -1,30 +1,38 @@
 # Roadmap
 
-Reconciled on **7 November 2026** against release [2026.11.2](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.2), commit `2c26184cbcd7a669e8217b1c12dc745f3ffa6bc7`. A merge into `master` alone does not establish that a release or container image has been published.
+Reconciled on **26 November 2026** against release [2026.11.3](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.3), commit `60721d87e658f3a2520e2b001cb4e02951786b1b`. A merge into `master` alone does not establish that a release or container image has been published.
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
 
-## Library UI refresh (merged, unreleased)
+<a id="library-ui-refresh-merged-unreleased"></a>
 
-**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+## Library UI refresh (2026.11.3)
 
-Checked against the published release list on November 9, 2026. The library refresh adds video thumbnails, a separate Activity page, new source-page defaults and simpler source-row controls. [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084), keeps **Edit** and **More actions** pinned on a wide Sources table and adds **Download video** on Sources. See [Latest and Activity](Latest-across-sources#library-navigation-and-artwork-upcoming), [source navigation](Source-settings#library-navigation-upcoming), [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [thumbnail requirements](Download-settings#library-thumbnails-upcoming).
+**Available in 2026.11.3, merged in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
 
-## Sources page overhaul (merged, unreleased)
+The library refresh adds video thumbnails, a separate Activity page, new source-page defaults and simpler source-row controls. [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084), keeps **Edit** and **More actions** pinned on a wide Sources table and adds **Download video** on Sources. See [Latest and Activity](Latest-across-sources#library-navigation-and-artwork-upcoming), [source navigation](Source-settings#library-navigation-upcoming), [individual source actions](Bulk-source-management#individual-source-actions-upcoming) and [thumbnail requirements](Download-settings#library-thumbnails-upcoming).
 
-**Upcoming, merged to `dev` in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320), commit [`97b6c29`](https://github.com/TheBadFella/Pinchflat-NGX/commit/97b6c295e2b88b257c25715aa4abaf0e16b9ce61). Not included in stable 2026.11.2.**
+<a id="sources-page-overhaul-merged-unreleased"></a>
+
+## Sources page overhaul (2026.11.3)
+
+**Available in 2026.11.3, merged in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320), commit [`97b6c29`](https://github.com/TheBadFella/Pinchflat-NGX/commit/97b6c295e2b88b257c25715aa4abaf0e16b9ce61). Not included in stable 2026.11.2.**
 
 [@Asinin3](https://github.com/Asinin3)'s overhaul from [PR #313](https://github.com/TheBadFella/Pinchflat-NGX/pull/313) adds search, a four-state status icon, a denser grid and table, per-source actions, bulk Delete and More actions, and Select All for up to 500 sources. Bulk actions confirm with a second click, and a bulk cutoff applies straight away unless downloaded media would become eligible for cleanup. The follow-up from [PR #326](https://github.com/TheBadFella/Pinchflat-NGX/pull/326) adds a status switch and inline index frequency and cutoff controls. See [the Sources and search follow-up](https://github.com/TheBadFella/Pinchflat-NGX/pull/350) for the final confirmation and mobile layout fixes. See [the Sources toolbar](Bulk-source-management#sources-toolbar-upcoming).
 
-## Ordered codec preferences (merged, unreleased)
+<a id="ordered-codec-preferences-merged-unreleased"></a>
 
-**Upcoming, merged to `dev` in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.**
+## Ordered codec preferences (2026.11.3)
+
+**Available in 2026.11.3, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2). Not included in stable 2026.11.2.**
 
 Adds ordered video and audio codec preferences with fallback to yt-dlp native sorting when cleared, bundled `pinchflat_ngx_codec_order` plugin, a settings list that shows every codec once with tick boxes, drag and keyboard reordering and a reset ([PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249)), and transient snooze recovery. See [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences).
 
-## Source and settings form navigation (merged, unreleased)
+<a id="source-and-settings-form-navigation-merged-unreleased"></a>
 
-**Upcoming on `dev`, not included in stable 2026.11.2.** [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [#233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [#234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234), [#235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) and [#237](https://github.com/TheBadFella/Pinchflat-NGX/pull/237), through commit [`cc637c7`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cc637c75b142fc957077d67d883cd4d1ef20b336).
+## Source and settings form navigation (2026.11.3)
+
+**Available in 2026.11.3, not included in stable 2026.11.2.** [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [#233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [#234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234), [#235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) and [#237](https://github.com/TheBadFella/Pinchflat-NGX/pull/237), through commit [`cc637c7`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cc637c75b142fc957077d67d883cd4d1ef20b336).
 
 Source, media profile and Settings forms keep a section list and a setting search. Standard/Advanced editing mode is gone on those forms. See [Find settings in long forms](Download-settings#upcoming-settings-navigation) and [source form layout](Source-settings#source-form-layout-upcoming).
 
@@ -82,7 +90,7 @@ Released channel indexing cutoff handling ([#193](https://github.com/TheBadFella
 
 ## Optional YouTube userscript (repository helper)
 
-**Upcoming (merged to `dev`, not yet in a stable release):** optional operator tooling; not part of the application image.
+**Available in 2026.11.3:** optional operator tooling; not part of the application image.
 
 Pinchflat-ngx supports deep links to the full **New Source** form via `GET /sources/new` query parameters (`original_url`, `custom_name`, `source_type`). The Browse bookmarklet on **Settings → API & Access** targets **Browse** for single-video review only.
 
@@ -94,7 +102,7 @@ The script relies on YouTube page markup and may break when YouTube changes layo
 
 ## New Source metadata prefill
 
-**Upcoming (merged to `dev` via [PR #241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241), not yet in a stable release):** when `original_url` is present on `/sources/new` but name or type are omitted, Pinchflat-ngx resolves the URL with the same yt-dlp inspection used at source creation and suggests `custom_name` and `source_type` without failing the page when lookup fails. The New Source bookmarklet and optional YouTube userscript on **Settings → API & Access** use this. Browse, share tokens and scoped intake stay unchanged.
+**Available in 2026.11.3 (via [PR #241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241)):** when `original_url` is present on `/sources/new` but name or type are omitted, Pinchflat-ngx resolves the URL with the same yt-dlp inspection used at source creation and suggests `custom_name` and `source_type` without failing the page when lookup fails. The New Source bookmarklet and optional YouTube userscript on **Settings → API & Access** use this. Browse, share tokens and scoped intake stay unchanged.
 
 ## Deferred proposals
 

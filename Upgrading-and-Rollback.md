@@ -3,9 +3,11 @@
 Back up the config directory before changing image versions. It contains the database and application state needed for a
 restore.
 
-## Session key upgrade (upcoming)
+<a id="session-key-upgrade-upcoming"></a>
 
-Upcoming in [PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255). Not included in **2026.11.2**.
+## Session key upgrade
+
+Available in 2026.11.3 ([PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255)). Not included in **2026.11.2**.
 
 Self-hosted containers without an explicit `SECRET_KEY_BASE` generate and persist their own session key on first start after this upgrade. Existing browser sessions are invalidated; OIDC users need to sign in again once. The library, downloaded media and scheduled jobs are unchanged by this fix. Installations with an explicit key continue using it.
 
@@ -29,6 +31,22 @@ Do not interrupt the container while startup migrations are running.
 When upgrading to **2026.10.19**, review [API authentication](API-access) if you use an API client, especially with OIDC. General management API requests require configured Basic Auth credentials on authenticated deployments. Also review [retention and protection](Retention-and-protection): clearer guidance does not change the existing cutoff-cleanup rule.
 
 Read the [feature guides](Pinchflat-ngx-Features) for the released controls rather than using a PR description as a permanent manual.
+
+## Upgrading to 2026.11.3
+
+This release refreshes Sources, library views and global search, adds section navigation and setting search to long forms, and expands per-source download controls. See the [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.3) for the full list.
+
+Back up coherent database, config and media state first. Startup runs 12 database migrations, including three one-way data repairs:
+
+- Clearly identified YouTube channels still stored as playlists become channels. Names, settings and media paths are kept. See [channel sources marked as playlists](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming).
+- Single-video sources lose index and download cutoffs, title filters and duration limits, which never applied to them.
+- Channel Discovery suggestions that were accepted but never saved as a source return to the suggestion list. See [Channel Discovery](Channel-Discovery).
+
+Changing the image tag back does not reverse these data changes. Keep the pre-upgrade backup for a full restore.
+
+Self-hosted containers without an explicit `SECRET_KEY_BASE` generate and keep their own session key, so existing browser sessions sign in again once. See [session key upgrade](#session-key-upgrade-upcoming). Root startup remains the default; optional non-root startup is described in [file permissions](Installation#file-permissions). New sources start with **Download Members-only Media** off; existing sources keep their setting.
+
+Use `2026.11.3` for SQLite or `2026.11.3-postgres` for PostgreSQL; moving tags are `latest` and `latest-postgres`.
 
 ## Upgrading to 2026.11.2
 
@@ -82,4 +100,4 @@ database.
 
 For an existing upstream installation, follow [Migrating from Pinchflat](Migrating-from-Pinchflat). An optional [config backup and rollback guide](Backing-up-config-before-migration) is available separately.
 
-Development builds also include [fast-indexing cookie recovery](Download-settings#fast-indexing-cookie-recovery-upcoming), [legacy channel-type repair](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming), [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences), and [settings navigation](Download-settings#upcoming-settings-navigation). These changes are not in **2026.11.2**. The channel repair runs as a startup data migration; changing the image tag back does not restore the previous type. Keep the pre-upgrade backup for a full restore.
+2026.11.3 also includes [fast-indexing cookie recovery](Download-settings#fast-indexing-cookie-recovery-upcoming), [legacy channel-type repair](Migrating-from-Pinchflat#channel-sources-marked-as-playlists-upcoming), [ordered codec preferences](Download-settings#upcoming-ordered-codec-preferences), and [settings navigation](Download-settings#upcoming-settings-navigation). These changes are not in **2026.11.2**. The channel repair runs as a startup data migration; changing the image tag back does not restore the previous type. Keep the pre-upgrade backup for a full restore.

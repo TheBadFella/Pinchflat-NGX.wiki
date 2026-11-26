@@ -5,20 +5,22 @@ Applies to **2026.11.0**. Use this page to locate existing download settings; us
 ## Choose the setting in the right place
 
 1. In **Settings**, use **Cookies** for the shared cookie file, **Extractor** for API/concurrency controls, and **yt-dlp** for extractor update/configuration options.
-2. Open the source's **Edit** form for its Cookie Behaviour, player client, availability rules and profile. In 2026.11.2, switch to Advanced editing mode if needed; upcoming builds show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
+2. Open the source's **Edit** form for its Cookie Behaviour, player client, availability rules and profile. In 2026.11.2, switch to Advanced editing mode if needed; 2026.11.3 and later show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
 3. Save changes, then check the next indexing or download job. Provider requirements still apply; changing a setting does not grant access to restricted media.
 
 <a id="upcoming-settings-navigation"></a>
 
-## Find settings in long forms (upcoming)
+<a id="find-settings-in-long-forms-upcoming"></a>
 
-**Upcoming on `dev`, merged in [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [PR #233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [PR #234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234) (commit [`981d347`](https://github.com/TheBadFella/Pinchflat-NGX/commit/981d347e18be1b9fd3d3c0a479f518610697bfde)), [PR #235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) (commit [`eed11b5`](https://github.com/TheBadFella/Pinchflat-NGX/commit/eed11b5c5754edaaf3210591914d3bb98c46e2e9)), [PR #237](https://github.com/TheBadFella/Pinchflat-NGX/pull/237) (commit [`cc637c7`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cc637c75b142fc957077d67d883cd4d1ef20b336)), [PR #240](https://github.com/TheBadFella/Pinchflat-NGX/pull/240) (commit [`e53f8e5`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e53f8e59bf301f1e965e7df33d28e4c82c4180f2)) and [PR #247](https://github.com/TheBadFella/Pinchflat-NGX/pull/247) (commit [`3f1dd15`](https://github.com/TheBadFella/Pinchflat-NGX/commit/3f1dd15dfb8dbdbc49dbfe41dcb9f6823df812a5)). Not included in stable 2026.11.2.**
+## Find settings in long forms
+
+**Available in 2026.11.3, merged in [PR #231](https://github.com/TheBadFella/Pinchflat-NGX/pull/231), [PR #233](https://github.com/TheBadFella/Pinchflat-NGX/pull/233), [PR #234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234) (commit [`981d347`](https://github.com/TheBadFella/Pinchflat-NGX/commit/981d347e18be1b9fd3d3c0a479f518610697bfde)), [PR #235](https://github.com/TheBadFella/Pinchflat-NGX/pull/235) (commit [`eed11b5`](https://github.com/TheBadFella/Pinchflat-NGX/commit/eed11b5c5754edaaf3210591914d3bb98c46e2e9)), [PR #237](https://github.com/TheBadFella/Pinchflat-NGX/pull/237) (commit [`cc637c7`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cc637c75b142fc957077d67d883cd4d1ef20b336)), [PR #240](https://github.com/TheBadFella/Pinchflat-NGX/pull/240) (commit [`e53f8e5`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e53f8e59bf301f1e965e7df33d28e4c82c4180f2)) and [PR #247](https://github.com/TheBadFella/Pinchflat-NGX/pull/247) (commit [`3f1dd15`](https://github.com/TheBadFella/Pinchflat-NGX/commit/3f1dd15dfb8dbdbc49dbfe41dcb9f6823df812a5)). Not included in stable 2026.11.2.**
 
 The source form, the media profile form and **Settings** share the same navigation:
 
 - A section list sits beside the form on wide screens and as a row of section buttons above it on phones. The section you are reading uses the same selected tint as the main menu. Each section is its own card, and the list shows section names only.
 - **Find a setting** filters the page to matching settings. Every word you type must match. A section's name, such as "storage" or "extractor", shows all of its settings. A match inside a closed group opens that group.
-- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card in upcoming builds](#upcoming-settings-save-controls).
+- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card from 2026.11.3](#upcoming-settings-save-controls).
 - On/off settings show the label and help text beside the switch; selecting the label also flips the switch.
 - A field id after `#` in the address opens the page on that field, for example `/settings#settings-form_plex_url` or `/sources/12/edit#source_retention_period_days`. The field is focused and a bar appears beside it for about two seconds.
 
@@ -26,7 +28,7 @@ The **Standard/Advanced editing mode is removed**. Every setting is on the page;
 
 | Page | Closed groups |
 | --- | --- |
-| Source | **YouTube player client** (primary client, then the fallback chain), **Retention and watch window**, and under **Advanced Options**: **Title filter** (the regex, or None; [upcoming builds](Source-settings#upcoming-title-filter-builder) show Enabled or None), **Title language** (the code, or Default (channel language); see [translated titles](Source-settings#translated-titles-upcoming)), **Output path template overrides** (Customized for this source, or Using the media profile templates), **Custom yt-dlp options** (Local options active, or No local options) |
+| Source | **YouTube player client** (primary client, then the fallback chain), **Retention and watch window**, and under **Advanced Options**: **Title filter** (the regex, or None; [2026.11.3 and later](Source-settings#upcoming-title-filter-builder) show Enabled or None), **Title language** (the code, or Default (channel language); see [translated titles](Source-settings#translated-titles-upcoming)), **Output path template overrides** (Customized for this source, or Using the media profile templates), **Custom yt-dlp options** (Local options active, or No local options) |
 | Media profile | **Custom yt-dlp options** under **Advanced Options** |
 | Media item | **Custom yt-dlp options** |
 | Settings | **Plex Media Server**, **Jellyfin** and **Emby** under **Media Server Integrations** (shows **Off** or **Refresh on**) |
@@ -37,9 +39,11 @@ Minimum/maximum duration, audio track language, media container and the codec pr
 
 <a id="upcoming-settings-save-controls"></a>
 
-## Save changes on the Settings page (upcoming)
+<a id="save-changes-on-the-settings-page-upcoming"></a>
 
-**Upcoming on `dev` in [PR #345](https://github.com/TheBadFella/Pinchflat-NGX/pull/345).** In stable 2026.11.2, use **Save Settings** at the bottom of the page.
+## Save changes on the Settings page
+
+**Available in 2026.11.3, [PR #345](https://github.com/TheBadFella/Pinchflat-NGX/pull/345).** In stable 2026.11.2, use **Save Settings** at the bottom of the page.
 
 Change a setting to show the **Unsaved changes** card in the lower-right corner, then select **Save changes**. If you restore the saved values before submitting, the card disappears. A successful save shows a brief **Settings saved** toast. If a field has an error, correct it and select **Save changes** again.
 
@@ -76,7 +80,7 @@ For those sources, yt-dlp excludes downloads whose publication date is after Aug
 
 - These files apply to **downloads only**, not indexing. Videos outside the date limit can still appear in the library. Saving a config file does not delete or move existing downloads.
 - Non-empty files are combined. For conflicting options, priority is **media item > source > media profile > base config**. More specific files can therefore override a profile option.
-- **Path prediction parity (upcoming on `dev`, [PR #306](https://github.com/TheBadFella/Pinchflat-NGX/pull/306)):** Path predictions that render offline using stored metadata (`--load-info-json`), including single-video indexing predictions, Shorts path predictions, and reconciliation file renames, now load the same scoped config files in the same priority order as downloads. Filename-affecting options (such as `--restrict-filenames`, `--windows-filenames`, or `--trim-filenames`) in scoped config files produce matching predicted and downloaded file paths.
+- **Path prediction parity (2026.11.3, [PR #306](https://github.com/TheBadFella/Pinchflat-NGX/pull/306)):** Path predictions that render offline using stored metadata (`--load-info-json`), including single-video indexing predictions, Shorts path predictions, and reconciliation file renames, now load the same scoped config files in the same priority order as downloads. Filename-affecting options (such as `--restrict-filenames`, `--windows-filenames`, or `--trim-filenames`) in scoped config files produce matching predicted and downloaded file paths.
 - Source download cutoffs, indexing cutoffs and retention remain separate rules. A source download cutoff excludes publications before its configured date; combining it with `--datebefore` can leave no eligible dates. Review [Retention and protection](Retention-and-protection) when combining filters.
 - To remove a scoped option, edit the file, empty it or delete it. This affects later download attempts. In 2026.11.2, a download rejected by a yt-dlp filter is recorded as a permanent failure rather than repeatedly retried. After correcting the filter, use **Force Retry** for an affected item; see [Download recovery](Download-recovery).
 - Custom yt-dlp options can conflict with the arguments Pinchflat-ngx uses to track downloads. Keep changes focused and remove the custom option first when troubleshooting unexpected behavior.
@@ -85,7 +89,9 @@ For the inherited file format and precedence rules, see the [upstream custom yt-
 
 <a id="upcoming-scoped-yt-dlp-options-ui"></a>
 
-### In-app scoped options editor (upcoming in next release)
+<a id="in-app-scoped-options-editor-upcoming-in-next-release"></a>
+
+### In-app scoped options editor
 
 Merged to `dev` in [PR #209](https://github.com/TheBadFella/Pinchflat-NGX/pull/209) for the next release.
 
@@ -98,9 +104,9 @@ In addition to manual file editing on disk, custom yt-dlp options can be managed
 
 <a id="library-thumbnails-upcoming"></a>
 
-## Library thumbnails (upcoming)
+## Library thumbnails
 
-**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**
 
 Home history and source media lists show local video artwork in 16:9 frames in their card and table layouts. To save artwork for future downloads, enable **Download Thumbnail** on the media profile. Existing items display their saved thumbnail when one is available; changing the profile setting does not backfill missing images just by opening the library.
 
@@ -108,9 +114,9 @@ An item with no saved thumbnail, or a thumbnail file that cannot be loaded, show
 
 <a id="default-media-profile-upcoming"></a>
 
-## Default media profile (upcoming)
+## Default media profile
 
-**Upcoming on `dev`, [PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331) for [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, [PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331) for [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324). Not included in stable 2026.11.2.**
 
 Set one media profile as your default so new sources and intake flows preselect it automatically:
 
@@ -133,7 +139,7 @@ Once set, the default profile is preselected in **Sources > New Source**, **Brow
 - Select stable, nightly, frozen-nightly, fallback, or pinned yt-dlp update policies.
 - Maintain global extra yt-dlp options through Settings, or use [scoped config files](#custom-yt-dlp-options-for-a-profile-source-or-video) for one profile, source or video.
 - Configure source-specific cookie behavior where authentication requirements differ.
-- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Upcoming on `dev` ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming). **Also upcoming on `dev` ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), issue #324):** set a [default media profile](#default-media-profile-upcoming) so **New Source**, **Browse**, and subscription imports preselect it automatically.
+- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Available in 2026.11.3 ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming). **Also upcoming on `dev` ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), issue #324):** set a [default media profile](#default-media-profile-upcoming) so **New Source**, **Browse**, and subscription imports preselect it automatically.
 - Preserve structured error text and queue state for diagnostics and retry workflows.
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
@@ -199,9 +205,11 @@ Mixed sources with different Shorts templates still collect full metadata so arb
 
 <a id="playlist-index-padding-upcoming"></a>
 
-## Pad playlist numbers to more digits (upcoming)
+<a id="pad-playlist-numbers-to-more-digits-upcoming"></a>
 
-**Upcoming, merged to `dev` in [PR #253](https://github.com/TheBadFella/Pinchflat-NGX/pull/253), commit [`6dfc875`](https://github.com/TheBadFella/Pinchflat-NGX/commit/6dfc8757c8f767bce18c92394ac3f18d14ffeac6), for [issue #248](https://github.com/TheBadFella/Pinchflat-NGX/issues/248). Not included in stable 2026.11.2.**
+## Pad playlist numbers to more digits
+
+**Available in 2026.11.3, merged in [PR #253](https://github.com/TheBadFella/Pinchflat-NGX/pull/253), commit [`6dfc875`](https://github.com/TheBadFella/Pinchflat-NGX/commit/6dfc8757c8f767bce18c92394ac3f18d14ffeac6), for [issue #248](https://github.com/TheBadFella/Pinchflat-NGX/issues/248). Not included in stable 2026.11.2.**
 
 `{{ media_playlist_index }}` is the item's position in the playlist, saved when the source is indexed. It is padded to two digits, so the third video becomes `03`. Add `:N` to choose another width from 1 to 6:
 
@@ -218,9 +226,11 @@ Changing the width affects later downloads only. Existing files keep their names
 
 <a id="upcoming-restrict-filenames-template-text"></a>
 
-## Restrict Filenames and template text (upcoming)
+<a id="restrict-filenames-and-template-text-upcoming"></a>
 
-**Upcoming, merged to `dev` in [PR #279](https://github.com/TheBadFella/Pinchflat-NGX/pull/279), commit [`83a224e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/83a224eace8ce493baab7f426c40632e96a5392c), with the change from [@Asinin3](https://github.com/Asinin3) in [PR #277](https://github.com/TheBadFella/Pinchflat-NGX/pull/277), for [issue #273](https://github.com/TheBadFella/Pinchflat-NGX/issues/273). Not included in stable 2026.11.2.**
+## Restrict Filenames and template text
+
+**Available in 2026.11.3, merged in [PR #279](https://github.com/TheBadFella/Pinchflat-NGX/pull/279), commit [`83a224e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/83a224eace8ce493baab7f426c40632e96a5392c), with the change from [@Asinin3](https://github.com/Asinin3) in [PR #277](https://github.com/TheBadFella/Pinchflat-NGX/pull/277), for [issue #273](https://github.com/TheBadFella/Pinchflat-NGX/issues/273). Not included in stable 2026.11.2.**
 
 **Restrict Filenames** (Settings, Extractor) now also applies to the text in the filename part of an output path template, the part after the last `/`. Before, only the values yt-dlp fills in, such as the title, were restricted, so text you typed around them kept its spaces and symbols.
 
@@ -230,7 +240,7 @@ With the template `/{{ source_custom_name }}/{{ upload_yyyy_mm_dd }} - {{ title 
 | --- | --- |
 | Off | `My Channel/2026-11-20 - Video Title.mkv` |
 | On, stable 2026.11.2 | `My Channel/2026-11-20 - Video_Title.mkv` |
-| On, upcoming | `My Channel/2026-11-20_-_Video_Title.mkv` |
+| On, 2026.11.3 | `My Channel/2026-11-20_-_Video_Title.mkv` |
 
 - Folder names stay exactly as you typed them, in both modes. This includes `{{ source_custom_name }}`, `{{ source_collection_name }}` and the `Season 2026/` folders from the season aliases. Fields yt-dlp fills in, such as `{{ channel }}`, are still restricted by yt-dlp wherever they appear, as before.
 - In the filename, accented Latin letters lose their accents (`Café` becomes `Cafe`), while letters and digits with no ASCII form, such as Cyrillic, Greek or CJK, are kept as typed. This matters for `{{ translated_title }}`, which is inserted as text.
@@ -251,9 +261,11 @@ With the template `/{{ source_custom_name }}/{{ upload_yyyy_mm_dd }} - {{ title 
 
 Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pinchflat-NGX/pull/179). See [yt-dlp plugins](yt-dlp-plugins) for installation, global per-plugin options, security limits and recovery.
 
-## Fast indexing cookie recovery (upcoming)
+<a id="fast-indexing-cookie-recovery-upcoming"></a>
 
-**Upcoming on `dev`, not included in 2026.11.2:** [PR #217](https://github.com/TheBadFella/Pinchflat-NGX/pull/217), reported in [issue #215](https://github.com/TheBadFella/Pinchflat-NGX/issues/215).
+## Fast indexing cookie recovery
+
+**Available in 2026.11.3, not included in 2026.11.2:** [PR #217](https://github.com/TheBadFella/Pinchflat-NGX/pull/217), reported in [issue #215](https://github.com/TheBadFella/Pinchflat-NGX/issues/215).
 
 Fast Indexing can discover a video through RSS or the YouTube API but still need yt-dlp to fetch its details before adding it to the source. With **Cookie Behaviour > When Needed**, that metadata request starts without cookies. A recognized sign-in or members-only error now allows one retry with cookies when the selected player client supports them. A successful retry adds the video and queues its download if the source and profile allow it. This works with source artwork disabled too.
 
@@ -263,9 +275,11 @@ After installing the development image, set the affected source back to **When N
 
 <a id="upcoming-ordered-codec-preferences"></a>
 
-## Ordered video and audio codec preferences (upcoming)
+<a id="ordered-video-and-audio-codec-preferences-upcoming"></a>
 
-**Upcoming on `dev`, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2), with the list editor reworked in [PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249), commit [`e9f2908`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e9f2908026a802901fecb415fd483ccb46d92369), and the drag preview added in [PR #263](https://github.com/TheBadFella/Pinchflat-NGX/pull/263). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
+## Ordered video and audio codec preferences
+
+**Available in 2026.11.3, merged in [PR #232](https://github.com/TheBadFella/Pinchflat-NGX/pull/232), commit [`cacc589`](https://github.com/TheBadFella/Pinchflat-NGX/commit/cacc589bf7a6209262e1f7e2ee811d8a11280cb2), with the list editor reworked in [PR #249](https://github.com/TheBadFella/Pinchflat-NGX/pull/249), commit [`e9f2908`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e9f2908026a802901fecb415fd483ccb46d92369), and the drag preview added in [PR #263](https://github.com/TheBadFella/Pinchflat-NGX/pull/263). Not included in stable 2026.11.2.** This addresses [issue #224](https://github.com/TheBadFella/Pinchflat-NGX/issues/224).
 
 Pinchflat-ngx supports ordered codec preferences for video and audio streams via **Settings > Codec Options**. Rather than choosing only a single preferred codec or accepting hardcoded defaults, you can define an ordered priority list for video codecs and audio codecs.
 

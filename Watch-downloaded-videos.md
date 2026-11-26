@@ -61,11 +61,13 @@ Back up the database, media volume including `.pinchflat-originals`, and the app
 
 Startup and later mutation attempts reconcile interrupted replacement intents. Uncertain ownership or missing/unverified files retain a recovery hold rather than authorizing deletion. Correct storage, mounts and permissions before retrying; keep the original and recovery files while investigating. Database and filesystem changes are recoverable steps, not one atomic transaction or protection against storage failure.
 
-For a first watched download stuck at `first_artifact_needs_recovery`, see [interrupted first-download recovery](Download-recovery#interrupted-first-watched-download-upcoming). That fix is development-only and is not included in stable 2026.11.2.
+For a first watched download stuck at `first_artifact_needs_recovery`, see [interrupted first-download recovery](Download-recovery#interrupted-first-watched-download-upcoming). That fix is available in 2026.11.3 and is not included in 2026.11.2.
 
-### Separate config and media filesystems (upcoming)
+<a id="separate-config-and-media-filesystems-upcoming"></a>
 
-**Upcoming in [PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), not included in stable 2026.11.2:** watched replacement recovery can quarantine internal files across config and media filesystems after verifying a durable copy. See [cross-filesystem recovery](Download-recovery#config-and-media-on-separate-filesystems-upcoming) for storage requirements, retry steps and preserved recovery files. Keep your existing mounts and saved originals in place.
+### Separate config and media filesystems
+
+**Available in 2026.11.3, [PR #221](https://github.com/TheBadFella/Pinchflat-NGX/pull/221), not included in stable 2026.11.2:** watched replacement recovery can quarantine internal files across config and media filesystems after verifying a durable copy. See [cross-filesystem recovery](Download-recovery#config-and-media-on-separate-filesystems-upcoming) for storage requirements, retry steps and preserved recovery files. Keep your existing mounts and saved originals in place.
 
 ## API and verification limits
 

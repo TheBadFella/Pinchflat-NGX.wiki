@@ -35,9 +35,11 @@ Recreate the application container after changing these values. URLs must use HT
 
 See [management API access](API-access) for authentication behavior and a read-only request example.
 
-## Session signing key (upcoming)
+<a id="session-signing-key-upcoming"></a>
 
-Upcoming in [PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255). Not included in **2026.11.2**.
+## Session signing key
+
+Available in 2026.11.3 ([PR #255](https://github.com/TheBadFella/Pinchflat-NGX/pull/255)). Not included in **2026.11.2**.
 
 In the self-hosted Docker image, `SECRET_KEY_BASE` becomes optional. A non-empty value still takes precedence. When it is unset or empty, the application generates a random key and saves it as `.secret_key_base` under `CONFIG_PATH` (default: `/config/.secret_key_base`). The file is readable and writable only by its owner (`0600`) and is reused on later starts. Other production run contexts still require `SECRET_KEY_BASE`.
 
@@ -119,7 +121,7 @@ These defaults match the published image and normally should not be changed.
 
 ## Container identity
 
-**Upcoming, merged to dev in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
 
 
 | Variable | Default | Behaviour |

@@ -31,7 +31,7 @@ Remove client secrets, cookies, tokens, local paths, and private media details b
 
 ## Non-root startup and JavaScript runtime
 
-**Upcoming, merged to dev in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
 
 
 These checks apply when the container runs with `user: 'UID:GID'`, when it starts as root

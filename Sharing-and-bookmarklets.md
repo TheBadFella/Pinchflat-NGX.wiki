@@ -13,7 +13,9 @@ These are two separate flows: the bookmarklet does not need a share token, and t
 
 Opening the bookmarklet alone does not enqueue a download. It uses the configured External Base URL when present, otherwise the current application origin/path. If it opens the wrong address, correct External Base URL and copy the bookmarklet again. A browser that blocks bookmarklets or new windows may require you to paste the URL manually instead.
 
-## New Source bookmarklet (upcoming)
+<a id="new-source-bookmarklet-upcoming"></a>
+
+## New Source bookmarklet
 
 Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241)).
 
@@ -25,7 +27,9 @@ When name or source type are omitted, Pinchflat-ngx can fill them from the URL o
 
 <a id="youtube-quick-add-userscript-optional"></a>
 
-## YouTube quick add userscript (optional, upcoming)
+<a id="youtube-quick-add-userscript-optional-upcoming"></a>
+
+## YouTube quick add userscript (optional)
 
 Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241), [#262](https://github.com/TheBadFella/Pinchflat-NGX/pull/262)). Your instance hosts the script. Install it in your browser to add the YouTube controls. Use it when you want the full **New Source** form from YouTube instead of the Browse bookmarklet above.
 
@@ -40,7 +44,7 @@ Open the userscript manager's menu on YouTube to change **Skip upcoming streams 
 
 <a id="upcoming-mark-added-and-close-after-save"></a>
 
-**Upcoming (merged to `dev` in [PR #278](https://github.com/TheBadFella/Pinchflat-NGX/pull/278), from [#268](https://github.com/TheBadFella/Pinchflat-NGX/pull/268) by [@Asinin3](https://github.com/Asinin3)):** the menu has two more options.
+**Available in 2026.11.3 (merged in [PR #278](https://github.com/TheBadFella/Pinchflat-NGX/pull/278), from [#268](https://github.com/TheBadFella/Pinchflat-NGX/pull/268) by [@Asinin3](https://github.com/Asinin3)):** the menu has two more options.
 
 - **Mark sources already in Pinchflat** (on by default): buttons for a channel, playlist or video you already have as a source show a green check and the label *Already in Pinchflat*. The script reads your source list from your instance with the browser's Pinchflat sign-in and keeps it for five minutes. The first time, your userscript manager asks you to allow requests to your Pinchflat host; allow it, or the marks never appear.
 - **Close Pinchflat tab after saving a source** (off by default): after you save the **New Source** form, the tab closes and you return to YouTube. It only closes tabs the script opened, and only after the new source's page loads. If saving fails, or your sign-in has expired, the tab stays open with the form or the sign-in page.

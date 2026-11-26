@@ -130,7 +130,7 @@ writable and different from the media root. See [Environment Variables](Environm
 
 ## File permissions
 
-**Upcoming, merged to dev in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #212](https://github.com/TheBadFella/Pinchflat-NGX/pull/212), commit [36c299d](https://github.com/TheBadFella/Pinchflat-NGX/commit/36c299d8c174adc28436170c9d372c08af0700e2). Not included in stable 2026.11.2.**
 
 The container starts as root (`0:0`) by default. Startup supports three identity
 modes:
@@ -324,7 +324,7 @@ overrides. An unusable override fails the permission check with its path.
 
 ### QuickJS-NG instead of Deno
 
-Upcoming images include QuickJS-NG `0.18.0` at `/usr/local/bin/qjs` as yt-dlp's
+Images from 2026.11.3 include QuickJS-NG `0.18.0` at `/usr/local/bin/qjs` as yt-dlp's
 JavaScript runtime. Deno is no longer installed. Node remains in the image only as a
 build tool for assets.
 

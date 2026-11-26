@@ -115,9 +115,11 @@ When the results look right, choose **Looks good, continue** at the bottom of th
 - Open a source you know has downloads; paths still work.
 - No unexpected mass re-download (if the welcome screen reported mount problems, fix mounts first).
 
-## Channel sources marked as playlists (upcoming)
+<a id="channel-sources-marked-as-playlists-upcoming"></a>
 
-**Upcoming on `dev`, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218), reported in [issue #216](https://github.com/TheBadFella/Pinchflat-NGX/issues/216).
+## Channel sources marked as playlists
+
+**Available in 2026.11.3, not included in 2026.11.2:** [PR #218](https://github.com/TheBadFella/Pinchflat-NGX/pull/218), reported in [issue #216](https://github.com/TheBadFella/Pinchflat-NGX/issues/216).
 
 Some channels carried over from upstream retain the stored type **Playlist**. When a metadata refresh asks yt-dlp for one playlist entry at a channel URL, yt-dlp can write both the inner Videos playlist and the outer channel as separate JSON documents. The refresh then fails with `Error decoding JSON response` and the source's artwork is not saved.
 
@@ -127,9 +129,11 @@ Back up the config/database before testing. Use copies in a separate development
 
 On stable **2026.11.2**, the reporter's workaround is to change the source URL to an equivalent channel URL ending in `/videos`, save it to rerun detection, then restore the original URL. Saving a changed URL also schedules indexing and metadata work. Do not delete and recreate sources or clear downloaded media to repair this problem.
 
-## Startup stops before migration (upcoming)
+<a id="startup-stops-before-migration-upcoming"></a>
 
-**Upcoming on `dev`, not included in 2026.11.2:** [PR #317](https://github.com/TheBadFella/Pinchflat-NGX/pull/317), reported in [discussion #265](https://github.com/TheBadFella/Pinchflat-NGX/discussions/265).
+## Startup stops before migration
+
+**Available in 2026.11.3, not included in 2026.11.2:** [PR #317](https://github.com/TheBadFella/Pinchflat-NGX/pull/317), reported in [discussion #265](https://github.com/TheBadFella/Pinchflat-NGX/discussions/265).
 
 Before running any migration, Pinchflat-NGX checks that the database in your config folder is a recognized Pinchflat or Pinchflat-NGX database. If it cannot tell, the container stops without changing the database and records the result in `legacy_migration_state.json` in the config folder.
 
@@ -161,3 +165,4 @@ On stable **2026.11.2**, a blocked state file is never checked again, even after
 2. Confirm the database prints `77|20250317213740` with the command above.
 3. Rename `legacy_migration_state.json` to `legacy_migration_state.json.old`. Do not delete it.
 4. Start the container. Pinchflat-NGX checks the database again and shows the migration welcome screen.
+

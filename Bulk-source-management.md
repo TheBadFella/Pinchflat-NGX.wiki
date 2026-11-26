@@ -2,13 +2,13 @@
 
 Available in **2026.10.19**. Use the Sources selection toolbar to pause/resume downloads, assign a media profile, or preview a download-cutoff change for several sources.
 
-The development branch has a reworked Sources toolbar with search, Select All, bulk delete and more bulk actions. See [the upcoming Sources toolbar](#sources-toolbar-upcoming). The sections after it describe stable **2026.11.2**.
+2026.11.3 reworks the Sources toolbar with search, Select All, bulk delete and more bulk actions. See [the Sources toolbar](#sources-toolbar-upcoming). Some later sections also describe how **2026.11.2** behaves.
 
 <a id="sources-toolbar-upcoming"></a>
 
-## Sources toolbar (upcoming)
+## Sources toolbar
 
-**Upcoming, merged to `dev` in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320), commit [`97b6c29`](https://github.com/TheBadFella/Pinchflat-NGX/commit/97b6c295e2b88b257c25715aa4abaf0e16b9ce61), which lands [@Asinin3](https://github.com/Asinin3)'s Sources page overhaul from [PR #313](https://github.com/TheBadFella/Pinchflat-NGX/pull/313). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320), commit [`97b6c29`](https://github.com/TheBadFella/Pinchflat-NGX/commit/97b6c295e2b88b257c25715aa4abaf0e16b9ce61), which lands [@Asinin3](https://github.com/Asinin3)'s Sources page overhaul from [PR #313](https://github.com/TheBadFella/Pinchflat-NGX/pull/313). Not included in stable 2026.11.2.**
 
 ### Search and select
 
@@ -43,9 +43,9 @@ The cutoff applies straight away when no downloaded media would be affected. If 
 
 <a id="individual-source-actions-upcoming"></a>
 
-## Individual source actions (upcoming)
+## Individual source actions
 
-**Upcoming, merged to `dev` in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211) and [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), and reworked in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320). Not included in stable 2026.11.2.**
+**Available in 2026.11.3, merged in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211) and [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), and reworked in [PR #320](https://github.com/TheBadFella/Pinchflat-NGX/pull/320). Not included in stable 2026.11.2.**
 
 Each source in **Sources** has a **More actions** menu (`⋮`). Use it to toggle automatic downloads, manage current downloads, run applicable source jobs or delete the source. Start, Pause and Stop are grouped under **Downloads**. Safe actions run on the first click. Copy the RSS link from the source page.
 
@@ -87,7 +87,7 @@ Existing files remain in place. Future downloads use the selected profile. This 
 3. Review the exact sources, their current dates, the proposed date, downloaded items published before it, and counts eligible for removal or protected from culling.
 4. Choose **Confirm cutoff change**, or **Cancel** to leave the dates unchanged.
 
-In the upcoming toolbar, this review page appears only when downloaded media would become eligible for cleanup. See [Download cutoff](#download-cutoff).
+In the 2026.11.3 toolbar, this review page appears only when downloaded media would become eligible for cleanup. See [Download cutoff](#download-cutoff).
 
 For a proposed cutoff of October 17, 2026, videos published before October 17 can become eligible for cutoff cleanup. Videos published on October 17 remain within the cutoff. See [retention and protection](Retention-and-protection) before confirming a change that affects downloads you want to keep.
 

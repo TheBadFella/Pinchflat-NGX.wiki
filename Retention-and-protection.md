@@ -6,7 +6,7 @@ Use this guide when a downloaded video disappears earlier than expected, or when
 
 ## Understand the two cleanup rules
 
-Open a source and choose **Edit** to review **Download Cutoff Date** and **Retention Period (days)**. In 2026.11.2, switch to Advanced editing mode if a setting is hidden; upcoming builds show every setting, with retention in the closed **Retention and watch window** group whose header shows the effective retention. See [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
+Open a source and choose **Edit** to review **Download Cutoff Date** and **Retention Period (days)**. In 2026.11.2, switch to Advanced editing mode if a setting is hidden; 2026.11.3 and later show every setting, with retention in the closed **Retention and watch window** group whose header shows the effective retention. See [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
 
 | Rule                 | Compared fields                                                | When automatic cleanup can remove files                                                                             |
 | -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -17,9 +17,9 @@ Open a source and choose **Edit** to review **Download Cutoff Date** and **Reten
 
 The download cutoff affects both automatic download eligibility and cleanup of existing downloads. A manual download does not automatically protect a video from later cleanup. In **2026.11.0**, blank source retention inherits **Default retention period (days)** from its media profile. A positive source value overrides the profile; source `0` explicitly disables age-based expiry. If neither source nor profile supplies a positive value, there is no age-based expiry. Cutoff cleanup still applies. Changing a profile default or reassigning a source can make existing downloads eligible for deletion at the next cleanup run. Pausing downloads does not disable these cleanup rules.
 
-**Rolling download cutoffs (upcoming in [PR #307](https://github.com/TheBadFella/Pinchflat-NGX/pull/307)):** Sources can specify a rolling cutoff in days instead of a static date. Because a rolling window advances daily, downloaded videos whose publication dates age out of the moving window become eligible for deletion during scheduled retention cleanup, exactly like files older than a fixed cutoff date. Unprotected files are deleted; videos protected with **Prevent Automatic Deletion** or active watch protection are preserved.
+**Rolling download cutoffs (2026.11.3, [PR #307](https://github.com/TheBadFella/Pinchflat-NGX/pull/307)):** Sources can specify a rolling cutoff in days instead of a static date. Because a rolling window advances daily, downloaded videos whose publication dates age out of the moving window become eligible for deletion during scheduled retention cleanup, exactly like files older than a fixed cutoff date. Unprotected files are deleted; videos protected with **Prevent Automatic Deletion** or active watch protection are preserved.
 
-**Keep newest N videos (upcoming in [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308)):** Sources can specify a maximum number of newest videos to keep (`keep_newest_count`). During scheduled cleanup, Pinchflat-ngx ranks downloaded and pending-eligible videos by publication date and deletes unprotected downloads outside the newest N. See [Keep newest N videos per source](#keep-newest-n-videos-per-source-upcoming) below.
+**Keep newest N videos (2026.11.3, [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308)):** Sources can specify a maximum number of newest videos to keep (`keep_newest_count`). During scheduled cleanup, Pinchflat-ngx ranks downloaded and pending-eligible videos by publication date and deletes unprotected downloads outside the newest N. See [Keep newest N videos per source](#keep-newest-n-videos-per-source-upcoming) below.
 
 **Indexing Cutoff Date** is a different field: it limits which publication dates are indexed. When both cutoffs are set, the indexing cutoff must be on or before the download cutoff. Moving the download cutoff earlier cannot recover videos that were never indexed; review indexing settings as well.
 
@@ -33,7 +33,7 @@ With the fix, a YouTube channel tab with an **Indexing Cutoff Date** stops at th
 
 <a id="upcoming-channel-indexing-stops-at-download-cutoff"></a>
 
-**Upcoming (merged to `dev` in [PR #272](https://github.com/TheBadFella/Pinchflat-NGX/pull/272), not in a release yet):** the stop no longer needs an **Indexing Cutoff Date**. A YouTube channel tab with only a **Download Cutoff Date** or a retention period also stops at the first video whose publication date falls before that scan date. For example, with a download cutoff of **November 1, 2026** and no indexing cutoff, the scan stops at the first video published before November 1 instead of reading the rest of the channel. In 2026.11.2 and earlier, such a source checks every video on the channel and skips the older ones, which can keep a large channel indexing for hours with no new items ([issue #264](https://github.com/TheBadFella/Pinchflat-NGX/issues/264)). The same videos are indexed either way.
+**Available in 2026.11.3 (merged in [PR #272](https://github.com/TheBadFella/Pinchflat-NGX/pull/272)):** the stop no longer needs an **Indexing Cutoff Date**. A YouTube channel tab with only a **Download Cutoff Date** or a retention period also stops at the first video whose publication date falls before that scan date. For example, with a download cutoff of **November 1, 2026** and no indexing cutoff, the scan stops at the first video published before November 1 instead of reading the rest of the channel. In 2026.11.2 and earlier, such a source checks every video on the channel and skips the older ones, which can keep a large channel indexing for hours with no new items ([issue #264](https://github.com/TheBadFella/Pinchflat-NGX/issues/264)). The same videos are indexed either way.
 
 The retention scan date compares **publication dates** with today's date minus the effective source/profile retention days and a three-day buffer. This scan optimization is separate from automatic age-based deletion, which compares **download time** with retention days. Source `0` disables the retention scan bound as well as age-based expiry.
 
@@ -85,9 +85,11 @@ Use [bulk source management](Bulk-source-management#preview-a-download-cutoff-ch
 
 For unexpected deletion, record the publication date, download time, source cutoff, retention days, protection state and cleanup log. Those values distinguish the two rules. See [download recovery](Download-recovery) and [backups and restore](Backups-and-Restore).
 
-## Keep newest N videos per source (upcoming)
+<a id="keep-newest-n-videos-per-source-upcoming"></a>
 
-**Upcoming on `dev` in [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308). Not included in stable 2026.11.2.**
+## Keep newest N videos per source
+
+**Available in 2026.11.3, [PR #308](https://github.com/TheBadFella/Pinchflat-NGX/pull/308). Not included in stable 2026.11.2.**
 
 When `keep_newest_count` is set on a source, Pinchflat-ngx maintains a window of the newest N downloaded or pending-eligible videos for that source, ordered by publication date (`uploaded_at DESC NULLS LAST, id DESC`). During scheduled cleanup, any downloaded video that falls beyond rank N is deleted unless protected.
 

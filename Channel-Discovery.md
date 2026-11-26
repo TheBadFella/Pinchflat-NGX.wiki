@@ -20,9 +20,9 @@ A suggestion is validated before it appears in the list. Accept opens the normal
 
 Only one discovery scan can be queued or running at a time.
 
-**Upcoming on `dev` in [PR #352](https://github.com/TheBadFella/Pinchflat-NGX/pull/352):** Suggestions are displayed from highest to lowest score. Suggestions with the same score keep their relative order across refreshes when the same channels are shown. When more channels are available than the page can show, a refresh can select different channels.
+**Available in 2026.11.3, [PR #352](https://github.com/TheBadFella/Pinchflat-NGX/pull/352):** Suggestions are displayed from highest to lowest score. Suggestions with the same score keep their relative order across refreshes when the same channels are shown. When more channels are available than the page can show, a refresh can select different channels.
 
-**Upcoming on `dev` in [PR #355](https://github.com/TheBadFella/Pinchflat-NGX/pull/355):** Accept no longer removes the suggestion by itself. If you close New Source without saving, the channel stays in **Suggestions**. It leaves the list once a channel source for it is saved. On upgrade, suggestions that were accepted but never saved as a source return to the list. On 2026.11.2 and earlier, closing the form after Accept hides that channel from later scans.
+**Available in 2026.11.3, [PR #355](https://github.com/TheBadFella/Pinchflat-NGX/pull/355):** Accept no longer removes the suggestion by itself. If you close New Source without saving, the channel stays in **Suggestions**. It leaves the list once a channel source for it is saved. On upgrade, suggestions that were accepted but never saved as a source return to the list. On 2026.11.2 and earlier, closing the form after Accept hides that channel from later scans.
 
 ## Scheduled scans
 
@@ -31,7 +31,7 @@ Scheduled discovery is off by default.
 1. Open **Settings** and choose the **Channel Discovery** group.
 2. Enable **Enable Channel Discovery**.
 3. Enable **Discover Channels from Mentions** and/or **Discover Featured Channels**. Those toggles do nothing until Channel Discovery itself is enabled.
-4. Select **Save Settings**. On upcoming builds, use the [floating save card](Download-settings#upcoming-settings-save-controls).
+4. Select **Save Settings**. On 2026.11.3 and later, use the [floating save card](Download-settings#upcoming-settings-save-controls).
 
 The Discovery page shows whether scheduled scans, mention discovery, and featured discovery are enabled. Change those values in Settings, not on the Discovery page.
 

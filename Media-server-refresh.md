@@ -10,7 +10,7 @@ Use a base HTTP(S) URL without embedded credentials, a query string or a fragmen
 
 ## Configure and test
 
-1. Open **Settings > Media Servers**. In upcoming builds ([PR #234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234), not in 2026.11.2), expand the server's group first; its header shows **Off** or **Refresh on**. See [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
+1. Open **Settings > Media Servers**. In 2026.11.3 and later ([PR #234](https://github.com/TheBadFella/Pinchflat-NGX/pull/234), not in 2026.11.2), expand the server's group first; its header shows **Off** or **Refresh on**. See [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
 2. Enter the URL and credential for the server, plus any fields below.
 3. Enable its refresh toggle and save the Settings form.
 4. Choose **Test Connection**. The test reads **saved settings**, not unsaved edits.

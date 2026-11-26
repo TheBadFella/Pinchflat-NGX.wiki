@@ -7,7 +7,7 @@ Applies to **2026.11.0**. Optional video titles in new-media notifications have 
 1. Open **Settings > Notifications**.
 2. Enter your provider's Apprise-compatible notification URL in **Apprise Server**. Use the URL format required by that provider; this field is not necessarily an HTTP address for an Apprise daemon.
 3. Use the adjacent **Send Test** button and check the destination for the test message.
-4. Select **Save Settings**. On upcoming builds, use the [floating save card](Download-settings#upcoming-settings-save-controls).
+4. Select **Save Settings**. On 2026.11.3 and later, use the [floating save card](Download-settings#upcoming-settings-save-controls).
 
 The test sends a generic test message. It does not perform indexing or demonstrate a real new-media title notification. Treat the destination URL as a secret when it contains a webhook/token, and keep it out of screenshots and shared logs.
 
