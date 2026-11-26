@@ -22,7 +22,7 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 - **Automatic** inspects the URL the same way earlier Pinchflat-ngx releases did.
 - **Channel**, **Playlist**, and **Video** require a URL that resolves to that type. A mismatch is rejected.
-- Video sources are indexed once and Fast Indexing is disabled automatically.
+- Video sources are indexed once and Fast Indexing is disabled automatically. **Upcoming on `dev` ([PR #329](https://github.com/TheBadFella/Pinchflat-NGX/pull/329), [issue #327](https://github.com/TheBadFella/Pinchflat-NGX/issues/327)):** the **Indexing** section (index frequency, **Use Fast Indexing**, and **Indexing Cutoff Date**) is hidden on **New Source** and **Edit Source** when **Source Type** is **Video** (and for existing individual-video sources).
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
 
@@ -207,7 +207,7 @@ Changing tabs or layouts does not queue work, change source settings, or move/de
 
 **Upcoming on `dev`, not included in stable 2026.11.2.** The shared section list, search and closed groups are described in [Find settings in long forms](Download-settings#upcoming-settings-navigation). On **New Source** and **Edit Source** the sections are General, Name and description, Indexing, Downloading, Cutoff and retention, and Advanced.
 
-- **Media Profile** and **Source folder** are in General. Click **Source folder** to list folders other sources already use, type to narrow the list, or type a new folder. With the keyboard, press the Down arrow to reach the list and Enter to choose.
+- **Media Profile** and **Source folder** are in General. **Upcoming on `dev` ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324)):** **New Source** preselects your [default media profile](Download-settings#default-media-profile-upcoming) and excludes profiles pending deletion. Click **Source folder** to list folders other sources already use, type to narrow the list, or type a new folder. With the keyboard, press the Down arrow to reach the list and Enter to choose.
 - **Download Cutoff Date** and **Indexing Cutoff Date** use a calendar field that opens when you select the field. You can still type `YYYY-MM-DD`. The download cutoff stays visible, keeps its presets, and its clear button removes the cutoff. Retention and the watch window stay in the closed group beside it.
 - **What is fast indexing?** sits under the Fast Indexing toggle, and **How source folders work?** sits under Source folder.
 - **Shared cookies.txt** is one row under **Cookie Behaviour**, with **Upload cookies.txt**, **Paste contents** and **Inspect**. Cookie health checks remain in **Settings > Cookies**.
@@ -295,9 +295,9 @@ Saving settings does not move existing downloads. Future downloads use the resol
 
 ## Translated titles (upcoming)
 
-**Upcoming on `dev`, merged in [PR #270](https://github.com/TheBadFella/Pinchflat-NGX/pull/270) (commit [`ffb8a7e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ffb8a7e95994d79b3b3dad8da16c913a1dddf3f1)) for [issue #229](https://github.com/TheBadFella/Pinchflat-NGX/issues/229). Not included in stable 2026.11.2.**
+**Upcoming on `dev`, merged in [PR #270](https://github.com/TheBadFella/Pinchflat-NGX/pull/270) (commit [`ffb8a7e`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ffb8a7e95994d79b3b3dad8da16c913a1dddf3f1)) for [issue #229](https://github.com/TheBadFella/Pinchflat-NGX/issues/229), updated in [PR #330](https://github.com/TheBadFella/Pinchflat-NGX/pull/330) for [issue #323](https://github.com/TheBadFella/Pinchflat-NGX/issues/323). Not included in stable 2026.11.2.**
 
-Some channels give their videos translated titles on YouTube. To save one language's titles, open the source's **Edit** form, then **Advanced**, **Title language**, and enter a YouTube language code such as `en`, `ja`, `ko`, `pt-PT`, `zh-CN` or `es-419`. Any letter case works; the code is saved in the spelling yt-dlp needs (`zh-cn` becomes `zh-CN`). Codes YouTube doesn't offer are rejected when you save, for example `pt-br` (use `pt`) or `he` (use `iw`).
+Some channels give their videos translated titles on YouTube. To save one language's titles, open the source's **Edit** form, then **Advanced**, **Title language**, and choose a language from the searchable selector (or leave it at **Default (channel language)**). You can search by language name or YouTube code. On the source API, `title_language` still accepts any offered YouTube code in any letter case and saves it in the spelling yt-dlp needs (`zh-cn` becomes `zh-CN`); unsupported codes such as `pt-br` (use `pt`) or `he` (use `iw`) are rejected.
 
 On the next index, Pinchflat-ngx lists each of the source's tabs once in that language and stores the channel's translation next to the original title. Videos without a translation keep only the original title.
 

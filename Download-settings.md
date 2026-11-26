@@ -98,6 +98,19 @@ Home history and source media lists show local video artwork in 16:9 frames in t
 
 An item with no saved thumbnail, or a thumbnail file that cannot be loaded, shows a film-icon placeholder. Browsing does not fetch replacement artwork from YouTube. Sorting or paging should keep each image and its fallback associated with the correct video. These display changes do not start downloads or modify media files.
 
+<a id="default-media-profile-upcoming"></a>
+
+## Default media profile (upcoming)
+
+**Upcoming on `dev`, [PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331) for [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324). Not included in stable 2026.11.2.**
+
+Set one media profile as your default so new sources and intake flows preselect it automatically:
+
+- **When creating a profile:** check **Make this my default media profile** on **Media Profiles > New Media Profile**.
+- **For an existing profile:** on the **Media Profiles** list or a profile's actions menu, choose **Set as Default**. The active default profile shows a **Default** badge.
+
+Once set, the default profile is preselected in **Sources > New Source**, **Browse** (including **Paste URL**), **Import subscriptions**, **Channel Discovery**, and quick-add links when no explicit profile is specified in the URL. Profiles pending deletion are excluded from **New Source** selection; if no default is set or the default is pending deletion, Pinchflat-ngx falls back to the first available profile.
+
 ## Available controls
 
 - Upload, paste, and inspect the shared `cookies.txt` file in Settings.
@@ -110,7 +123,7 @@ An item with no saved thumbnail, or a thumbnail file that cannot be loaded, show
 - Select stable, nightly, frozen-nightly, fallback, or pinned yt-dlp update policies.
 - Maintain global extra yt-dlp options through Settings, or use [scoped config files](#custom-yt-dlp-options-for-a-profile-source-or-video) for one profile, source or video.
 - Configure source-specific cookie behavior where authentication requirements differ.
-- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Upcoming on `dev` ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming).
+- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Upcoming on `dev` ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming). **Also upcoming on `dev` ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), issue #324):** set a [default media profile](#default-media-profile-upcoming) so **New Source**, **Browse**, and subscription imports preselect it automatically.
 - Preserve structured error text and queue state for diagnostics and retry workflows.
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
