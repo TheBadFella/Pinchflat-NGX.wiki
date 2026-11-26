@@ -107,9 +107,11 @@ An item with no saved thumbnail, or a thumbnail file that cannot be loaded, show
 Set one media profile as your default so new sources and intake flows preselect it automatically:
 
 - **When creating a profile:** check **Make this my default media profile** on **Media Profiles > New Media Profile**.
-- **For an existing profile:** on the **Media Profiles** list or a profile's actions menu, choose **Set as Default**. The active default profile shows a **Default** badge.
+- **For an existing profile:** on the **Media Profiles** list or a profile's actions menu, choose **Set as Default**. On the list, the current default shows a **Default** badge and a disabled **Current default** button in place of **Set as Default**.
 
-Once set, the default profile is preselected in **Sources > New Source**, **Browse** (including **Paste URL**), **Import subscriptions**, **Channel Discovery**, and quick-add links when no explicit profile is specified in the URL. Profiles pending deletion are excluded from **New Source** selection; if no default is set or the default is pending deletion, Pinchflat-ngx falls back to the first available profile.
+Once set, the default profile is preselected in **Sources > New Source**, **Browse** (including **Paste URL**), **Sources > Import Sources**, **Channel Discovery** (which opens New Source), and quick-add links when no explicit profile is specified in the URL. You can still pick another profile before saving. Profiles pending deletion are excluded from **New Source** selection; if no default is set or the default is pending deletion, Pinchflat-ngx falls back to the first available profile.
+
+**Fixed on `dev` in [PR #338](https://github.com/TheBadFella/Pinchflat-NGX/pull/338), for [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324):** the first `dev` build with this feature left **Import Sources** blank and kept **Set as Default** on every profile, without the **Default** badge. `dev` builds from commit `c1c8768` onward fix both.
 
 ## Available controls
 
