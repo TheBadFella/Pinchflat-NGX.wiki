@@ -20,6 +20,8 @@ A suggestion is validated before it appears in the list. Accept opens the normal
 
 Only one discovery scan can be queued or running at a time.
 
+**Upcoming on `dev` in [PR #352](https://github.com/TheBadFella/Pinchflat-NGX/pull/352):** Suggestions are displayed from highest to lowest score. Suggestions with the same score keep their relative order across refreshes when the same channels are shown. When more channels are available than the page can show, a refresh can select different channels.
+
 ## Scheduled scans
 
 Scheduled discovery is off by default.
