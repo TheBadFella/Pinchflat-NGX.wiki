@@ -110,6 +110,8 @@ In addition to manual file editing on disk, custom yt-dlp options can be managed
 
 Home history and source media lists show local video artwork in 16:9 frames in their card and table layouts. To save artwork for future downloads, enable **Download Thumbnail** on the media profile. Existing items display their saved thumbnail when one is available; changing the profile setting does not backfill missing images just by opening the library.
 
+**Upcoming on `dev` in [PR #358](https://github.com/TheBadFella/Pinchflat-NGX/pull/358) for [issue #356](https://github.com/TheBadFella/Pinchflat-NGX/issues/356):** downloaded videos also show artwork when **Download Thumbnail** is off, for example with only **Embed Thumbnail** on. Every completed download keeps an internal copy of its thumbnail with the video's metadata under `/config`, and the library uses that copy when no thumbnail file is saved beside the video. Existing downloads show it without being downloaded again when that copy was saved; if the thumbnail fetch failed at download time, the placeholder remains. Nothing is read from or written to the video file or its folder. Videos that have not been downloaded still show the placeholder. On 2026.11.3, enable **Download Thumbnail** to see library artwork.
+
 An item with no saved thumbnail, or a thumbnail file that cannot be loaded, shows a film-icon placeholder. Browsing does not fetch replacement artwork from YouTube. Sorting or paging should keep each image and its fallback associated with the correct video. These display changes do not start downloads or modify media files.
 
 <a id="default-media-profile-upcoming"></a>
