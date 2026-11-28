@@ -15,3 +15,17 @@ See [retention and protection](Retention-and-protection) for the independent cut
 Preview tokens expire after 15 minutes. Applying an import rescans the source and folder; changes invalidate the preview. Database changes are transactional, so an error does not leave a partial batch. Media and metadata must remain mounted and unchanged during import. The scan skips symlinks, is limited to 5,000 files, and accepts metadata up to 5 MB per sidecar. Choose smaller subfolders for larger libraries.
 
 Database migration from an original Pinchflat installation remains separate. Use that route when you already have its database, rather than importing the same files as a new library.
+
+<a id="relink-moved-files-upcoming"></a>
+
+## Relink moved files
+
+**Upcoming, [PR #370](https://github.com/TheBadFella/Pinchflat-NGX/pull/370) for [issue #359](https://github.com/TheBadFella/Pinchflat-NGX/issues/359). Not included in stable 2026.11.3.**
+
+If you moved or renamed already-downloaded files outside Pinchflat-ngx, open the source's **Actions > Relink Moved Files** page (`GET /sources/:id/relink`). Opening the page scans the media directory once (up to 500,000 files) for that source's downloaded items whose recorded file is missing, matching in this order:
+
+1. Video ID in the filename
+2. Video ID in an `.info.json` sidecar beside the file
+3. A unique exact title match
+
+Paths already recorded for other items are excluded. Items with multiple candidates or no match are listed separately and left unchanged. Submitting **Update Selected Paths** rescans and updates only the database paths (`media_filepath`, `thumbnail_filepath`, `nfo_filepath`, and `subtitle_filepaths`); **files are never moved, renamed, or deleted**, and nothing is downloaded again.
