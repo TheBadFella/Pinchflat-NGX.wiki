@@ -88,6 +88,19 @@ Allow enough space for the old and new copies at the same time. A failed or inte
 
 See [Environment variables](Environment-Variables#optional-download-helpers) for staging configuration and [retention](Retention-and-protection) for quality-upgrade eligibility. Staging does not replace a backup or prevent later automatic cleanup.
 
+<a id="upgrade-resolution-upcoming"></a>
+
+### Upgrade Resolution vs. Redownload Existing
+
+**Upcoming, [PR #368](https://github.com/TheBadFella/Pinchflat-NGX/pull/368) for [issue #348](https://github.com/TheBadFella/Pinchflat-NGX/issues/348). Not included in stable 2026.11.3.**
+
+Each new download records its downloaded resolution and codecs (**Downloaded as**) and the highest resolution and video codecs YouTube offered at download time (**YouTube offered**) on the media item page.
+
+When you raise a media profile's preferred resolution or when YouTube finishes processing higher resolutions after a video was downloaded:
+
+- **Upgrade Resolution** (in a source's **Actions** menu and bulk source actions): Checks only downloaded items below the profile's preferred height, rechecks current yt-dlp formats, and re-downloads an item only when YouTube now offers a higher resolution within the profile's target. For example, on 28 November 2026, if a video downloaded at `1080p` under a `4K (2160p)` profile and YouTube now offers `1440p`, **Upgrade Resolution** queues a quality upgrade for that video while skipping videos already at the best offered resolution. Older downloads without recorded format fields use their stored `.info.json` if present. Codec preference order is not part of the upgrade decision yet.
+- **Redownload Existing**: Re-downloads every downloaded item for the source regardless of whether a higher resolution is available.
+
 ## Report an unresolved failure
 
 Include the application/image version, yt-dlp version, the action you took, queue state and relevant technical error. Remove credentials, cookies, tokens and private paths. See [Diagnostics](Diagnostics#before-reporting-a-problem).
