@@ -26,6 +26,8 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [PR #363](https://github.com/TheBadFella/Pinchflat-NGX/pull/363):** Channels whose playlists you already have as sources are not suggested.
 
+**Upcoming, [PR #364](https://github.com/TheBadFella/Pinchflat-NGX/pull/364):** Featured scans include the owner channels of playlist sources, check each channel once, and pick sources in random order so repeated scans of larger libraries reach different channels.
+
 ## Scheduled scans
 
 Scheduled discovery is off by default.
