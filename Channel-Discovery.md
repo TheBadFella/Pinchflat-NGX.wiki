@@ -24,6 +24,8 @@ Only one discovery scan can be queued or running at a time.
 
 **Available in 2026.11.3, [PR #355](https://github.com/TheBadFella/Pinchflat-NGX/pull/355):** Accept no longer removes the suggestion by itself. If you close New Source without saving, the channel stays in **Suggestions**. It leaves the list once a channel source for it is saved. On upgrade, suggestions that were accepted but never saved as a source return to the list. On 2026.11.2 and earlier, closing the form after Accept hides that channel from later scans.
 
+**Upcoming, [PR #363](https://github.com/TheBadFella/Pinchflat-NGX/pull/363):** Channels whose playlists you already have as sources are not suggested.
+
 ## Scheduled scans
 
 Scheduled discovery is off by default.
