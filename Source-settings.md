@@ -179,6 +179,24 @@ With it on, Pinchflat-ngx compares each video's uploader with the channel that o
 - **Details view:** for playlists, the source overview (`?tab=source`) shows **Owner channel** (or `Unknown`) and **Only owner uploads**.
 - **API:** source responses include the read-only `owner_channel_id` and the `only_owner_uploads` setting. See [API access](API-access#find-which-channels-your-playlist-sources-cover-upcoming).
 
+<a id="playlist-subfolders-and-playlist-files-upcoming"></a>
+
+## Playlist subfolders and playlist files
+
+**Upcoming, [PR #365](https://github.com/TheBadFella/Pinchflat-NGX/pull/365) for [issue #337](https://github.com/TheBadFella/Pinchflat-NGX/issues/337). Not included in stable 2026.11.3.**
+
+Channel sources have two independent, off-by-default toggles under **Sources > Edit > Downloading Options**:
+
+- **Sort new downloads into playlist subfolders:** Before each slow index, Pinchflat-ngx reads up to 100 playlists from the channel's `/playlists` tab and records which videos belong to which playlists. New downloads go into a subfolder named after the first matching playlist in the channel's playlist order, placed directly above the filename. Videos not in any playlist keep their usual path. Existing downloads are not moved, though running [Reconciliation](Reconciliation) will move older files into playlist subfolders because it uses the same path builder.
+- **Write playlist files:** Writes one `<playlist title>.m3u` file per playlist in the deepest folder that contains all of the source's downloads, listing downloaded existing files in playlist order with relative paths and `#EXTINF`. A video in several playlists appears in each `.m3u` file. Two playlists with the same title get ` (<playlist id>)` appended to their filename.
+
+### Important details
+
+- **Marker line:** Each generated `.m3u` file includes `#PINCHFLAT-NGX-SOURCE:<id>`. Pinchflat-ngx only replaces or removes `.m3u` files carrying that source's marker, leaving hand-made playlists and other sources' files untouched.
+- **Update timing:** Playlist files are updated after each channel index (which also removes stale files or all of the source's `.m3u` files when the toggle is off) and after each completed download. Deletions, relinks, and reconciliation moves are picked up on the next index or download, not immediately.
+- **Limits and failure handling:** Channels with more than 100 playlists only index the first 100. If any playlist fetch fails during indexing, previous playlist memberships are kept and indexing continues.
+- **Media servers and players:** Standard `.m3u` files work in players such as VLC, mpv, and Kodi. In testing with Jellyfin (`jellyfin/jellyfin:latest`) using TV Shows and Movies libraries, Jellyfin did not surface `.m3u` files as Playlists. Plex was not tested.
+
 ## YouTube player client
 
 **YouTube Player Client** on the source form overrides yt-dlp's player-client selection for that source. **Default** sends no override.
