@@ -197,6 +197,19 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 - **Limits and failure handling:** Channels with more than 100 playlists only index the first 100. If any playlist fetch fails during indexing, previous playlist memberships are kept and indexing continues.
 - **Media servers and players:** Standard `.m3u` files work in players such as VLC, mpv, and Kodi. In testing with Jellyfin (`jellyfin/jellyfin:latest`) using TV Shows and Movies libraries, Jellyfin did not surface `.m3u` files as Playlists. Plex was not tested.
 
+<a id="when-youtube-removes-a-source-upcoming"></a>
+
+## When YouTube removes a source
+
+**Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362). Not included in stable 2026.11.3.**
+
+When yt-dlp reports that a channel, playlist, or video has been removed (for example, a non-existent channel or playlist, a terminated or closed account, or a video removed by the uploader or for a policy violation), Pinchflat-ngx stops automatic indexing for that source instead of retrying indefinitely:
+
+- **Source disabled:** The source is turned off, pending indexing tasks are removed, and existing downloaded files and media records are kept.
+- **Status and notice:** The source shows a **Removed on YouTube** status pill and a notice with when it was detected, YouTube's message, and **Check Again**, **Edit URL**, and **Delete Source** actions.
+- **Temporary errors unchanged:** Rate limits, private videos, geo-blocks, and sign-in prompts keep the normal retry behavior.
+- **Recovery:** Use **Check Again** (or turn the source back on in **Edit Source**) to re-enable it and run a forced index; if YouTube still reports it removed, it is marked removed again. Use **Edit URL** if the channel moved, or **Delete Source** to remove it.
+
 ## YouTube player client
 
 **YouTube Player Client** on the source form overrides yt-dlp's player-client selection for that source. **Default** sends no override.

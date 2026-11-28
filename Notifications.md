@@ -25,6 +25,10 @@ Use **Send Test** and check Discord itself after saving a destination. Successfu
 
 Confirmed duration/visibility transitions queue an Apprise notification with the video title, observed change and local media-page link. Configure **External Base URL** for reachable links. A watch must be enabled before a new download completes; existing downloads are not enrolled retroactively. Inconclusive observations do not prove deletion. Failed deliveries retry independently of downloads. A crash after provider acceptance but before acknowledgement can duplicate a message. See [Watch downloaded videos](Watch-downloaded-videos#understand-checks-and-notifications) for timing, detection limits and protection.
 
+<a id="removed-source-alerts-upcoming"></a>
+
+**Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362):** When YouTube removes a channel, playlist, or video source, Pinchflat-ngx sends an Apprise `warning` notification with the source name and YouTube's removal message, then turns the source off. See [When YouTube removes a source](Source-settings#when-youtube-removes-a-source-upcoming).
+
 ## Include video titles
 
 1. Enable **Include video titles** under Notification Settings.
