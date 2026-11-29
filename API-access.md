@@ -34,6 +34,16 @@ curl prompts for the password rather than putting it in the example command. Use
 
 During legacy or PostgreSQL migration review, management API writes are held with `423` until the required review is completed. Authentication still applies to reads. See [SQLite-to-PostgreSQL migration](SQLite-to-PostgreSQL-migration) or [Migrating from Pinchflat](Migrating-from-Pinchflat).
 
+## List or create sources
+
+**Upcoming, [PR #377](https://github.com/TheBadFella/Pinchflat-NGX/pull/377).**
+
+Use `GET /api/sources` to list sources. The JSON response contains a `data` array.
+
+Use `POST /api/sources` with `Content-Type: application/json`. Put the source settings inside a `source` object, for example `{"source":{"original_url":"https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID","media_profile_id":1}}`. Replace the example profile ID with a profile from `GET /api/media_profiles`. Use the management credentials described above when authentication is configured. A successful request returns `201` and the created source. Validation errors return `422`.
+
+On 2026.11.3, use `GET /sources` with `Accept: application/json` to list sources. Create sources from **Sources > New Source** on that version.
+
 ## Check outcomes, not only request submission
 
 Queue actions distinguish accepted work, duplicates and failures. A successful enqueue is not a completed download; batch operations can report partial failure with `503`. Read the returned outcomes and inspect [Diagnostics](Diagnostics) before retrying a whole batch. Use [download recovery](Download-recovery) for failed media.

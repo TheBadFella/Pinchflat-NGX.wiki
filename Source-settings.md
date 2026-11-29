@@ -22,6 +22,7 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 - **Automatic** inspects the URL the same way earlier Pinchflat-ngx releases did.
 - **Channel**, **Playlist**, and **Video** require a URL that resolves to that type. A mismatch is rejected.
+- **Upcoming, [PR #377](https://github.com/TheBadFella/Pinchflat-NGX/pull/377):** If you paste a video link that includes a playlist, **Automatic** and **Playlist** follow the playlist. Choose **Video** to save only the video. For 2026.11.3, copy the playlist's own `youtube.com/playlist?list=…` URL.
 - Video sources are indexed once and Fast Indexing is disabled automatically. **Available in 2026.11.3 ([PR #329](https://github.com/TheBadFella/Pinchflat-NGX/pull/329), [issue #327](https://github.com/TheBadFella/Pinchflat-NGX/issues/327)):** the **Indexing** section (index frequency, **Use Fast Indexing**, and **Indexing Cutoff Date**) is hidden on **New Source** and **Edit Source** when **Source Type** is **Video** (and for existing individual-video sources). **Also upcoming on `dev` ([PR #338](https://github.com/TheBadFella/Pinchflat-NGX/pull/338)):** **Download Cutoff**, **Minimum/Maximum Duration** and **Title filter** are hidden there too. A single video is downloaded whatever its publication date, length or title, so saving a Video source clears any of these values entered while it was set to Channel or Playlist. Upgrading also clears values already saved on Video sources, and the source page no longer lists them. Saving a source that had one of these values queues the video it was blocking. After the upgrade clears a saved value, use the source's **Download Pending** action to download that video.
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
@@ -209,6 +210,8 @@ When yt-dlp reports that a channel, playlist, or video has been removed (for exa
 - **Status and notice:** The source shows a **Removed on YouTube** status pill and a notice with when it was detected, YouTube's message, and **Check Again**, **Edit URL**, and **Delete Source** actions.
 - **Temporary errors unchanged:** Rate limits, private videos, geo-blocks, and sign-in prompts keep the normal retry behavior.
 - **Recovery:** Use **Check Again** (or turn the source back on in **Edit Source**) to re-enable it and run a forced index; if YouTube still reports it removed, it is marked removed again. Use **Edit URL** if the channel moved, or **Delete Source** to remove it.
+
+If an individual video already has an empty or failed index after YouTube removed it, run **Force Index** from the source actions after upgrading to a build that includes [PR #378](https://github.com/TheBadFella/Pinchflat-NGX/pull/378). The source is turned off when YouTube confirms that the video was removed.
 
 ## YouTube player client
 

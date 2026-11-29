@@ -28,6 +28,8 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [PR #364](https://github.com/TheBadFella/Pinchflat-NGX/pull/364):** Featured scans include the owner channels of playlist sources, check each channel once, and pick sources in random order so repeated scans of larger libraries reach different channels.
 
+**Upcoming, [PR #378](https://github.com/TheBadFella/Pinchflat-NGX/pull/378):** A scan skips recently validated channels before choosing which candidates to validate. If a scan continues to find zero suggestions, look for `discovery_scan_completed` in the application logs. It shows how many candidates were found, checked, and added, along with counts for validation failures.
+
 ## Scheduled scans
 
 Scheduled discovery is off by default.
