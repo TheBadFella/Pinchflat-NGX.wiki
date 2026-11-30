@@ -30,6 +30,14 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [PR #378](https://github.com/TheBadFella/Pinchflat-NGX/pull/378):** A scan skips recently validated channels before choosing which candidates to validate. If a scan continues to find zero suggestions, look for `discovery_scan_completed` in the application logs. It shows how many candidates were found, checked, and added, along with counts for validation failures.
 
+<a id="load-more-and-block-upcoming"></a>
+
+### Load more and block channels
+
+**Upcoming, [discovery and indexing changes](https://github.com/TheBadFella/Pinchflat-NGX/pull/382).**
+
+Discovery shows up to 12 suggestions on the first page, ordered by score. Click **Load more** to show the next saved suggestions. If all saved suggestions are visible, **Load more** queues a scan. Blocking a channel frees its slot for a saved suggestion or queues one scan if there is no replacement. **Blocked channels** is only a Discovery list. Click **Unblock** to let a channel appear again.
+
 ## Scheduled scans
 
 Scheduled discovery is off by default.

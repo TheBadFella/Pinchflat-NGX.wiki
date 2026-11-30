@@ -44,6 +44,8 @@ Use `POST /api/sources` with `Content-Type: application/json`. Put the source se
 
 On 2026.11.3, use `GET /sources` with `Accept: application/json` to list sources. Create sources from **Sources > New Source** on that version.
 
+**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).** Source create and update requests accept `description_filter_regex` and `excluded_playlist_ids`. The description regex accepts a match in either configured text filter when combined with `title_filter_regex`. Pass playlist IDs as an array of strings on a channel source. Send an empty array to clear the exclusions.
+
 ## Check outcomes, not only request submission
 
 Queue actions distinguish accepted work, duplicates and failures. A successful enqueue is not a completed download; batch operations can report partial failure with `503`. Read the returned outcomes and inspect [Diagnostics](Diagnostics) before retrying a whole batch. Use [download recovery](Download-recovery) for failed media.

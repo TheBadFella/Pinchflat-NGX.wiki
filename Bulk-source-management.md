@@ -30,6 +30,8 @@ The toolbar disables bulk actions until you select something. See [the Sources a
 
 The `⋮` **More actions** menu queues the same jobs as a source's page for every selected source: **Download Pending**, **Redownload Existing**, **Force Index**, **Refresh Metadata** and **Sync Files on Disk**, plus controls to enable or disable automatic downloads. Use **Index Frequency** to change the indexing schedule for the selection. Download Pending and Redownload Existing skip sources with Download Media off, and the result message says how many were skipped. **Reconcile Files** works on one selected source at a time.
 
+**Upcoming:** The [Index Frequency menu](Source-settings#full-index-frequency-upcoming) can change the full index interval while Fast Indexing is on. [Upgrade Video Quality](Download-recovery#upgrade-video-quality-upcoming) checks for a closer match to the profile's resolution and codec settings before replacing downloaded videos.
+
 ### Download cutoff
 
 1. Choose **Download Cutoff**, then select **Fixed date**, **Rolling window (last N days)** or **No cutoff**. Pick a date or enter the number of days for a rolling window.

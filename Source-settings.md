@@ -200,6 +200,24 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 
 <a id="when-youtube-removes-a-source-upcoming"></a>
 
+<a id="exclude-channel-playlists-upcoming"></a>
+
+### Exclude channel playlists
+
+**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
+
+On a channel source, open **Downloading Options > Exclude channel playlists**. Click **Load channel playlists**, select any playlists you want to skip (up to 100), and save. A full index records their membership and videos in any selected playlist stay indexed without downloading automatically. Existing files stay in place. Fast indexing can download new videos before their creator adds them to a playlist.
+
+Saving a changed selection on an enabled source queues a full index. Automatic downloads wait for that selection to finish indexing. If the playlist lookup fails after a selection has already been indexed, Pinchflat-ngx keeps the last successful membership list. Check the source's indexing task and retry a full index if a new selection is still waiting.
+
+<a id="description-filter-upcoming"></a>
+
+### Filter video descriptions
+
+**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
+
+Under **Advanced Options**, enter a **Description Filter Regex** to match text in video descriptions. If you also configure a title filter, a match in either field qualifies. For example, `(?i)#cycling` matches that hashtag in the description even if the title never mentions cycling. Other source and profile rules still apply.
+
 ## When YouTube removes a source
 
 **Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362). Not included in stable 2026.11.3.**
@@ -305,6 +323,16 @@ A source keeps its own copy of the regex, so updating or deleting a stored filte
 #### Live updates
 
 The Sources list and the media lists on a source page refresh less often during downloads. Counts on the Sources list can be up to 3 seconds behind, and a source page's lists up to 1 second behind. Download progress bars still update as before. Reload the page if you need the current numbers immediately.
+
+<a id="full-index-frequency-upcoming"></a>
+
+### Set the full index interval
+
+**Upcoming, [discovery and indexing changes](https://github.com/TheBadFella/Pinchflat-NGX/pull/382).**
+
+On a channel or playlist, **Indexing > Full Index Frequency** sets how often Pinchflat-ngx indexes the collection. With **Use Fast Indexing** on, checks for new uploads continue every ten minutes. The full index uses the selected interval instead of a fixed 30 days. Existing sources retain their saved interval until you change it. Choose **Only once when first created** to run the full index once while keeping Fast Indexing on.
+
+In **Sources > Channels & Playlists**, use the row's frequency chip for one source. To change several, select them and open **Index Frequency**. The same menu can enable or disable Fast Indexing for the selection when Fast Indexing is available.
 
 ## Change several sources
 

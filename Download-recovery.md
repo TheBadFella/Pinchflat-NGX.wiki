@@ -101,6 +101,16 @@ When you raise a media profile's preferred resolution or when YouTube finishes p
 - **Upgrade Resolution** (in a source's **Actions** menu and bulk source actions): Checks only downloaded items below the profile's preferred height, rechecks current yt-dlp formats, and re-downloads an item only when YouTube now offers a higher resolution within the profile's target. For example, on 28 November 2026, if a video downloaded at `1080p` under a `4K (2160p)` profile and YouTube now offers `1440p`, **Upgrade Resolution** queues a quality upgrade for that video while skipping videos already at the best offered resolution. Older downloads without recorded format fields use their stored `.info.json` if present. Codec preference order is not part of the upgrade decision yet.
 - **Redownload Existing**: Re-downloads every downloaded item for the source regardless of whether a higher resolution is available.
 
+<a id="upgrade-video-quality-upcoming"></a>
+
+### Upgrade Video Quality
+
+**Upcoming, [codec-aware quality upgrades](https://github.com/TheBadFella/Pinchflat-NGX/pull/380).**
+
+**Upgrade Video Quality** replaces **Upgrade Resolution** in the source's **Actions** menu and in bulk source actions. It asks yt-dlp what it would download with the source's options. It queues a replacement when the selected resolution is higher and within the profile's target. At the same resolution, it can queue a replacement when a selected codec ranks higher and neither configured video nor audio codec preference gets worse. Audio-only profiles are skipped.
+
+For example, if your video codec order is VP9, AVC, AV1 and a downloaded AV1 video has AVC available at the same resolution, a quality check can pick AVC even when VP9 is unavailable. **Downloaded as** and **YouTube offered** appear on the source's **Videos** tab and the individual video page.
+
 ## Report an unresolved failure
 
 Include the application/image version, yt-dlp version, the action you took, queue state and relevant technical error. Remove credentials, cookies, tokens and private paths. See [Diagnostics](Diagnostics#before-reporting-a-problem).
