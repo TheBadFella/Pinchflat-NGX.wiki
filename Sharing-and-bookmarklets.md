@@ -31,7 +31,7 @@ When name or source type are omitted, Pinchflat-ngx can fill them from the URL o
 
 ## YouTube quick add userscript (optional)
 
-Available on the `dev` branch ahead of the next stable release ([#241](https://github.com/TheBadFella/Pinchflat-NGX/pull/241), [#262](https://github.com/TheBadFella/Pinchflat-NGX/pull/262)). Your instance hosts the script. Install it in your browser to add the YouTube controls. Use it when you want the full **New Source** form from YouTube instead of the Browse bookmarklet above.
+Your instance hosts the script. Install it in your browser to open the full **New Source** form from YouTube.
 
 Adapted by TheBadFella; contributed originally by [@Asinin3](https://github.com/Asinin3) in [discussion #227](https://github.com/TheBadFella/Pinchflat-NGX/discussions/227).
 
@@ -48,6 +48,12 @@ Open the userscript manager's menu on YouTube to change **Skip upcoming streams 
 
 - **Mark sources already in Pinchflat** (on by default): buttons for a channel, playlist or video you already have as a source show a green check and the label *Already in Pinchflat*. The script reads your source list from your instance with the browser's Pinchflat sign-in and keeps it for five minutes. The first time, your userscript manager asks you to allow requests to your Pinchflat host; allow it, or the marks never appear.
 - **Close Pinchflat tab after saving a source** (off by default): after you save the **New Source** form, the tab closes and you return to YouTube. It only closes tabs the script opened, and only after the new source's page loads. If saving fails, or your sign-in has expired, the tab stays open with the form or the sign-in page.
+
+<a id="youtube-quick-add-source-status-upcoming"></a>
+
+**Upcoming in userscript 1.5.0 ([#390](https://github.com/TheBadFella/Pinchflat-NGX/pull/390)).** With **Mark sources already in Pinchflat** enabled, click a green check to open the existing source. On channel pages, the green check stays visible on video and playlist thumbnails you’ve already added as sources.
+
+A purple check next to a channel name means you’ve added a playlist or video from that channel. Click it to add the whole channel. On a video’s watch page, open the Pinchflat button and choose **Channel** to view an existing channel source. Use **Video** to open **New Source** when you want to add that video on its own.
 
 Reinstall the script from **Settings → API & Access** after upgrading if your userscript manager does not update it automatically.
 
