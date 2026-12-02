@@ -30,6 +30,8 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [PR #378](https://github.com/TheBadFella/Pinchflat-NGX/pull/378):** A scan skips recently validated channels before choosing which candidates to validate. If a scan continues to find zero suggestions, look for `discovery_scan_completed` in the application logs. It shows how many candidates were found, checked, and added, along with counts for validation failures.
 
+**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Scans can check a different set of channels each time when more candidates are available than one scan can validate. The completion notice counts suggestions from the scan that are still eligible to appear.
+
 <a id="load-more-and-block-upcoming"></a>
 
 ### Load more and block channels

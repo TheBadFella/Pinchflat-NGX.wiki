@@ -196,6 +196,8 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 - **Marker line:** Each generated `.m3u` file includes `#PINCHFLAT-NGX-SOURCE:<id>`. Pinchflat-ngx only replaces or removes `.m3u` files carrying that source's marker, leaving hand-made playlists and other sources' files untouched.
 - **Update timing:** Playlist files are updated after each channel index (which also removes stale files or all of the source's `.m3u` files when the toggle is off) and after each completed download. Deletions, relinks, and reconciliation moves are picked up on the next index or download, not immediately.
 - **Limits and failure handling:** Channels with more than 100 playlists only index the first 100. If any playlist fetch fails during indexing, previous playlist memberships are kept and indexing continues.
+**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** If the fixed output folder from the source template contains all of its downloads, Pinchflat-ngx uses it for the playlist files, even when only one video has been downloaded. A per-video folder in the template will not make the playlist start out inside that video folder. If the downloads are elsewhere, Pinchflat-ngx uses their deepest common folder.
+
 - **Media servers and players:** Standard `.m3u` files work in players such as VLC, mpv, and Kodi. In testing with Jellyfin (`jellyfin/jellyfin:latest`) using TV Shows and Movies libraries, Jellyfin did not surface `.m3u` files as Playlists. Plex was not tested.
 
 <a id="when-youtube-removes-a-source-upcoming"></a>
@@ -217,6 +219,8 @@ Saving a changed selection on an enabled source queues a full index. Automatic d
 **Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
 
 Under **Advanced Options**, enter a **Description Filter Regex** to match text in video descriptions. If you also configure a title filter, a match in either field qualifies. For example, `(?i)#cycling` matches that hashtag in the description even if the title never mentions cycling. Other source and profile rules still apply.
+
+**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Description filters read the whole description. A dot can match a line break with the default regex settings.
 
 ## When YouTube removes a source
 
@@ -334,6 +338,8 @@ The Sources list and the media lists on a source page refresh less often during 
 On a channel or playlist, **Indexing > Full Index Frequency** sets how often Pinchflat-ngx indexes the collection. With **Use Fast Indexing** on, checks for new uploads continue every ten minutes. The full index uses the selected interval instead of a fixed 30 days. Existing sources retain their saved interval until you change it. Choose **Only once when first created** to run the full index once while keeping Fast Indexing on.
 
 In **Sources > Channels & Playlists**, use the row's frequency chip for one source. To change several, select them and open **Index Frequency**. The same menu can enable or disable Fast Indexing for the selection when Fast Indexing is available.
+
+**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** When Fast Indexing is available, the row menu also has **Turn on Fast Indexing** or **Turn off Fast Indexing**. The saved full index interval stays the same.
 
 ## Change several sources
 
