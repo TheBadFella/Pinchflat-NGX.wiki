@@ -18,9 +18,9 @@ Library status depends on existing copies and the selected profile. An existing,
 
 **Available in 2026.11.1 ([PR #194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)):** **Paste URL** sits beside **Search** in the search card. On **2026.11.0**, it is in the header above that card. Opening and closing the dialog preserves the typed query and selected profile. Closing an untouched dialog leaves an ongoing search running. Escape, the close button and a backdrop click return focus to **Paste URL**.
 
-On a development build ([PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236), commit [`8d99f67`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8d99f6742bf91b644cd2b0dcf3012b3931890084)), **Sources** has **Download video** beside **New Source**. On a narrow screen the label is **Download**. It opens Browse with this same dialog empty (`/browse?paste=1`). Nothing is downloaded until you resolve a URL and choose the download action, and closing the dialog leaves you on Browse.
+On **2026.11.3**, **Quick Download** on **Sources** opens Browse with this same dialog empty (`/browse?paste=1`). Nothing is downloaded until you resolve a URL and confirm the download, and closing the dialog leaves you on Browse. The upcoming change below keeps the dialog on Sources.
 
-1. Choose **Paste URL** on Browse, or **Download video** on Sources.
+1. Choose **Paste URL** on Browse, or **Quick Download** on Sources.
 2. Select the media profile and paste a YouTube video, Short or live-stream link.
 3. Choose **Resolve** and review the returned video and library status.
 4. Choose the download action to submit it. Closing the dialog before submission leaves the library unchanged.
@@ -28,6 +28,26 @@ On a development build ([PR #236](https://github.com/TheBadFella/Pinchflat-NGX/p
 Resolve checks the URL and fetches metadata; it does not start the download. A `/browse?url=...` link, including the bookmarklet, opens this review flow. A new single-video source may be created when the confirmed download needs one. Single-video sources are indexed once, with Fast Indexing disabled.
 
 The Paste URL dialog accepts individual videos. It does not search playlists or subscribe to a pasted channel. A video URL containing playlist parameters is handled as that individual video. Use **Sources > New Source** for a channel or playlist URL, review its profile, cutoffs and download settings, then save. See [source settings](Source-settings#source-type).
+
+## Upcoming: Other Websites (experimental)
+
+**Upcoming on `dev` in [PR #393](https://github.com/TheBadFella/Pinchflat-NGX/pull/393), commit [`f35cd98`](https://github.com/TheBadFella/Pinchflat-NGX/commit/f35cd98664a6dda10869c326c0073f6625fbc328), not in stable 2026.11.3.** It is the first step toward [issue #300](https://github.com/TheBadFella/Pinchflat-NGX/issues/300).
+
+**Quick Download** on **Sources** opens the YouTube Paste URL dialog on the Sources screen. Closing it returns focus to **Quick Download** and leaves you on Sources. **Browse YouTube > Paste URL** remains available.
+
+For a video hosted elsewhere:
+
+1. Open **Other Websites** in the sidebar and paste an individual video URL.
+2. Choose **Fetch details**. This retrieves a preview; it does not download media or create a source. Review the detected site, title, creator, duration and publication date when provided.
+3. Choose a **Media profile**. The configured default is preselected when available. The profile controls quality, output paths and retention.
+4. If the site requires a login, upload the appropriate cookies in **Settings**, enable **Use uploaded cookies**, and fetch the details again. This uses the shared cookies file for both inspection and downloading; separate per-site cookies and netrc configuration are not available on this page.
+5. Choose **Download video**, then **Open video source** to check indexing, downloads and any errors. The source also appears under **Sources > Individual videos**. Acceptance into the queue does not mean the download has finished.
+
+The page creates a one-off source with recurring and Fast Indexing disabled. It uses the existing download workers and the selected profile's naming and storage settings. YouTube player-client and SponsorBlock options are omitted, and short portrait videos from other sites are not treated as YouTube Shorts. An already-added video links to its existing source under the selected profile instead of creating another copy; use that source's controls to retry a failed job. To download another video, paste its URL on Other Websites; the URL on an existing experimental source cannot be changed.
+
+Changing the URL or cookie selection clears the old preview. Videos without a usable publication date can be previewed but cannot be downloaded yet. Accounts, channels and playlists are not supported by this experimental page; pasting one shows an error and nothing is added. The presence of an extractor in [yt-dlp's list](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) does not guarantee that the site currently works.
+
+Share results in [issue #300](https://github.com/TheBadFella/Pinchflat-NGX/issues/300), including the site, app version, a public example URL, the failed step and redacted error text. Remove cookies, credentials and private URLs. PeerTube has a live extractor/download check; Nebula and Floatplane still need authenticated testing. This is not a claim that all three sites are verified in the application.
 
 ## Find individually added videos
 
