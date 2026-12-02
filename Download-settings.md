@@ -20,7 +20,8 @@ The source form, the media profile form and **Settings** share the same navigati
 
 - A section list sits beside the form on wide screens and as a row of section buttons above it on phones. The section you are reading uses the same selected tint as the main menu. Each section is its own card, and the list shows section names only.
 - **Find a setting** filters the page to matching settings. Every word you type must match. A section's name, such as "storage" or "extractor", shows all of its settings. A match inside a closed group opens that group.
-- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card from 2026.11.3](#upcoming-settings-save-controls).
+- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card from 2026.11.3](#upcoming-settings-save-controls). **Upcoming on `dev` in [PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61), not in stable 2026.11.3:** on wide screens, **Save source**, **Save media profile** and **Save changes** sit under the section list instead, with a count of unsaved changes such as "1 unsaved change". The count compares each field with how it was when you started editing, so undoing an edit lowers it again. On phones and tablets the bottom bar (or the Settings card) stays and shows the same count.
+- **Upcoming on `dev` in [PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61):** confirmations such as "Source updated successfully." appear as a small toast in the lower-right corner instead of a banner at the top of the page. It fades after 5 seconds (errors after 10), pauses while you point at it, and has a close button.
 - On/off settings show the label and help text beside the switch; selecting the label also flips the switch.
 - A field id after `#` in the address opens the page on that field, for example `/settings#settings-form_plex_url` or `/sources/12/edit#source_retention_period_days`. The field is focused and a bar appears beside it for about two seconds.
 
@@ -45,7 +46,7 @@ Minimum/maximum duration, audio track language, media container and the codec pr
 
 **Available in 2026.11.3, [PR #345](https://github.com/TheBadFella/Pinchflat-NGX/pull/345).** In stable 2026.11.2, use **Save Settings** at the bottom of the page.
 
-Change a setting to show the **Unsaved changes** card in the lower-right corner, then select **Save changes**. If you restore the saved values before submitting, the card disappears. A successful save shows a brief **Settings saved** toast. If a field has an error, correct it and select **Save changes** again.
+Change a setting to show the **Unsaved changes** card in the lower-right corner, then select **Save changes**. **Upcoming on `dev` ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** on wide screens **Save changes** is always under the section list, with the unsaved count below it, and the card appears only on phones and tablets. If you restore the saved values before submitting, the card disappears. A successful save shows a brief **Settings saved** toast. If a field has an error, correct it and select **Save changes** again.
 
 ## Custom yt-dlp options for a profile, source or video
 

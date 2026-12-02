@@ -66,7 +66,7 @@ With a media profile that writes NFO files, the source's `tvshow.nfo` now uses t
 
 ## Custom posters
 
-On **Edit Source**, under **Custom Source Poster**:
+On **Edit Source**, under **Custom Source Poster**. **Upcoming on `dev` ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** this is its own **Poster** section after **Name and description**, with an entry in the section list, instead of a card below the form. Uploading, setting or removing a poster still saves right away and is separate from **Save source**.
 
 - Upload a JPEG, PNG, or WebP file (decoded image, up to 10 MB), or
 - Provide a public HTTP(S) URL. Redirects and private addresses are blocked.
