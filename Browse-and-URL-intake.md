@@ -47,7 +47,7 @@ The page creates a one-off source with recurring and Fast Indexing disabled. It 
 
 Changing the URL or cookie selection clears the old preview. Videos without a usable publication date can be previewed but cannot be downloaded yet. Accounts, channels and playlists are not supported by this experimental page; pasting one shows an error and nothing is added. The presence of an extractor in [yt-dlp's list](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) does not guarantee that the site currently works.
 
-Share results in [issue #300](https://github.com/TheBadFella/Pinchflat-NGX/issues/300), including the site, app version, a public example URL, the failed step and redacted error text. Remove cookies, credentials and private URLs. PeerTube has a live extractor/download check; Nebula and Floatplane still need authenticated testing. This is not a claim that all three sites are verified in the application.
+On `dev` builds that include [PR #396](https://github.com/TheBadFella/Pinchflat-NGX/pull/396) (`c430de81`), choose **Share a result or report a problem** on Other Websites to [open a new GitHub issue](https://github.com/TheBadFella/Pinchflat-NGX/issues/new/choose). Include the site, app version, a public example URL, the failed step and redacted error text. Remove cookies, credentials and private URLs. PeerTube passed a live download check. Nebula and Floatplane still need authenticated testing.
 
 ## Find individually added videos
 
