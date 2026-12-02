@@ -220,11 +220,60 @@ Mixed sources with different Shorts templates still collect full metadata so arb
 | `{{ media_playlist_index }} - {{ title }}.{{ ext }}` | `03 - Title.mp4` | `120 - Title.mp4` |
 | `{{ media_playlist_index:3 }} - {{ title }}.{{ ext }}` | `003 - Title.mp4` | `120 - Title.mp4` |
 
-Numbers longer than the width are never cut short. `{{ media_upload_date_index }}` accepts the same `:N` width. Other variables do not, and the Media Profile or Source form rejects a template that sets a width on them, uses a width outside 1 to 6, or has a `{{ }}` variable it can't read. Aliases such as `{{ static_season__episode_by_index }}` keep their two-digit numbers.
+Numbers longer than the width are never cut short. `{{ media_upload_date_index }}` accepts the same `:N` width, and so do the upcoming [title episode variables](#title-episode-numbers-upcoming). Other variables do not, and the Media Profile or Source form rejects a template that sets a width on them, uses a width outside 1 to 6, or has a `{{ }}` variable it can't read. Aliases such as `{{ static_season__episode_by_index }}` keep their two-digit numbers.
 
 yt-dlp's own `%(playlist_index)03d` does not work here because Pinchflat-ngx downloads each video by its own URL, so yt-dlp has no playlist position. Use it only for playlists whose order does not change. Avoid it for channels, where positions shift as new videos are posted.
 
 Changing the width affects later downloads only. Existing files keep their names until reconciliation applies the new paths, or a forced re-download or quality upgrade replaces them.
+
+<a id="title-episode-numbers-upcoming"></a>
+
+## Name episodes from numbers in video titles
+
+**Upcoming: merged into `dev` in [PR #391](https://github.com/TheBadFella/Pinchflat-NGX/pull/391), commit [`4cdacb8`](https://github.com/TheBadFella/Pinchflat-NGX/commit/4cdacb864151e2b274abb4d00264f8c31c476cfa). Not included in stable 2026.11.3.**
+
+Some shows put the real episode number in the video title, for example `My Show - Episode 2301 - Full Episode`. Two template variables use that number instead of the upload date:
+
+- `{{ title_episode }}` is the episode number found in the title. If the original title has none, the [translated title](Source-settings#translated-titles-upcoming) is checked.
+- `{{ title_episode_season }}` is the first episode number of the season block that episode falls in. Blocks are 100 episodes unless the source sets another size, so episodes 2301 to 2400 give `2300`.
+
+Both are padded to two digits and accept a `:N` width from 1 to 6, like `{{ media_playlist_index }}`. Nothing changes for a profile or source that does not use them.
+
+With the template
+
+```text
+{{ series_root }}/Season {{ title_episode_season }}/S{{ title_episode_season }}E{{ title_episode }} - {{ title }}.{{ ext }}
+```
+
+| Video title | Path inside the source folder |
+| --- | --- |
+| `... - Episode 2301 - Full Episode` | `Season 2300/S2300E2301 - ... - Episode 2301 - Full Episode.mp4` |
+| `... Ep 2400` | `Season 2300/S2300E2400 - ....mp4` |
+| `... Ep 2401` | `Season 2400/S2400E2401 - ....mp4` |
+| `Promo - Coming soon`, published 9 March 2021 | `Season 2021/S2021E0309 - Promo - Coming soon.mp4` |
+
+The thumbnail and NFO file get the same name, and the NFO contains `<season>2300</season>` and `<episode>2301</episode>`. When a title has no episode number, the season is the publication year and the episode is the publication month and day, the same numbers as `{{ season_by_year__episode_by_date }}`. A `:N` width does not change these date numbers. To skip such videos instead, use the source's title filter.
+
+Episodes 1 to 100 fall in season `00`. Plex and Kodi treat season 0 as Specials.
+
+### Which numbers are recognised
+
+The built-in pattern finds the first number after `Episode` or `Ep`, ignoring case, for example `Episode 2301`, `Ep. 2301`, `EP: 42`, `Episode - 42` and `Episode No. 2301`. In `Ep 2301 & 2302` it uses 2301. Words that only contain `ep`, such as `Epic 2` or `Deep 5`, do not count. `Debut EP 2024` does count, so set a custom pattern for sources where that matters.
+
+On the source's edit form, under **Output path template overrides**:
+
+- **Episode number regex (optional)** replaces the built-in pattern for this source. It is a PCRE regular expression and ignores case. If it has a group named `episode`, such as `Part\s+(?<episode>\d+)`, that group is used. Otherwise the first capture group is used, or the whole match if there are no groups. The first run of digits in it becomes the number, so `0042` gives 42. The form rejects a pattern that cannot be compiled.
+- **Season block size (optional)** sets how many episodes each season holds, from 1 to 100000. Blank means 100. With 1000, episode 2301 is in season 2000.
+
+These two settings are also available as `episode_number_regex` and `episode_season_block_size` in the source API.
+
+### Keep filenames unique
+
+Keep `{{ title }}` or `{{ id }}` in the filename. If two videos in a source have the same episode number and the filename has neither, the second download replaces the first file and both videos point at it. Reconciliation reports such paths as collisions.
+
+### Existing downloads
+
+Changing the template, the pattern or the block size affects later downloads only. To rename and move existing files with their thumbnails, NFO files and subtitles, run reconciliation and review its preview before applying it. If YouTube later changes a title and removes the episode number, reconciliation proposes moving that video to its date-based path.
 
 <a id="upcoming-restrict-filenames-template-text"></a>
 
