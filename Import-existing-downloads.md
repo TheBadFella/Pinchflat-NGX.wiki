@@ -26,6 +26,7 @@ If you moved or renamed already-downloaded files outside Pinchflat-ngx, open the
 
 1. Video ID in the filename
 2. Video ID in an `.info.json` sidecar beside the file
-3. A unique exact title match
+3. Video ID in an `.nfo` sidecar beside the file, from its `<uniqueid type="youtube">` entry. **Upcoming on `dev` in [PR #395](https://github.com/TheBadFella/Pinchflat-NGX/pull/395), commit [`41a8095`](https://github.com/TheBadFella/Pinchflat-NGX/commit/41a8095e369150112df031ba0ebc46f152f5b323), not in stable 2026.11.3.** This finds files renamed by a media-center tool or script, such as `S2300E2301 - Show - Episode 2301.mp4`, as long as the `.nfo` Pinchflat-ngx wrote kept the same base name. Other `uniqueid` types and NFO files over 1 MB are ignored.
+4. A unique exact title match
 
 Paths already recorded for other items are excluded. Items with multiple candidates or no match are listed separately and left unchanged. Submitting **Update Selected Paths** rescans and updates only the database paths (`media_filepath`, `thumbnail_filepath`, `nfo_filepath`, and `subtitle_filepaths`); **files are never moved, renamed, or deleted**, and nothing is downloaded again.
