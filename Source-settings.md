@@ -341,6 +341,8 @@ In **Sources > Channels & Playlists**, use the row's frequency chip for one sour
 
 **Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** When Fast Indexing is available, the row menu also has **Turn on Fast Indexing** or **Turn off Fast Indexing**. The saved full index interval stays the same.
 
+**Upcoming, [source list indexing schedules](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** The source list shows both intervals when Fast Indexing is on, for example **10 Min · Daily**. On the table, sort by **Full Index Frequency** to compare the full schedules.
+
 ## Change several sources
 
 Use [bulk source management](Bulk-source-management) for page-scoped Pause/Resume, profile assignment and reviewed cutoff updates. These actions do not rewrite existing media files.

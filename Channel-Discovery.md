@@ -32,6 +32,8 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Scans can check a different set of channels each time when more candidates are available than one scan can validate. The completion notice counts suggestions from the scan that are still eligible to appear.
 
+**Upcoming, [Discovery validation](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** Channel validation reads the channel page without inspecting its latest upload. The scan log includes `checked`, the number of channel lookups attempted, and `validated`, the number of distinct eligible channels returned by those lookups.
+
 <a id="load-more-and-block-upcoming"></a>
 
 ### Load more and block channels
