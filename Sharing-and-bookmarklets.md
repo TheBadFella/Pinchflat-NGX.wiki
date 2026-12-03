@@ -55,6 +55,10 @@ Open the userscript manager's menu on YouTube to change **Skip upcoming streams 
 
 A purple check next to a channel name means you’ve added a playlist or video from that channel. Click it to add the whole channel. On a video’s watch page, open the Pinchflat button and choose **Channel** to view an existing channel source. Use **Video** to open **New Source** when you want to add that video on its own.
 
+<a id="youtube-channel-tab-reloads-upcoming"></a>
+
+**Upcoming in userscript 1.5.1 ([#398](https://github.com/TheBadFella/Pinchflat-NGX/pull/398), contributed by [@Asinin3](https://github.com/Asinin3)).** The channel button also appears when you reload a channel tab or open its link directly and YouTube rewrites the address to an older custom URL, such as `/carbotanimations/videos`. The script uses the page's canonical channel ID, with the handle in the channel header as a fallback. A display name that looks like another handle does not change which channel is added.
+
 Reinstall the script from **Settings → API & Access** after upgrading if your userscript manager does not update it automatically.
 
 The script does not store Pinchflat credentials. YouTube layout changes may require script updates; pull requests against `extras/browser/` are welcome. For development without the hosted URL, edit `PINCHFLAT_BASE` in the repository copy under [`extras/browser/userscripts/`](https://github.com/TheBadFella/Pinchflat-NGX/tree/dev/extras/browser/userscripts).
