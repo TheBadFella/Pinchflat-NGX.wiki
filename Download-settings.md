@@ -355,6 +355,26 @@ Unticked codecs are listed below in yt-dlp's own order and are not part of the p
 - **Cleared / empty lists**: Clearing either list leaves that stream's codec selection entirely to yt-dlp's native sorting defaults without forcing a fallback codec. For example, clearing Video while ordering Audio sorts video according to yt-dlp defaults (such as AV1/VP9) while applying your custom audio order.
 - **Supported codecs and aliases**: Supported video codecs are `avc` (h264), `vp9`, `av1`, `hevc` (h265), `vp8` and `mp4v` (h263). Supported audio codecs are `m4a` (aac), `opus`, `vorbis` (ogg), `mp3`, `flac`, `wav` (aiff), `ac3` (dts), `eac3` and `ac4`. Aliases such as `aiff` automatically canonicalize to `wav` to maintain compatibility with validation and yt-dlp.
 
+<a id="per-profile-codec-preferences-upcoming"></a>
+
+### Per-profile codec preferences (upcoming)
+
+**Upcoming, [PR #412](https://github.com/TheBadFella/Pinchflat-NGX/pull/412), merged into `dev` as [`fad1a7d`](https://github.com/TheBadFella/Pinchflat-NGX/commit/fad1a7de931e8a572ac6dcdbe2b7191544c7941c). Not in a stable release yet.** This addresses part of [issue #388](https://github.com/TheBadFella/Pinchflat-NGX/issues/388).
+
+A media profile can use its own codec order instead of the one in Settings:
+
+1. Open the profile's **Edit** form and go to **Quality Options**.
+2. Turn on **Set codec preferences for this profile**. The video and audio lists appear, prefilled with the current order from Settings.
+3. Change either list, then save the profile.
+
+The lists then apply to every source that uses the profile, for new downloads and resolution upgrades. Already downloaded files are not changed; use [Upgrade Video Quality](Download-recovery#upgrade-video-quality) or a redownload to replace them.
+
+- With the switch off, the profile follows **Settings > Codec Options**. Existing profiles start this way after upgrading.
+- An empty list on the profile follows Settings for that stream only. For example, set only the audio list to keep the global video order.
+- Turning the switch off and saving clears both profile lists.
+- The codec-order plugin check also runs when only a profile asks for more than one codec.
+- In the API, media profiles have `video_codec_preference` and `audio_codec_preference` as comma-separated strings; `null` follows Settings.
+
 ### Settings storage and upgrade/downgrade behavior
 
 - Preferences are stored in the existing `settings` table as comma-separated multi-value strings in the `preferred_video_codec` and `preferred_audio_codec` columns (for example, `"vp9,avc,av1"`).
