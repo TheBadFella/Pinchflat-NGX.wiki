@@ -2,7 +2,7 @@
 
 This guide registers media files already on disk. To add channel subscriptions from Google Takeout CSV or a text URL list, use [Import subscriptions](Import-subscriptions). Neither flow replaces database migration.
 
-Open an existing source, pause it, wait for running jobs to finish, and choose **Import Downloads**. Enter a folder relative to the downloads mount and choose **Preview Import**. Check the matching files, then choose **Import Matching Files**.
+Open an existing source, pause it, wait for running jobs to finish, and choose **Import Downloads**. On `dev` from [PR #406](https://github.com/TheBadFella/Pinchflat-NGX/pull/406) (upcoming, contributed by [@Asinin3](https://github.com/Asinin3)), it is the first item in the source's **Actions** menu, next to **Edit Source**, on every screen size. Enter a folder relative to the downloads mount and choose **Preview Import**. Check the matching files, then choose **Import Matching Files**.
 
 The importer scans yt-dlp `.info.json` files and matches media by the same filename stem. Supported extensions are `.mp4`, `.mkv`, `.webm`, `.m4a`, `.mp3`, `.opus`, `.ogg`, `.flac`, `.wav`, `.aac`, `.mov`, `.avi`, and `.m4v`. It does not guess IDs from titles or filenames. Files without usable metadata need an info sidecar before they can be imported.
 
