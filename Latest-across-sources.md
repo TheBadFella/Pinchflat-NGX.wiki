@@ -57,6 +57,8 @@ Excluded items stay indexed and nothing is deleted. To get one anyway, use its d
 
 On **Home > Media History > Excluded**, each item shows the first rule that blocked its automatic download. If the reason is a download cutoff, Pinchflat-ngx displays the video's publication date and the source's cutoff date. Use the **Exclusion Reason** column on larger screens or **Sort by exclusion reason** in the card view.
 
+From [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400) (upcoming), a source with both text filters set to **OR** shows **Title or description filter**. With **AND**, the reason names the filter that did not match: **Title filter**, or **Description filter** when the title matched. See [Title & Description Filter](Source-settings#title-and-description-filter-upcoming).
+
 ## Library navigation and artwork
 
 **Available in 2026.11.3, merged in [PR #211](https://github.com/TheBadFella/Pinchflat-NGX/pull/211), commit [`7367896`](https://github.com/TheBadFella/Pinchflat-NGX/commit/73678960d5fd89e3e3a803345c3f142c0ef40fdc). Not included in stable 2026.11.2.**

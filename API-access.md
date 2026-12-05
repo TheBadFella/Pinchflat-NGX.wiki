@@ -44,7 +44,7 @@ Use `POST /api/sources` with `Content-Type: application/json`. Put the source se
 
 On 2026.11.3, use `GET /sources` with `Accept: application/json` to list sources. Create sources from **Sources > New Source** on that version.
 
-**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).** Source create and update requests accept `description_filter_regex` and `excluded_playlist_ids`. The description regex accepts a match in either configured text filter when combined with `title_filter_regex`. Pass playlist IDs as an array of strings on a channel source. Send an empty array to clear the exclusions.
+**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).** Source create and update requests accept `description_filter_regex` and `excluded_playlist_ids`. The description regex accepts a match in either configured text filter when combined with `title_filter_regex`. From [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400) (upcoming), sources also have `text_filter_operator`, `"or"` (default) or `"and"`. With `"and"`, media has to match both filters that are set; with `"or"`, either. An empty filter lets everything through. See [Title & Description Filter](Source-settings#title-and-description-filter-upcoming). Pass playlist IDs as an array of strings on a channel source. Send an empty array to clear the exclusions.
 
 ## Check outcomes, not only request submission
 

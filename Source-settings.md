@@ -222,6 +222,14 @@ Under **Advanced Options**, enter a **Description Filter Regex** to match text i
 
 **Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Description filters read the whole description. A dot can match a line break with the default regex settings.
 
+<a id="title-and-description-filter-upcoming"></a>
+
+**Upcoming, [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400), contributed by [@Asinin3](https://github.com/Asinin3), merged into `dev` as [`04decf2`](https://github.com/TheBadFella/Pinchflat-NGX/commit/04decf2afaefc762ff33a6707621ad9a230d77ef). Not in a stable release yet.** The title and description filters are now one group, **Advanced > Title & Description Filter**. Choose **Title** or **Description** to build or edit that filter; both have the word-list builder and their own clear button.
+
+The button between the two tabs decides how the filters combine when both are set. It shows **OR** by default, which keeps the old behaviour: a video that matches either filter downloads. Select it to switch to **AND**, which downloads a video only when it matches both. A filter left empty lets everything through in either mode. Existing sources start on **OR**, so saved filters behave as before until you change it.
+
+A video with no description is now tested as an empty description. A description regex that can match empty text, such as `^$` or `.*`, therefore matches those videos; one that needs specific text still does not.
+
 ## When YouTube removes a source
 
 **Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362). Not included in stable 2026.11.3.**
@@ -282,7 +290,7 @@ Changing tabs or layouts does not queue work, change source settings, or move/de
 
 #### Test a title filter
 
-Open **Advanced**, then **Title filter**, then **Test this filter**. Enter sample titles, one per line (up to 50), and choose **Test filter**. Each title is marked **Matches** or **Filtered out**. On a saved source, the 50 most recently published indexed titles are checked as well.
+Open **Advanced**, then **Title filter**, then **Test this filter**. From [PR #400](#title-and-description-filter-upcoming) (upcoming) the group is **Title & Description Filter**; the test uses both filters and the **AND**/**OR** setting, and you can also enter a **Sample video** with a **Title** and **Description** to see whether that video would download. Enter sample titles, one per line (up to 50), and choose **Test filter**. Each title is marked **Matches** or **Filtered out**. On a saved source, the 50 most recently published indexed titles are checked as well.
 
 The test runs in your database, which is what decides downloads, so SQLite and PostgreSQL installations each see their own regex behaviour. A regex the database cannot use shows the database's message instead of results. A test does not save the regex, change the source, or queue any job; choose **Save Source** to apply the filter.
 
@@ -320,7 +328,7 @@ If a NONE word would block every title that one of your ANY or ALL words can mat
 **Stored Filters**, at the top of the group, keeps filters you use on several sources. They are shared by every source and every browser that uses your Pinchflat-ngx instance.
 
 - After you build a filter, choose **Store as new…**, give it a name and choose **Store filter**. Each name can only be used once.
-- Choose **Load** next to a stored filter to fill in this form with it, then **Save Source** to apply it. If you then change the lists, choose **Update** to save the change to that stored filter, **Store as new…** to keep both, or **Discard changes**.
+- Choose **Load** next to a stored filter to fill in this form with it, then **Save Source** to apply it. From [PR #400](#title-and-description-filter-upcoming) (upcoming), **Load** asks whether to load it into the **Title** or **Description** filter; **Cancel** or Escape closes the choice. If you then change the lists, choose **Update** to save the change to that stored filter, **Store as new…** to keep both, or **Discard changes**.
 - **Delete** asks for a second click before it removes a stored filter.
 
 A source keeps its own copy of the regex, so updating or deleting a stored filter does not change sources that already use it. Load the filter again on each source you want to change. Stored filters are copied when you move from SQLite to PostgreSQL.
