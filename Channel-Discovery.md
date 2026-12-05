@@ -2,10 +2,10 @@
 
 Channel Discovery finds YouTube channels related to sources you already have, then lets you review them before they become sources. It does not add sources on its own.
 
-Suggestions come from two optional generators:
+Suggestions come from optional generators:
 
 - **Mentions** scan locally stored descriptions and metadata for channel references.
-- **Featured** looks at channels featured by sources you already subscribe to.
+- **Featured** looks at channels featured by sources you already subscribe to. Upcoming: it also reads the featured channels of up to 10 current suggestions (see below).
 
 A suggestion is validated before it appears in the list. Accept opens the normal New Source form with the channel URL, name, and Channel type filled in. You still choose the media profile and save the source yourself.
 
@@ -33,6 +33,8 @@ Only one discovery scan can be queued or running at a time.
 **Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Scans can check a different set of channels each time when more candidates are available than one scan can validate. The completion notice counts suggestions from the scan that are still eligible to appear.
 
 **Upcoming, [Discovery validation](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** Channel validation reads the channel page without inspecting its latest upload. The scan log includes `checked`, the number of channel lookups attempted, and `validated`, the number of distinct eligible channels returned by those lookups.
+
+**Upcoming, [PR #409](https://github.com/TheBadFella/Pinchflat-NGX/pull/409):** When **Discover Featured Channels** is enabled, a scan also reads the featured channels of up to 10 current suggestions, chosen at random each scan. These suggestions show "Featured by a suggested channel" as their evidence and score below channels featured or mentioned by your own sources. Suggestions found this way are not used to find more, so every suggestion stays within two steps of your sources. Blocked channels and channels you already have are not used. This helps libraries where most channels your sources feature or mention are already subscribed.
 
 <a id="load-more-and-block-upcoming"></a>
 
