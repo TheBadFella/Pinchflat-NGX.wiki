@@ -26,7 +26,7 @@ For CSV, use the subscription export from [Google Takeout](https://takeout.googl
 
 Confirmation contacts the provider to inspect and create missing sources. A failure on one source is reported separately; it does not erase completed additions. Existing channels retain their profile, monitoring, download settings and files.
 
-**Upcoming, [PR #437](https://github.com/TheBadFella/Pinchflat-NGX/pull/437):** new sources from an import use **Settings > Default Cookie Behaviour for new sources**. On 2026.11.3 and earlier, imported sources always start with cookies **Disabled**; use the Sources toolbar's **Cookie Behaviour** bulk action from the same PR to change sources you already imported.
+**Upcoming, [PR #437](https://github.com/TheBadFella/Pinchflat-NGX/pull/437):** new sources from an import use **Settings > Default Cookie Behavior for New Sources**. On 2026.11.3 and earlier, imported sources always start with cookies **Disabled**; use the Sources toolbar's **Cookie Behaviour** bulk action from the same PR to change sources you already imported.
 
 ## Review CSV sources before allowing downloads
 
