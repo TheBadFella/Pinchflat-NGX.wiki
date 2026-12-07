@@ -37,11 +37,10 @@ The Paste URL dialog accepts individual videos. It does not search playlists or 
 
 For a video hosted elsewhere:
 
-1. Open **Other Websites** in the sidebar and paste an individual video URL.
-2. Choose **Fetch details**. This retrieves a preview; it does not download media or create a source. Review the detected site, title, creator, duration and publication date when provided.
-3. Choose a **Media profile**. The configured default is preselected when available. The profile controls quality, output paths and retention.
-4. If the site requires a login, upload the appropriate cookies in **Settings**, enable **Use uploaded cookies**, and fetch the details again. This uses the shared cookies file for both inspection and downloading; separate per-site cookies and netrc configuration are not available on this page.
-5. Choose **Download video**, then **Open video source** to check indexing, downloads and any errors. The source also appears under **Sources > Individual videos**. Acceptance into the queue does not mean the download has finished.
+1. Open **Other Websites** in the sidebar and choose a **Media Profile** from the header picker (or **Create a media profile** under the picker if none exist). The configured default is preselected when available. The profile controls quality, output paths and retention.
+2. Paste an individual video URL and choose **Fetch details**. This retrieves a preview; it does not download media or create a source. Review the detected site, title, creator, duration and publication date when provided.
+3. If the site requires a login, upload the appropriate cookies in **Settings**, turn on the **Use uploaded cookies** toggle, and fetch the details again. This uses the shared cookies file for both inspection and downloading; separate cookies per site are not available yet, and netrc configuration is not available on this page.
+4. Choose **Download video**, then **Open video source** to check indexing, downloads and any errors. The source also appears under **Sources > Individual videos**. Acceptance into the queue does not mean the download has finished.
 
 The page creates a one-off source with recurring and Fast Indexing disabled. It uses the existing download workers and the selected profile's naming and storage settings. YouTube player-client and SponsorBlock options are omitted, and short portrait videos from other sites are not treated as YouTube Shorts. An already-added video links to its existing source under the selected profile instead of creating another copy; use that source's controls to retry a failed job. To download another video, paste its URL on Other Websites; the URL on an existing experimental source cannot be changed.
 
