@@ -32,6 +32,8 @@ The `⋮` **More actions** menu queues the same jobs as a source's page for ever
 
 **Upcoming:** The [Index Frequency menu](Source-settings#full-index-frequency-upcoming) can change the full index interval while Fast Indexing is on. [Upgrade Video Quality](Download-recovery#upgrade-video-quality-upcoming) checks for a closer match to the profile's resolution and codec settings before replacing downloaded videos.
 
+**Upcoming, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425):** Applying a File Reconciliation plan pauses background jobs and waits for running ones to finish. If they are still running after 30 minutes, it stops before moving any files, resumes the queues and leaves the plan ready, with a note naming the jobs it waited for. Apply again when they are done. If the scan or apply itself fails, the plan shows the error and the queues resume; you no longer need to restart the container.
+
 ### Download cutoff
 
 1. Choose **Download Cutoff**, then select **Fixed date**, **Rolling window (last N days)** or **No cutoff**. Pick a date or enter the number of days for a rolling window.
@@ -42,6 +44,8 @@ The cutoff applies straight away when no downloaded media would be affected. If 
 ### Delete sources
 
 **Delete** opens a dialog that names the source, or lists up to five selected sources and how many more. Choose **Delete Sources** to keep the downloaded files, **Delete Sources + Files** to delete them as well, or **Cancel** to leave everything as it is. Indexing and downloads stop for deleted sources, and deletion can't be undone. A selection that includes a source protected by watch history is refused as a whole, and nothing is deleted. The row trash icon opens the same dialog for one source.
+
+**Upcoming, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425):** Once deletion starts for a source, opening or editing its page redirects to **Sources** with an info notice instead of allowing another delete action (API requests return 404). If deletion fails three times, the source returns to the list so you can delete it again.
 
 <a id="individual-source-actions-upcoming"></a>
 

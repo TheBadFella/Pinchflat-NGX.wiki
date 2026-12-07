@@ -194,9 +194,16 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 ### Important details
 
 - **Marker line:** Each generated `.m3u` file includes `#PINCHFLAT-NGX-SOURCE:<id>`. Pinchflat-ngx only replaces or removes `.m3u` files carrying that source's marker, leaving hand-made playlists and other sources' files untouched.
-- **Update timing:** Playlist files are updated after each channel index (which also removes stale files or all of the source's `.m3u` files when the toggle is off) and after each completed download. Deletions, relinks, and reconciliation moves are picked up on the next index or download, not immediately.
+  **Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** A leftover `.m3u` file from a source that has since been deleted is now replaced. Hand-made `.m3u` files and files from sources that still exist are never touched.
+- **Update timing and cleanup:** Playlist files are updated after each channel index (which also removes stale files or all of the source's `.m3u` files when the toggle is off) and after each completed download. Deletions, relinks, and reconciliation moves are picked up on the next index or download, not immediately.
+  **Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):**
+  - Saving changes to **Write playlist files**, **Exclude channel playlists**, **Source folder**, or output template settings syncs `.m3u` files immediately after the source is saved, without blocking the save on file I/O errors.
+  - Playlists selected under **Exclude channel playlists** are skipped when writing `.m3u` files, and their existing marked `.m3u` files are removed on save or sync.
+  - Deleting a source with **Delete Source + Files** removes its marked `.m3u` files; deleting with **Delete Source** keeps them.
+  - Syncing a source when no downloaded files remain still removes that source's marked `.m3u` files from the last known download folder, or from the source-level output folder when no stored media paths remain.
 - **Limits and failure handling:** Channels with more than 100 playlists only index the first 100. If any playlist fetch fails during indexing, previous playlist memberships are kept and indexing continues.
 **Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** If the fixed output folder from the source template contains all of its downloads, Pinchflat-ngx uses it for the playlist files, even when only one video has been downloaded. A per-video folder in the template will not make the playlist start out inside that video folder. If the downloads are elsewhere, Pinchflat-ngx uses their deepest common folder.
+**Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** Source-level template variables such as `{{ channel }}`, `{{ channel_id }}`, and `{{ source_custom_name }}`, along with **Source folder**, are resolved before choosing the playlist directory. For example, setting **Source folder** with `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}` writes `<playlist title>.m3u` inside `SourceFolder/Channel/` (with relative entries into any playlist subfolders), while per-video folders such as `{{ upload_year }}` stay below the playlist files.
 
 - **Media servers and players:** Standard `.m3u` files work in players such as VLC, mpv, and Kodi. In testing with Jellyfin (`jellyfin/jellyfin:latest`) using TV Shows and Movies libraries, Jellyfin did not surface `.m3u` files as Playlists. Plex was not tested.
 
@@ -229,6 +236,23 @@ Under **Advanced Options**, enter a **Description Filter Regex** to match text i
 The button between the two tabs decides how the filters combine when both are set. It shows **OR** by default, which keeps the old behaviour: a video that matches either filter downloads. Select it to switch to **AND**, which downloads a video only when it matches both. A filter left empty lets everything through in either mode. Existing sources start on **OR**, so saved filters behave as before until you change it.
 
 A video with no description is now tested as an empty description. A description regex that can match empty text, such as `^$` or `.*`, therefore matches those videos; one that needs specific text still does not.
+
+<a id="when-a-channel-renames-itself"></a>
+
+## When a channel renames itself
+
+Folder names that come from `{{ channel }}` are taken from each video's metadata when it downloads. If a channel changes its name on YouTube, Pinchflat-ngx does not move anything by itself:
+
+- Videos downloaded after the rename go to a folder with the new name.
+- Videos downloaded before it stay in the old folder.
+
+For example, with the output template `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}`, a channel called `Some_Channel` that renames itself to `Some Channel` on 2026-12-01 ends up with videos published before that date in `Some_Channel/` and later ones in `Some Channel/`.
+
+To bring them back together, open the source and run **Reconcile Files**. It previews moving the older files, with their thumbnails, NFO files and subtitles, to the paths the current name produces. Review the preview, then apply it.
+
+To keep one folder no matter what the channel calls itself, type the source's name yourself on the source form, so the line under it says *Kept as you set it*, and use `{{ source_custom_name }}` in the output template instead of `{{ channel }}`.
+
+**Upcoming, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425) ([issue #419](https://github.com/TheBadFella/Pinchflat-NGX/issues/419)):** Applying the reconciliation could hang, and while it did, deleting a source never finished until the container restarted. Both are fixed; see [Bulk source management](Bulk-source-management#delete-sources).
 
 ## When YouTube removes a source
 

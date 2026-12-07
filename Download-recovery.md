@@ -111,6 +111,21 @@ When you raise a media profile's preferred resolution or when YouTube finishes p
 
 For example, if your video codec order is VP9, AVC, AV1 and a downloaded AV1 video has AVC available at the same resolution, a quality check can pick AVC even when VP9 is unavailable. **Downloaded as** and **YouTube offered** appear on the source's **Videos** tab and the individual video page.
 
+<a id="automatic-quality-check-upcoming"></a>
+
+### Automatic quality check
+
+**Upcoming, [PR #415](https://github.com/TheBadFella/Pinchflat-NGX/pull/415), [PR #427](https://github.com/TheBadFella/Pinchflat-NGX/pull/427) and [issue #413](https://github.com/TheBadFella/Pinchflat-NGX/issues/413). Not included in stable 2026.11.3.**
+
+In a media profile under **Retention and Redownload**, **Check for a better version after (minutes)** lets Pinchflat-ngx check a freshly downloaded video once after a waiting period and replace it only if a better version is now available.
+
+- **Delay range:** Blank or `0` turns the check off. Valid values are `1` to `2880` minutes (up to 48 hours). Values from `30` to `60` minutes cover most videos; long 4K or 8K uploads can take YouTube several hours to finish processing.
+- **Schedule:** Every 10 minutes (`*/10 * * * *`), Pinchflat-ngx queues up to 50 due videos, oldest download first.
+- **What gets replaced:** Like **Upgrade Video Quality**, the check asks yt-dlp whether a higher resolution within the profile's **Preferred Resolution**, or a preferred codec at the same resolution without making the other codec preference worse, would now be selected. Unlike **Redownload Delay (days)**, it leaves the file alone when no better version exists. Audio-only profiles are skipped.
+- **Limits:** Each video is checked once. Only videos downloaded within two days of publication (`uploaded_at`) are included. Videos downloaded before this option existed, already redownloaded items, and download-prevented items are excluded.
+
+For example, if a video is published on 2026-12-06 at 14:00 UTC and downloads at 14:10 UTC at `1080p` under a `2160p` profile with **Check for a better version after (minutes)** set to `40`, it is checked at the first 10-minute run after 14:50 UTC and replaced if `2160p` is then available.
+
 ## Report an unresolved failure
 
 Include the application/image version, yt-dlp version, the action you took, queue state and relevant technical error. Remove credentials, cookies, tokens and private paths. See [Diagnostics](Diagnostics#before-reporting-a-problem).

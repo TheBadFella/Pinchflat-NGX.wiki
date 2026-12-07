@@ -4,10 +4,10 @@ Channel Discovery finds YouTube channels related to sources you already have, th
 
 Suggestions come from optional generators:
 
-- **Mentions** scan locally stored descriptions and metadata for channel references.
+- **Mentions** scan locally stored source descriptions and source metadata (not video descriptions or watch history) for channel references.
 - **Featured** looks at channels featured by sources you already subscribe to. Upcoming: it also reads the featured channels of up to 10 current suggestions (see below).
 
-A suggestion is validated before it appears in the list. Accept opens the normal New Source form with the channel URL, name, and Channel type filled in. You still choose the media profile and save the source yourself.
+A suggestion is validated with `yt-dlp` before it appears in the list. Channel Discovery does not use the YouTube API key, so configuring a key does not change scan results or validation. Accept opens the normal New Source form with the channel URL, name, and Channel type filled in. You still choose the media profile and save the source yourself.
 
 ## How to run a scan
 
@@ -36,6 +36,8 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [PR #409](https://github.com/TheBadFella/Pinchflat-NGX/pull/409):** When **Discover Featured Channels** is enabled, a scan also reads the featured channels of up to 10 current suggestions, chosen at random each scan. These suggestions show "Featured by a suggested channel" as their evidence and score below channels featured or mentioned by your own sources. Suggestions found this way are not used to find more, so every suggestion stays within two steps of your sources. Blocked channels and channels you already have are not used. This helps libraries where most channels your sources feature or mention are already subscribed.
 
+**Upcoming, [PR #428](https://github.com/TheBadFella/Pinchflat-NGX/pull/428):** Mention scans select up to 100 sources in random order rather than the first 100 by ID, so repeated scans of libraries over 100 sources reach different sources. Handle matching follows YouTube rules (3-30 characters starting with a letter or digit).
+
 <a id="load-more-and-block-upcoming"></a>
 
 ### Load more and block channels
@@ -43,6 +45,8 @@ Only one discovery scan can be queued or running at a time.
 **Upcoming, [discovery and indexing changes](https://github.com/TheBadFella/Pinchflat-NGX/pull/382).**
 
 Discovery shows up to 12 suggestions on the first page, ordered by score. Click **Load more** to show the next saved suggestions. If all saved suggestions are visible, **Load more** queues a scan. Blocking a channel frees its slot for a saved suggestion or queues one scan if there is no replacement. **Blocked channels** is only a Discovery list. Click **Unblock** to let a channel appear again.
+
+**Upcoming, [PR #428](https://github.com/TheBadFella/Pinchflat-NGX/pull/428):** When **Load more** queues a scan and it finds no channel that was not already suggested, the status notice explains that Discovery reads your sources' descriptions and featured channels, so adding sources gives it more to work with.
 
 ## Scheduled scans
 
@@ -55,4 +59,4 @@ Scheduled discovery is off by default.
 
 The Discovery page shows whether scheduled scans, mention discovery, and featured discovery are enabled. Change those values in Settings, not on the Discovery page.
 
-Featured discovery calls yt-dlp against existing sources. Mentions use data already stored on this instance.
+Featured discovery and validation call `yt-dlp` without using the YouTube API key. Mentions read source descriptions and source metadata already stored on this instance.

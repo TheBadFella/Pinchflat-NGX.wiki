@@ -25,6 +25,8 @@ The download cutoff affects both automatic download eligibility and cleanup of e
 
 **Indexing Cutoff Date** is a different field: it limits which publication dates are indexed. When both cutoffs are set, the indexing cutoff must be on or before the download cutoff. Moving the download cutoff earlier cannot recover videos that were never indexed; review indexing settings as well.
 
+**Upcoming, [PR #423](https://github.com/TheBadFella/Pinchflat-NGX/pull/423):** On YouTube channels, Fast Indexing (both RSS and YouTube API lookups) also skips videos whose publication date is before **Indexing Cutoff Date**, rather than indexing pre-cutoff uploads when **Download Cutoff Date** is unset. Entries missing a publication date in the feed or API response are still checked and skipped if yt-dlp reports an upload date before the cutoff. Playlists and sources without an indexing cutoff keep their existing behavior. Videos Fast Indexing already added before this change can still download; set **Download Cutoff Date** to block those too.
+
 <a id="upcoming-channel-indexing-stops-with-combined-cutoffs"></a>
 
 ### Channel indexing stops with combined cutoffs
