@@ -197,8 +197,8 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
   **Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** A leftover `.m3u` file from a source that has since been deleted is now replaced. Hand-made `.m3u` files and files from sources that still exist are never touched.
 - **Update timing and cleanup:** Playlist files are updated after each channel index (which also removes stale files or all of the source's `.m3u` files when the toggle is off) and after each completed download. Deletions, relinks, and reconciliation moves are picked up on the next index or download, not immediately.
   **Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):**
-  - Saving changes to **Write playlist files**, **Exclude channel playlists**, **Source folder**, or output template settings syncs `.m3u` files immediately after the source is saved, without blocking the save on file I/O errors.
-  - Playlists selected under **Exclude channel playlists** are skipped when writing `.m3u` files, and their existing marked `.m3u` files are removed on save or sync.
+  - Saving changes to **Write playlist files**, **Channel playlists**, **Source folder**, or output template settings syncs `.m3u` files immediately after the source is saved, without blocking the save on file I/O errors.
+  - Playlist files follow **Channel playlists**: with **Skip selected playlists** the selected playlists get no `.m3u` file, and with **Download only selected playlists** ([PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426)) only they do. Files that no longer apply are removed on save or sync.
   - Deleting a source with **Delete Source + Files** removes its marked `.m3u` files; deleting with **Delete Source** keeps them.
   - Syncing a source when no downloaded files remain still removes that source's marked `.m3u` files from the last known download folder, or from the source-level output folder when no stored media paths remain.
 - **Limits and failure handling:** Channels with more than 100 playlists only index the first 100. If any playlist fetch fails during indexing, previous playlist memberships are kept and indexing continues.
@@ -211,13 +211,18 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 
 <a id="exclude-channel-playlists-upcoming"></a>
 
-### Exclude channel playlists
+### Channel playlists
 
-**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
+**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381); mode switch upcoming, [PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426) ([issue #420](https://github.com/TheBadFella/Pinchflat-NGX/issues/420)).**
 
-On a channel source, open **Downloading Options > Exclude channel playlists**. Click **Load channel playlists**, select any playlists you want to skip (up to 100), and save. A full index records their membership and videos in any selected playlist stay indexed without downloading automatically. Existing files stay in place. Fast indexing can download new videos before their creator adds them to a playlist.
+On a channel source, open **Downloading Options > Channel playlists**, choose a filter mode, click **Load channel playlists**, select up to 100 playlists, and save:
 
-Saving a changed selection on an enabled source queues a full index. Automatic downloads wait for that selection to finish indexing. If the playlist lookup fails after a selection has already been indexed, Pinchflat-ngx keeps the last successful membership list. Check the source's indexing task and retry a full index if a new selection is still waiting.
+- **Skip selected playlists** (default): videos in any selected playlist stay indexed without downloading automatically. Fast indexing can still download a new video before its creator adds it to a playlist.
+- **Download only selected playlists**: only videos belonging to at least one selected playlist download automatically. Videos not in any playlist are skipped. Playlist membership is read on a full index, so a new video found by Fast Indexing waits for the next full index before it can download. Choose at least one playlist before saving, or switch back to **Skip selected playlists**.
+
+For example, to download only two series from a channel that also uploads shorts and streams, choose **Download only selected playlists**, load the channel's playlists, check those two series playlists, and save.
+
+Changing the mode or selected playlists never deletes files already downloaded. Saving a changed mode or selection on an enabled source queues a full index, and automatic downloads wait until playlist membership has finished syncing. If a later playlist lookup fails after a selection has already been indexed, Pinchflat-ngx keeps the last successful membership list. Check the source's indexing task and retry a full index if a new selection or mode change is still waiting.
 
 <a id="description-filter-upcoming"></a>
 
