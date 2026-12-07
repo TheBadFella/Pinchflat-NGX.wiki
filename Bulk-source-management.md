@@ -25,6 +25,7 @@ The toolbar disables bulk actions until you select something. See [the Sources a
 
 - **Pause** stops future downloads and cancels active download jobs for the selected sources. **Resume** turns downloads back on without changing monitoring. **Stop** also disables indexing. Existing files are kept.
 - **Media Profile** changes which profile future downloads use. Existing files are not renamed, moved or transcoded.
+- **Upcoming, [PR #437](https://github.com/TheBadFella/Pinchflat-NGX/pull/437) ([issue #429](https://github.com/TheBadFella/Pinchflat-NGX/issues/429)):** **Cookie Behaviour** sets **Disabled**, **When Needed** or **All Operations** on every selected source, with the same click-twice confirmation (for example **Use When Needed for 12?**). Each source is saved with its normal checks, so a source whose YouTube player client needs or rejects cookies is skipped, and the notice says how many were skipped and why. It does not change Other Websites sources that use per-site cookies.
 
 ### More actions
 
