@@ -218,7 +218,7 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 On a channel source, open **Downloading Options > Channel playlists**, choose a filter mode, click **Load channel playlists**, select up to 100 playlists, and save:
 
 - **Skip selected playlists** (default): videos in any selected playlist stay indexed without downloading automatically. Fast indexing can still download a new video before its creator adds it to a playlist.
-- **Download only selected playlists**: only videos belonging to at least one selected playlist download automatically. Videos not in any playlist are skipped. Playlist membership is read on a full index, so a new video found by Fast Indexing waits for the next full index before it can download. Choose at least one playlist before saving, or switch back to **Skip selected playlists**.
+- **Download only selected playlists**: only videos belonging to at least one selected playlist download automatically. Videos not in any playlist are skipped. Playlist membership is read on a full index, so a new video found by Fast Indexing waits for the next full index before it can download. From [PR #436](https://github.com/TheBadFella/Pinchflat-NGX/pull/436) (upcoming), leaving every playlist unticked downloads everything and saves the mode as **Skip selected playlists**.
 
 For example, to download only two series from a channel that also uploads shorts and streams, choose **Download only selected playlists**, load the channel's playlists, check those two series playlists, and save.
 
