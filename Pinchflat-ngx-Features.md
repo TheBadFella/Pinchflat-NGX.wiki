@@ -71,6 +71,7 @@ Available in **2026.11.0**. Added by [PR #179](https://github.com/TheBadFella/Pi
 
 | I want to...                                              | Guide                                                |
 | --------------------------------------------------------- | ---------------------------------------------------- |
+| Share a video, playlist or channel from Android (upcoming) | [Sharing and bookmarklets](Sharing-and-bookmarklets#share-from-android-upcoming) |
 | Send a video from a browser bookmark or external shortcut | [Sharing and bookmarklets](Sharing-and-bookmarklets) |
 | Add a YouTube channel or playlist from the browser (full New Source form, `dev` only) | [Sharing and bookmarklets](Sharing-and-bookmarklets#youtube-quick-add-userscript-optional) |
 | Refresh Plex, Jellyfin or Emby after completed downloads  | [Media-server refresh](Media-server-refresh)         |

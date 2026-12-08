@@ -4,6 +4,27 @@ Available since **2026.10.19**. Bookmarklets open a video URL for review in your
 
 These are two separate flows: the bookmarklet does not need a share token, and the token API submits download work without an interactive review screen.
 
+<a id="share-from-android-upcoming"></a>
+
+## Share from Android
+
+**Upcoming in the next stable release, [PR #433](https://github.com/TheBadFella/Pinchflat-NGX/pull/433), contributed by [@Asinin3](https://github.com/Asinin3). Not included in stable 2026.11.3.**
+
+Install Pinchflat-ngx as a web app to add it to Android's share sheet. This opens **New Source** for review; sharing a link does not save a source or start a download.
+
+1. Open your Pinchflat-ngx instance over HTTPS in a browser that supports Android web app share targets, such as Chrome, Edge or Samsung Internet.
+2. Sign in if required, then use the browser's **Install app** or **Add to Home screen** option to install the web app. The wording varies by browser. A home screen shortcut alone does not register a share target.
+3. In YouTube or another app, share a video, playlist or channel link and choose **Pinchflat-ngx**. Android may put it under **More** in the share sheet.
+4. Sign in to Pinchflat-ngx if required. Review the prefilled URL, source type and name in **New Source**, choose the media profile and other settings, then choose **Save source**.
+
+YouTube video, Shorts and live links are normalized to a watch URL. Shareable playlists and channel links preselect the matching source type. If the sending app includes a title, it supplies the source name; otherwise the form's existing URL lookup can fill it in. Members-only downloads start disabled in the shared form. Enable them explicitly and configure cookies when needed.
+
+Other website links are passed to the form for its usual detection; sharing does not guarantee that a site is supported. YouTube mixes, Watch Later and Liked Videos links do not preselect Playlist as their source type. They still go through the form's normal inspection and access rules.
+
+The web app needs network access. It does not cache media or provide offline browsing. It uses the instance's existing browser sign-in and does not need a scoped share token. Installing the app adds public manifest and service-worker endpoints containing no instance data; the share entry point remains protected by the normal browser authentication.
+
+If Pinchflat-ngx does not appear in the share sheet, check that you installed the web app rather than a shortcut and that the browser supports share targets. Chrome on Android may offer only a shortcut on devices without Google Play services. Firefox and iOS do not support this Android share-target flow. Use the bookmarklet instead, or an iOS Shortcut calling the [scoped token API](#create-a-scoped-token); that API accepts individual YouTube videos, not channels or playlists.
+
 ## Use the bookmarklet
 
 1. Open **Settings > API & Access** and find the bookmarklet section.
