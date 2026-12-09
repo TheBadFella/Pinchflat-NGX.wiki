@@ -64,6 +64,10 @@ With a media profile that writes NFO files, the source's `tvshow.nfo` now uses t
 
 **After upgrading,** existing `tvshow.nfo` files get the new title the next time the source's metadata is refreshed. Plex, Jellyfin or Emby may then rename those shows, and depending on their matching settings may match them again. Lock the source name first if you want a specific title in your library.
 
+**Upcoming, [PR #448](https://github.com/TheBadFella/Pinchflat-NGX/pull/448) (issue #411):** Source artwork and `tvshow.nfo` use the collection's channel name and ID when the first entry omits those fields. If a source-level render still has an unresolved `NA` field, a downloaded video's saved metadata supplies the series directory when available. A source with no usable result keeps its existing valid directory instead of creating an `[NA]` folder.
+
+For an existing `[NA]` folder, run **Reconcile Files** and review the NFO/artwork moves before applying them. This does not require redownloading videos. Reconciliation treats one same-channel source as the writer for each shared artifact type, preferring a channel source whose profile enables it, then the oldest eligible source. Other same-channel sources show **Shared with source #N** instead of false collisions. Switching a profile's NFO/artwork off, including switching it to audio-only, preserves files still used by an eligible same-channel source. Different channels targeting the same file still produce collisions. Existing separate copies on non-owning sources are retained.
+
 ## Custom posters
 
 On **Edit Source**, under **Custom Source Poster**. **Upcoming on `dev` ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** this is its own **Poster** section after **Name and description**, with an entry in the section list, instead of a card below the form. Uploading, setting or removing a poster still saves right away and is separate from **Save source**.
@@ -191,6 +195,8 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 - **Sort new downloads into playlist subfolders:** Before each slow index, Pinchflat-ngx reads up to 100 playlists from the channel's `/playlists` tab and records which videos belong to which playlists. New downloads go into a subfolder named after the first matching playlist in the channel's playlist order, placed directly above the filename. Videos not in any playlist keep their usual path. Existing downloads are not moved, though running [Reconciliation](Reconciliation) will move older files into playlist subfolders because it uses the same path builder.
 - **Write playlist files:** Writes one `<playlist title>.m3u` file per playlist in the deepest folder that contains all of the source's downloads, listing downloaded existing files in playlist order with relative paths and `#EXTINF`. A video in several playlists appears in each `.m3u` file. Two playlists with the same title get ` (<playlist id>)` appended to their filename.
 
+**Upcoming, [PR #445](https://github.com/TheBadFella/Pinchflat-NGX/pull/445) (issue #410):** Playlist sources also have **Write playlist files**, which creates one `.m3u` named after the playlist. It lists only that source's downloaded files, ordered by playlist position, then publication date and item ID for ties. Files downloaded only by a different source are not included. The same fixed-folder/common-folder rule applies; the playlist title is not used as the video's channel name. Existing downloads are included when you enable the option. Deleting downloaded media updates the file immediately and removes it when its final entry is deleted. **Delete Source** keeps files; **Delete Source + Files** removes this source's marked playlists too. Hand-made playlists remain untouched. Playlist subfolders remain channel-only.
+
 ### Important details
 
 - **Marker line:** Each generated `.m3u` file includes `#PINCHFLAT-NGX-SOURCE:<id>`. Pinchflat-ngx only replaces or removes `.m3u` files carrying that source's marker, leaving hand-made playlists and other sources' files untouched.
@@ -251,9 +257,11 @@ Folder names that come from `{{ channel }}` are taken from each video's metadata
 - Videos downloaded after the rename go to a folder with the new name.
 - Videos downloaded before it stay in the old folder.
 
-For example, with the output template `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}`, a channel called `Some_Channel` that renames itself to `Some Channel` on 2026-12-01 ends up with videos published before that date in `Some_Channel/` and later ones in `Some Channel/`.
+For example, with `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}`, a channel renames itself from `Some_Channel` to `Some Channel` on 1 December 2026. A video downloaded on 30 November stays in `Some_Channel/`; one downloaded on 2 December goes to `Some Channel/`, even if it was published before the rename. The folder uses the channel name fetched for the download, not the publication date.
 
-To bring them back together, open the source and run **Reconcile Files**. It previews moving the older files, with their thumbnails, NFO files and subtitles, to the paths the current name produces. Review the preview, then apply it.
+**Upcoming, [PR #447](https://github.com/TheBadFella/Pinchflat-NGX/pull/447) (issue #419):** To bring them back together, run **Refresh Metadata** on the channel source, then **Reconcile Files** in **Local only** mode. The scan uses the last refreshed channel name for saved videos whose channel ID matches the source, so it can preview moving older files into the new folder without a network request during the scan. Review the moves, including sidecars when applicable, then apply them. Publication dates and the saved video metadata are kept. A second scan should propose no further rename moves.
+
+Mixed-playlist entries and videos from a different uploader retain their own channel names. If the source metadata cache is missing or unreadable, the scan keeps each video's saved name; refresh the source metadata and scan again.
 
 To keep one folder no matter what the channel calls itself, type the source's name yourself on the source form, so the line under it says *Kept as you set it*, and use `{{ source_custom_name }}` in the output template instead of `{{ channel }}`.
 
