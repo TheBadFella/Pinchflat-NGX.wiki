@@ -91,6 +91,7 @@ See [Installation](Installation) for a PostgreSQL 18 Compose example.
 | ----------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `POT_PROVIDER_URL`      | Unset                    | Internal `http(s)` URL of a bgutil-compatible PO-token provider, without credentials or query parameters. Blank or unset disables the provider.                                                  |
 | `DOWNLOAD_STAGING_PATH` | Unset                    | Absolute container path used to finish downloads before transfer to `MEDIA_PATH`. When unset, initial downloads write directly; replacements use `.pinchflat-replacements` under the media root. |
+| `WAYBACK_FALLBACK_ENABLED` | `false` (upcoming) | Set to `true` to try the Internet Archive for eligible, previously indexed YouTube videos explicitly reported removed. See [Internet Archive recovery](Download-recovery#recover-a-removed-youtube-video-from-the-internet-archive-upcoming). |
 | `POSTGRES_BACKUP_PATH`  | `/config/extras/backups` | Directory for in-app PostgreSQL dumps. Only used by the PostgreSQL image. Keep it on a persistent volume.                                                                                        |
 
 `DOWNLOAD_STAGING_PATH` must differ from the media root. Each download gets its own staging directory. The database is

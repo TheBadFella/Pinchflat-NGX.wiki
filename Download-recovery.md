@@ -72,6 +72,16 @@ When a YouTube live broadcast concludes, YouTube processes the recording before 
 - Once YouTube completes processing, a subsequent scheduled check or manual retry downloads the recording normally.
 
 
+## Recover a removed YouTube video from the Internet Archive (upcoming)
+
+Available on `dev` in [PR #456](https://github.com/TheBadFella/Pinchflat-NGX/pull/456), merged as [`459cb219`](https://github.com/TheBadFella/Pinchflat-NGX/commit/459cb219b141e988e240dfe7d6a26907e6ca3efc).
+
+Pinchflat-ngx can try the Internet Archive when YouTube explicitly reports that an indexed video has been removed. Turn on [`WAYBACK_FALLBACK_ENABLED`](Environment-Variables#optional-download-helpers), restart the container and retry the item's download. The video needs a saved publication date and no previous completed download. This applies to video profiles without a Media Watch window.
+
+The archive request uses the video ID without YouTube cookies, provider plugins or custom yt-dlp configurations. A recovered file uses the indexed title, publication date and library output template. For example, if the indexed publication date is **26 July 2015** and the output template uses the upload year, a video recovered on **10 December 2026** still goes under the 2015 folder. The resulting format depends on the archived copy. Captions and SponsorBlock data are outside this recovery path.
+
+The destination must be free. If YouTube is temporarily unavailable or asks you to sign in, use the usual [download troubleshooting](#fix-the-cause-then-retry). If the archive is rate-limited, wait and retry later. A missing capture leaves the original YouTube removal result.
+
 ## PostgreSQL progress errors above 2 GiB
 
 **2026.11.2** widens the task table's downloaded bytes, total bytes and download speed to PostgreSQL `bigint`. Earlier versions through **2026.11.1** can stop a new large download with `Postgrex expected an integer in -2147483648..2147483647`, even when the media-size column is already 64-bit. See [issue #201](https://github.com/TheBadFella/Pinchflat-NGX/issues/201).
