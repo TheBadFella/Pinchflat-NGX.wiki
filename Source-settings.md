@@ -108,6 +108,14 @@ On **Sources > Edit > SponsorBlock > Mark and remove segments**:
 - **Details panel:** On the source details view (**?tab=source**), the **Filters** group displays the effective status (e.g. `Inherit (Sponsor)`, `Off`, or `Custom (Sponsor, Self Promotion)`).
 - **API:** Source API responses include `sponsorblock_remove_categories` and `sponsorblock_mark_categories` (`null` for inherit, `[]` for off, or a list of category strings for custom overrides).
 
+### Refresh the downloaded video's SponsorBlock chapters (upcoming)
+
+**Upcoming on `dev` at `926366de`, [PR #458](https://github.com/TheBadFella/Pinchflat-NGX/pull/458).**
+
+If people have submitted or corrected SponsorBlock segments since you downloaded a YouTube video, open the video in Pinchflat and choose **Actions > Refresh SponsorBlock chapters**. The refresh fetches current segments for the source's enabled **Mark** categories. It keeps the video, audio, subtitles and native chapters, and updates the chapter markers in the existing file. Check the activity for the result. If the segments are already up to date, the file stays untouched.
+
+The action is available for downloaded MP4 and MKV files when the source has at least one **Mark** category and no **Remove** categories. Pinchflat skips protected downloads and videos protected by Media Watch. For an older file that already contains SponsorBlock chapters, Pinchflat needs either the saved native chapter list or a matching yt-dlp metadata sidecar. If it cannot verify the native chapters, it leaves the file untouched. Refreshes currently run only when requested.
+
 <a id="rolling-download-cutoff-upcoming"></a>
 
 ## Rolling download cutoff
