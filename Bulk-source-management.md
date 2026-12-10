@@ -48,7 +48,9 @@ The cutoff applies straight away when no downloaded media would be affected. If 
 
 **Upcoming, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425):** Once deletion starts for a source, opening or editing its page redirects to **Sources** with an info notice instead of allowing another delete action (API requests return 404). If deletion fails three times, the source returns to the list so you can delete it again.
 
-**Upcoming in [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** **Delete Sources + Files** keeps a media or artwork path while another record still references that exact path. For example, deleting an individual-video source keeps an MP4 if a channel source points to the same path. Files with no remaining reference are eligible for deletion when you delete their last source. This rule applies to source deletion. Retention and the media item's own delete action still follow their existing rules.
+**Upcoming in [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** **Delete Sources + Files** keeps a media or artwork path while another record still references that exact path. For example, deleting an individual-video source keeps an MP4 if a channel source points to the same path. Files with no remaining reference are eligible for deletion when you delete their last source.
+
+**Upcoming on `dev` at `9586557f` ([PR #462](https://github.com/TheBadFella/Pinchflat-NGX/pull/462)).** **Delete Files**, **Delete and Ignore**, and automatic retention clear the selected item's file references. A media or sidecar path stays on disk while another record references that exact path. For example, when retention expires an individual download and a playlist still points to the same MP4, it remains playable from the playlist. A later cleanup can delete the file when the last reference is removed.
 
 <a id="individual-source-actions-upcoming"></a>
 
