@@ -440,6 +440,8 @@ Source names used in paths are literal filename components: directory separators
 
 Saving settings does not move existing downloads. Future downloads use the resolved name and selected output template; a later re-download or quality upgrade can relocate a file after a successful replacement. See [download recovery](Download-recovery#replace-a-downloaded-file-safely).
 
+**Upcoming in [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** When a YouTube video's source records agree on the uploader ID, downloads and file reconciliation use that ID for `{{ channel_id }}`. The playlist owner's ID is never used as stored evidence of who uploaded the video. If the stored IDs disagree or are missing, the template uses its usual metadata fallback. Review the reconciliation plan before applying changes to an existing directory.
+
 <a id="translated-titles-upcoming"></a>
 
 ## Translated titles

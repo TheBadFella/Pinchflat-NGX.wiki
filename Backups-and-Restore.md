@@ -102,6 +102,8 @@ Replace `pinchflat-ngx` with the service name in your Compose file. The report l
 
 Each group shows where the video was acquired, its recorded file paths, and the playlist positions and watch records that refer to it. Review unresolved or conflicting channel IDs and differences in format or retention before deciding how to consolidate the records. A recorded path only shows what the database references. The preview leaves database records and media files untouched. Keep the report private because it contains local paths and source names.
 
+**Upcoming in [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** Normal startup adds a shared library ID for each existing YouTube video and links its source records. The migration preserves stream links, paths, jobs, and files. Existing copies stay in place for review. The read-only report above still shows where those copies are recorded.
+
 ## Include watched originals in backups
 
 **Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
