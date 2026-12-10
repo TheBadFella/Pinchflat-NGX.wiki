@@ -84,6 +84,24 @@ Verify several sources, media paths, Settings, and **Settings > Diagnostics** be
 Periodically restore into an isolated container with a different host port and copied or read-only media storage. Never
 point a restore test at the active config directory.
 
+## Preview duplicate YouTube records
+
+**Upcoming:** The preview is on `dev` ([PR #460](https://github.com/TheBadFella/Pinchflat-NGX/pull/460)). To inventory duplicate YouTube records before a shared-library migration, use a development image built from commit `dc0eb326` or a later commit that includes it. Restore a consistent backup into an isolated Pinchflat-ngx instance using the same database adapter as the backup. Run the command against that copy. Apply the development build's normal database migrations first, then stop the test application while you collect the report. For PostgreSQL, leave the isolated database service running.
+
+```sh
+docker compose run --rm --no-deps -T -e LOG_LEVEL=warning pinchflat-ngx /app/bin/pinchflat eval '
+  Application.load(:pinchflat)
+  {:ok, page, _} = Ecto.Migrator.with_repo(Pinchflat.Repo, fn _ ->
+    Pinchflat.Library.MigrationPreview.report()
+  end, log: false)
+  IO.puts(Jason.encode!(page, pretty: true))
+'
+```
+
+Replace `pinchflat-ngx` with the service name in your Compose file. The report lists up to 100 video IDs per page. If `next_after_video_id` contains an ID, pass it as the first argument to `report` (for example, `report("QDaiASMR001")`) and repeat until the cursor is `null`.
+
+Each group shows where the video was acquired, its recorded file paths, and the playlist positions and watch records that refer to it. Review unresolved or conflicting channel IDs and differences in format or retention before deciding how to consolidate the records. A recorded path only shows what the database references. The preview leaves database records and media files untouched. Keep the report private because it contains local paths and source names.
+
 ## Include watched originals in backups
 
 **Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.
