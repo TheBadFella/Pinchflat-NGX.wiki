@@ -52,6 +52,14 @@ When a video has a saved original, open **Watch details** and choose **Compare v
 
 The app reads both files locally. Comparison leaves the files and watch protection intact. If comparison is unavailable, check that the current file and saved archive are still mounted and readable. Use **Download original** to save a copy of the verified original.
 
+### Restore the saved original as the active video (upcoming)
+
+Available on `dev` in [PR #457](https://github.com/TheBadFella/Pinchflat-NGX/pull/457), merged as [`4b34d1ac`](https://github.com/TheBadFella/Pinchflat-NGX/commit/4b34d1acda580369b661631424f1d8a6d027cbb5).
+
+From the video page, open **Watch details**, select **Restore original** and confirm. Check **Activity** for the result. The job verifies the saved original, stages it locally and replaces the current video and its associated files as one recoverable operation. The saved archive and watch protection stay in place. Use **Compare versions** to check the active file after the job finishes.
+
+The active file and the saved original must have the same file extension and set of associated files. Allow room for the staged copies. If the layouts differ, use **Download original** to save the archive separately. If a file changes after the confirmation or the job reports a recovery error, check the logs and keep the files in place while recovery runs. Open a new confirmation if an earlier one expired.
+
 ## End watch protection
 
 1. Download any saved original and associated files you want to keep.
