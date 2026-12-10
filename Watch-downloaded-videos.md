@@ -44,6 +44,14 @@ Allow space for the original, staged replacement and temporary recovery copies. 
 
 The open window and incident holds protect active media from automatic cleanup. Expiry stops polling, keeps saved originals and retains incident holds. Without an incident hold, the current download can become eligible for normal cutoff/retention cleanup after the window ends. Manual protection settings remain independent. See [Retention and protection](Retention-and-protection).
 
+### Compare the current and saved versions (upcoming)
+
+Available on `dev` in [PR #455](https://github.com/TheBadFella/Pinchflat-NGX/pull/455), merged as [`ec5915bc`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ec5915bc67385fd07ef7daa47037f401eb810158).
+
+When a video has a saved original, open **Watch details** and choose **Compare versions**. The table shows the current file and the verified saved original side by side. It highlights differences in reported values, such as 1920 × 1080 on the current file and 3840 × 2160 on the saved original. It also shows frame rate, codecs, bitrates, dynamic range, audio channels, duration, size and download dates. A value appears as **Unknown** when it is unavailable.
+
+The app reads both files locally. Comparison leaves the files and watch protection intact. If comparison is unavailable, check that the current file and saved archive are still mounted and readable. Use **Download original** to save a copy of the verified original.
+
 ## End watch protection
 
 1. Download any saved original and associated files you want to keep.
