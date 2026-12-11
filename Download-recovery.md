@@ -92,6 +92,8 @@ Back up, upgrade and allow the automatic startup migration to finish, then retry
 
 Forced replacements and automatic quality upgrades stage the new artifact while keeping the existing media file available. The old copy is replaced only after the new artifact is completed and transferred into place. Pausing or stopping a source also cancels its replacement downloads.
 
+**Upcoming on `dev` at `c3510d2b` ([PR #464](https://github.com/TheBadFella/Pinchflat-NGX/pull/464)).** If the replacement lands at a new path and another acquisition still uses the old path, the old file stays available to that acquisition. This also protects sidecars that another record still references.
+
 With `DOWNLOAD_STAGING_PATH` set, the configured staging directory is used. Without it, replacement downloads use `.pinchflat-replacements` under the media root. Initial downloads retain their normal direct-to-library behavior when staging is unset.
 
 Allow enough space for the old and new copies at the same time. A failed or interrupted replacement preserves the old copy; correct the failure before retrying. Startup cleanup removes eligible inactive staging attempts using the existing one-day threshold and active-item protection. Do not delete staging directories belonging to active jobs.

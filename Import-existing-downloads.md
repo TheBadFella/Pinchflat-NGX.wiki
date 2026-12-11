@@ -16,6 +16,18 @@ Preview tokens expire after 15 minutes. Applying an import rescans the source an
 
 Database migration from an original Pinchflat installation remains separate. Use that route when you already have its database, rather than importing the same files as a new library.
 
+## Import a channel that YouTube no longer serves
+
+**Upcoming on `dev` at `34e08206` ([PR #463](https://github.com/TheBadFella/Pinchflat-NGX/pull/463)).**
+
+1. Open **Sources > New Source > Add Archived Channel**. Enter the channel name and the YouTube channel ID beginning with `UC`, choose a media profile, and select **Create Archived Channel**. You can add a description here and [upload a source poster](Source-settings#custom-posters) later.
+2. On **Import Downloads**, enter the folder relative to the downloads mount. Select **Preview Import**, review the matches, then select **Import Matching Files**.
+3. Open the source and check the imported videos. Use **Reconcile Files** to preview any local path changes before applying them.
+
+For example, `episode.mp4` and `episode.info.json` go in the same folder. A sidecar for a video published 8 December 2025 needs the matching channel ID, the video ID, the title, and the upload date `20251208`. The import uses that date and records the existing file in place. An NFO or filename by itself does not provide enough information for this import.
+
+The archive can be created and imported offline. See [archived channel settings](Source-settings#archived-channels) for what the source can do and how to activate it if it returns.
+
 <a id="relink-moved-files-upcoming"></a>
 
 ## Relink moved files

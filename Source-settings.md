@@ -283,6 +283,16 @@ To keep one folder no matter what the channel calls itself, type the source's na
 
 **Upcoming, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425) ([issue #419](https://github.com/TheBadFella/Pinchflat-NGX/issues/419)):** Applying the reconciliation could hang, and while it did, deleting a source never finished until the container restarted. Both are fixed; see [Bulk source management](Bulk-source-management#delete-sources).
 
+## Archived channels
+
+**Upcoming on `dev` at `34e08206` ([PR #463](https://github.com/TheBadFella/Pinchflat-NGX/pull/463)).**
+
+[Add an archived channel](Import-existing-downloads#import-a-channel-that-youtube-no-longer-serves) to keep a local library for a YouTube channel you cannot reach. An archived channel can import and serve existing files. Reconcile Files uses local information and can move files after you review the plan. Automatic indexing, monitoring, downloading, and retention cleanup are disabled while the channel is archived.
+
+To archive an existing YouTube channel, open its **Actions** menu and choose **Archive Channel**. If work is running for the channel, let it finish and try again. Its files and library records are kept.
+
+If the channel returns, open the archive and choose **Activate on YouTube**. Pinchflat-ngx checks that YouTube resolves the same channel ID before enabling indexing. Automatic downloads stay off until you enable them.
+
 ## When YouTube removes a source
 
 **Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362). Not included in stable 2026.11.3.**
