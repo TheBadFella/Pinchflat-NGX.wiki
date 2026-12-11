@@ -34,7 +34,7 @@ Only one discovery scan can be queued or running at a time.
 
 **Upcoming, [Discovery validation](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** Channel validation reads the channel page without inspecting its latest upload. The scan log includes `checked`, the number of channel lookups attempted, and `validated`, the number of distinct eligible channels returned by those lookups.
 
-**Upcoming, [PR #409](https://github.com/TheBadFella/Pinchflat-NGX/pull/409):** When **Discover Featured Channels** is enabled, a scan also reads the featured channels of up to 10 current suggestions, chosen at random each scan. These suggestions show "Featured by a suggested channel" as their evidence and score below channels featured or mentioned by your own sources. Suggestions found this way are not used to find more, so every suggestion stays within two steps of your sources. Blocked channels and channels you already have are not used. This helps libraries where most channels your sources feature or mention are already subscribed.
+**Upcoming, [PR #409](https://github.com/TheBadFella/Pinchflat-NGX/pull/409):** When **Discover Featured Channels** is enabled, a regular scan also reads the featured channels of up to 10 current suggestions, chosen at random each scan. These suggestions show "Featured by a suggested channel" as their evidence and score below channels featured or mentioned by your own sources. Regular scans stop within two steps of your sources. **Load more** can look further, as described below. This helps libraries where most channels your sources feature or mention are already subscribed.
 
 **Upcoming, [PR #428](https://github.com/TheBadFella/Pinchflat-NGX/pull/428):** Mention scans select up to 100 sources in random order rather than the first 100 by ID, so repeated scans of libraries over 100 sources reach different sources. Handle matching follows YouTube rules (3-30 characters starting with a letter or digit).
 
@@ -47,6 +47,8 @@ Only one discovery scan can be queued or running at a time.
 Discovery shows up to 12 suggestions on the first page, ordered by score. Click **Load more** to show the next saved suggestions. If all saved suggestions are visible, **Load more** queues a scan. Blocking a channel frees its slot for a saved suggestion or queues one scan if there is no replacement. **Blocked channels** is only a Discovery list. Click **Unblock** to let a channel appear again.
 
 **Upcoming, [PR #428](https://github.com/TheBadFella/Pinchflat-NGX/pull/428):** When **Load more** queues a scan and it finds no channel that was not already suggested, the status notice explains that Discovery reads your sources' descriptions and featured channels, so adding sources gives it more to work with.
+
+**Upcoming, [PR #466](https://github.com/TheBadFella/Pinchflat-NGX/pull/466).** After you reach the end of the saved suggestions, **Load more** checks up to ten suggestions that were found through featured channels. It starts with channels it has never checked and waits 24 hours before revisiting a channel. If those featured pages yield no eligible new suggestions, Discovery searches YouTube for video titles that name one of those channels in a collaboration. It validates new channels before showing them and skips saved, subscribed, and blocked channels. **Discover Featured Channels** must be enabled for this wider search. The number of results depends on the public links and videos available for those suggestions.
 
 ## Scheduled scans
 
