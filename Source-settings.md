@@ -116,6 +116,8 @@ If people have submitted or corrected SponsorBlock segments since you downloaded
 
 The action is available for downloaded MP4 and MKV files when the source has at least one **Mark** category and no **Remove** categories. Pinchflat skips protected downloads and videos protected by Media Watch. For an older file that already contains SponsorBlock chapters, Pinchflat needs either the saved native chapter list or a matching yt-dlp metadata sidecar. If it cannot verify the native chapters, it leaves the file untouched.
 
+**Upcoming on `dev` at `6bc8ba06` ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** The refresh skips a file shared with another library record. Both records would play the changed chapters.
+
 #### Schedule chapter refreshes (upcoming)
 
 **Upcoming on `dev` at `042b6bc3`, [PR #459](https://github.com/TheBadFella/Pinchflat-NGX/pull/459).**

@@ -54,6 +54,8 @@ The app reads both files locally. Comparison leaves the files and watch protecti
 
 ### Restore the saved original as the active video (upcoming)
 
+**Upcoming on `dev` at `6bc8ba06` ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** Restore stops if another library record uses one of the files it would replace. The current files and saved original stay available.
+
 Available on `dev` in [PR #457](https://github.com/TheBadFella/Pinchflat-NGX/pull/457), merged as [`4b34d1ac`](https://github.com/TheBadFella/Pinchflat-NGX/commit/4b34d1acda580369b661631424f1d8a6d027cbb5).
 
 From the video page, open **Watch details**, select **Restore original** and confirm. Check **Activity** for the result. The job verifies the saved original, stages it locally and replaces the current video and its associated files as one recoverable operation. The saved archive and watch protection stay in place. Use **Compare versions** to check the active file after the job finishes.

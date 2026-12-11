@@ -94,6 +94,8 @@ Forced replacements and automatic quality upgrades stage the new artifact while 
 
 **Upcoming on `dev` at `c3510d2b` ([PR #464](https://github.com/TheBadFella/Pinchflat-NGX/pull/464)).** If the replacement lands at a new path and another acquisition still uses the old path, the old file stays available to that acquisition. This also protects sidecars that another record still references.
 
+**Upcoming on `dev` at `6bc8ba06` ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** A new download of a YouTube video already recorded by another source uses a temporary directory, even when optional staging is off. A staged download stops if another library record uses one of its destination paths. To download a separate copy, change **Output path template override** on the source and retry. Both records keep their existing paths when a replacement stops.
+
 With `DOWNLOAD_STAGING_PATH` set, the configured staging directory is used. Without it, replacement downloads use `.pinchflat-replacements` under the media root. Initial downloads retain their normal direct-to-library behavior when staging is unset.
 
 Allow enough space for the old and new copies at the same time. A failed or interrupted replacement preserves the old copy; correct the failure before retrying. Startup cleanup removes eligible inactive staging attempts using the existing one-day threshold and active-item protection. Do not delete staging directories belonging to active jobs.
