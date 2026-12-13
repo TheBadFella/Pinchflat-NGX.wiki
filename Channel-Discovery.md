@@ -50,6 +50,14 @@ Discovery shows up to 12 suggestions on the first page, ordered by score. Click 
 
 **Upcoming, [PR #466](https://github.com/TheBadFella/Pinchflat-NGX/pull/466).** After you reach the end of the saved suggestions, **Load more** checks up to ten suggestions that were found through featured channels. It starts with channels it has never checked and waits 24 hours before revisiting a channel. If those featured pages yield no eligible new suggestions, Discovery searches YouTube for video titles that name one of those channels in a collaboration. It validates new channels before showing them and skips saved, subscribed, and blocked channels. **Discover Featured Channels** must be enabled for this wider search. The number of results depends on the public links and videos available for those suggestions.
 
+**Upcoming, [PR #470](https://github.com/TheBadFella/Pinchflat-NGX/pull/470).** Discovery gives more weight to channels your sources feature, channels that several sources mention and channels that share topics with your library. Mention scans now read only descriptions from your sources and their saved metadata.
+
+When a suggestion leads to another channel, Discovery checks the new channel against your library. It looks for one shared word in the channel name or two words in its description that match the same source. It ignores links, handles, short words and some common words. For collaboration searches, the channel name must follow a credit such as “with” or “featuring” in the video title.
+
+The comparison runs locally using names and descriptions from up to 500 of the newest sources and up to 1,000 recently indexed video titles. If there are no usable words, Discovery relies on channel links and credits alone. A scan can return fewer results or miss channels that use different vocabulary.
+
+Existing cards stay visible. To compare results, use **Scan now** and then **Load more** until a scan runs. Look at the new cards and use **Block** to hide any older suggestions you no longer want.
+
 ## Scheduled scans
 
 Scheduled discovery is off by default.
