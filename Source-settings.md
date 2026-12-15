@@ -118,6 +118,8 @@ The action is available for downloaded MP4 and MKV files when the source has at 
 
 **Upcoming on `dev` at `6bc8ba06` ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** The refresh skips a file shared with another library record. Both records would play the changed chapters.
 
+**Upcoming on `dev` in [PR #480](https://github.com/TheBadFella/Pinchflat-NGX/pull/480).** The chapter refresh preserves embedded MP4 cover images. It verifies the copied streams before replacing the library file.
+
 #### Schedule chapter refreshes (upcoming)
 
 **Upcoming on `dev` at `042b6bc3`, [PR #459](https://github.com/TheBadFella/Pinchflat-NGX/pull/459).**

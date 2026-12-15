@@ -28,6 +28,8 @@ For example, `episode.mp4` and `episode.info.json` go in the same folder. A side
 
 The archive can be created and imported offline. See [archived channel settings](Source-settings#archived-channels) for what the source can do and how to activate it if it returns.
 
+**Upcoming on `dev` in [PR #480](https://github.com/TheBadFella/Pinchflat-NGX/pull/480).** For archived sources, **Reconcile Files** can render the path from a sidecar that omits the list of available download formats. It uses the local media extension for the proposed filename. Native archive layouts need a compatible `.info.json` beside each media file.
+
 <a id="relink-moved-files-upcoming"></a>
 
 ## Relink moved files
