@@ -79,7 +79,7 @@ environment:
 
 This example runs cleanup every four hours in Berlin time. Recreate the application container after changing its environment. The defaults are daily at **01:00 UTC**. `TZ` / `TIMEZONE` do not change this schedule. Invalid or empty retention schedule values prevent startup; inspect container logs if startup fails.
 
-See [Environment variables](Environment-Variables#retention-schedule) for the reference. Other scheduled jobs retain their own schedules.
+See [Environment variables](Environment-Variables#retention-schedule) for the reference. On **2026.11.3**, quality upgrades, Discovery and SQLite compaction have fixed schedules. The [upcoming maintenance schedule overrides](Environment-Variables#maintenance-schedules-upcoming) let you set those jobs to run while your container is up.
 
 Automatic quality upgrades skip media already eligible for retention cleanup, including media that expires while its upgrade waits in the queue. Protected media remains eligible for upgrades; forced downloads retain their override.
 

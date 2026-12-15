@@ -56,7 +56,21 @@ Available in **2026.10.19**. These variables schedule existing cleanup rules; th
 | `RETENTION_CRON`     | `0 1 * * *` | Five-field cron expression; default is daily at 01:00 in the retention timezone. |
 | `RETENTION_TIMEZONE` | `Etc/UTC`   | IANA timezone for retention scheduling, independent of `TZ` / `TIMEZONE`.        |
 
-Recreate the container after changing these values. Invalid or empty values prevent startup. Other scheduled jobs retain their own schedules. For an example and the distinction between publication cutoff, download age and protection, see [retention and protection](Retention-and-protection).
+Recreate the container after changing these values. Invalid or empty values prevent startup. For an example and the distinction between publication cutoff, download age and protection, see [retention and protection](Retention-and-protection).
+
+## Maintenance schedules (upcoming)
+
+These overrides are on `dev` in [PR #479](https://github.com/TheBadFella/Pinchflat-NGX/pull/479) and are planned for **2026.12.0**. On **2026.11.3**, these jobs use the fixed schedules shown in the default column.
+
+| Variable | Default (UTC) | Job |
+| --- | --- | --- |
+| `QUALITY_UPGRADE_CRON` | `0 2 * * *` | Automatic quality checks, daily at 02:00. |
+| `DISCOVERY_CRON` | `0 3 * * *` | Discovery refresh, daily at 03:00. Enable Discovery in Settings first. |
+| `DB_COMPACTION_CRON` | `0 3 1 * *` | SQLite database compaction at 03:00 on the first day of each month. |
+
+Use five-field cron expressions and recreate the application container after editing its environment. These schedules use UTC. `RETENTION_TIMEZONE` applies only to retention. Invalid or empty values for applicable jobs prevent startup.
+
+If you turn the container off at night, set a schedule within its usual uptime. For example, `QUALITY_UPGRADE_CRON: '0 15 * * *'` runs automatic quality checks at 15:00 UTC daily. Oban skips occurrences while the container is stopped.
 
 ## Proxy, cookies and iframe controls
 
