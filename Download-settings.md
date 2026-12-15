@@ -147,6 +147,14 @@ Once set, the default profile is preselected in **Sources > New Source**, **Brow
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
 
+## Keep audio and video in sync after a SponsorBlock cut (upcoming)
+
+**Upcoming in 2026.12.0** ([PR #482](https://github.com/TheBadFella/Pinchflat-NGX/pull/482)).
+
+If a downloaded MP4 falls out of sync where a SponsorBlock segment was removed, open **Media Profiles > Edit > SponsorBlock Options** and turn on **Accurate SponsorBlock cuts** ([#467](https://github.com/TheBadFella/Pinchflat-NGX/issues/467)). Keep **Media Container** blank for MP4 or set it to `mp4`, and choose the categories to remove. Sources can still override the profile's removal categories. [SponsorBlock source settings](Source-settings#sponsorblock-overrides-upcoming)
+
+When yt-dlp removes a segment, FFmpeg drops frames outside the kept sections and re-encodes the MP4 to H.264 and AAC. This can take considerably longer at 4K. Profiles start with the setting off. For an affected download, save the profile, open the video and choose **Actions > Force Download**. Wait for the download to finish, then play across the cut. If you prefer to keep the original encoding and still be able to skip a segment, choose **Mark These Segments as Chapters** for that category instead.
+
 <a id="upcoming-preserve-uploaded-youtube-cookies"></a>
 
 ## Preserve uploaded YouTube cookies
