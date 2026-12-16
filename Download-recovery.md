@@ -72,9 +72,11 @@ When a YouTube live broadcast concludes, YouTube processes the recording before 
 - Once YouTube completes processing, a subsequent scheduled check or manual retry downloads the recording normally.
 
 
-## Recover a removed YouTube video from the Internet Archive (upcoming)
+<a id="recover-a-removed-youtube-video-from-the-internet-archive-upcoming"></a>
 
-Available on `dev` in [PR #456](https://github.com/TheBadFella/Pinchflat-NGX/pull/456), merged as [`459cb219`](https://github.com/TheBadFella/Pinchflat-NGX/commit/459cb219b141e988e240dfe7d6a26907e6ca3efc).
+## Recover a removed YouTube video from the Internet Archive
+
+Available in 2026.12.0 ([PR #456](https://github.com/TheBadFella/Pinchflat-NGX/pull/456), commit [`459cb219`](https://github.com/TheBadFella/Pinchflat-NGX/commit/459cb219b141e988e240dfe7d6a26907e6ca3efc)).
 
 Pinchflat-ngx can try the Internet Archive when YouTube explicitly reports that an indexed video has been removed. Turn on [`WAYBACK_FALLBACK_ENABLED`](Environment-Variables#optional-download-helpers), restart the container and retry the item's download. The video needs a saved publication date and no previous completed download. This applies to video profiles without a Media Watch window.
 
@@ -92,9 +94,9 @@ Back up, upgrade and allow the automatic startup migration to finish, then retry
 
 Forced replacements and automatic quality upgrades stage the new artifact while keeping the existing media file available. The old copy is replaced only after the new artifact is completed and transferred into place. Pausing or stopping a source also cancels its replacement downloads.
 
-**Upcoming on `dev` at `c3510d2b` ([PR #464](https://github.com/TheBadFella/Pinchflat-NGX/pull/464)).** If the replacement lands at a new path and another acquisition still uses the old path, the old file stays available to that acquisition. This also protects sidecars that another record still references.
+**Available in 2026.12.0 ([PR #464](https://github.com/TheBadFella/Pinchflat-NGX/pull/464)).** If the replacement lands at a new path and another acquisition still uses the old path, the old file stays available to that acquisition. This also protects sidecars that another record still references.
 
-**Upcoming on `dev` at `6bc8ba06` ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** A new download of a YouTube video already recorded by another source uses a temporary directory, even when optional staging is off. A staged download stops if another library record uses one of its destination paths. To download a separate copy, change **Output path template override** on the source and retry. Both records keep their existing paths when a replacement stops.
+**Available in 2026.12.0 ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** A new download of a YouTube video already recorded by another source uses a temporary directory, even when optional staging is off. A staged download stops if another library record uses one of its destination paths. To download a separate copy, change **Output path template override** on the source and retry. Both records keep their existing paths when a replacement stops.
 
 With `DOWNLOAD_STAGING_PATH` set, the configured staging directory is used. Without it, replacement downloads use `.pinchflat-replacements` under the media root. Initial downloads retain their normal direct-to-library behavior when staging is unset.
 
@@ -106,7 +108,7 @@ See [Environment variables](Environment-Variables#optional-download-helpers) for
 
 ### Upgrade Resolution vs. Redownload Existing
 
-**Upcoming, [PR #368](https://github.com/TheBadFella/Pinchflat-NGX/pull/368) for [issue #348](https://github.com/TheBadFella/Pinchflat-NGX/issues/348). Not included in stable 2026.11.3.**
+**Available in 2026.12.0, [PR #368](https://github.com/TheBadFella/Pinchflat-NGX/pull/368) for [issue #348](https://github.com/TheBadFella/Pinchflat-NGX/issues/348).**
 
 Each new download records its downloaded resolution and codecs (**Downloaded as**) and the highest resolution and video codecs YouTube offered at download time (**YouTube offered**) on the media item page.
 
@@ -119,7 +121,7 @@ When you raise a media profile's preferred resolution or when YouTube finishes p
 
 ### Upgrade Video Quality
 
-**Upcoming, [codec-aware quality upgrades](https://github.com/TheBadFella/Pinchflat-NGX/pull/380).**
+**Available in 2026.12.0, [codec-aware quality upgrades](https://github.com/TheBadFella/Pinchflat-NGX/pull/380).**
 
 **Upgrade Video Quality** replaces **Upgrade Resolution** in the source's **Actions** menu and in bulk source actions. It asks yt-dlp what it would download with the source's options. It queues a replacement when the selected resolution is higher and within the profile's target. At the same resolution, it can queue a replacement when a selected codec ranks higher and neither configured video nor audio codec preference gets worse. Audio-only profiles are skipped.
 
@@ -129,7 +131,7 @@ For example, if your video codec order is VP9, AVC, AV1 and a downloaded AV1 vid
 
 ### Automatic quality check
 
-**Upcoming, [PR #415](https://github.com/TheBadFella/Pinchflat-NGX/pull/415), [PR #427](https://github.com/TheBadFella/Pinchflat-NGX/pull/427) and [issue #413](https://github.com/TheBadFella/Pinchflat-NGX/issues/413). Not included in stable 2026.11.3.**
+**Available in 2026.12.0, [PR #415](https://github.com/TheBadFella/Pinchflat-NGX/pull/415), [PR #427](https://github.com/TheBadFella/Pinchflat-NGX/pull/427) and [issue #413](https://github.com/TheBadFella/Pinchflat-NGX/issues/413).**
 
 In a media profile under **Retention and Redownload**, **Check for a better version after (minutes)** lets Pinchflat-ngx check a freshly downloaded video once after a waiting period and replace it only if a better version is now available.
 

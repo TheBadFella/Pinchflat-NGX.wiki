@@ -5,7 +5,7 @@ Applies to **2026.11.0**. Use this page to locate existing download settings; us
 ## Choose the setting in the right place
 
 1. In **Settings**, use **Cookies** for the shared cookie file, **Extractor** for API/concurrency controls, and **yt-dlp** for extractor update/configuration options.
-2. Open the source's **Edit** form for its Cookie Behaviour, player client, availability rules and profile. In 2026.11.2, switch to Advanced editing mode if needed; 2026.11.3 and later show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
+2. Open the source's **Edit** form for its Cookie Behaviour, player client, availability rules and profile. In 2026.11.2, switch to Advanced editing mode if needed; 2026.11.3 and later show every setting, see [Find settings in long forms](Download-settings#upcoming-settings-navigation).
 3. Save changes, then check the next indexing or download job. Provider requirements still apply; changing a setting does not grant access to restricted media.
 
 <a id="upcoming-settings-navigation"></a>
@@ -20,8 +20,8 @@ The source form, the media profile form and **Settings** share the same navigati
 
 - A section list sits beside the form on wide screens and as a row of section buttons above it on phones. The section you are reading uses the same selected tint as the main menu. Each section is its own card, and the list shows section names only.
 - **Find a setting** filters the page to matching settings. Every word you type must match. A section's name, such as "storage" or "extractor", shows all of its settings. A match inside a closed group opens that group.
-- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card from 2026.11.3](#upcoming-settings-save-controls). **Upcoming on `dev` in [PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61), not in stable 2026.11.3:** on wide screens, **Save source**, **Save media profile** and **Save changes** sit under the section list instead, with a count of unsaved changes such as "1 unsaved change". The count compares each field with how it was when you started editing, so undoing an edit lowers it again. On phones and tablets the bottom bar (or the Settings card) stays and shows the same count.
-- **Upcoming on `dev` in [PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61):** confirmations such as "Source updated successfully." appear as a small toast in the lower-right corner instead of a banner at the top of the page. It fades after 5 seconds (errors after 10), pauses while you point at it, and has a close button.
+- **Save** stays at the bottom of the source and media profile forms while you scroll. The main Settings page has a [floating save card from 2026.11.3](#upcoming-settings-save-controls). **Available in 2026.12.0, [PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61), not in stable 2026.11.3:** on wide screens, **Save source**, **Save media profile** and **Save changes** sit under the section list instead, with a count of unsaved changes such as "1 unsaved change". The count compares each field with how it was when you started editing, so undoing an edit lowers it again. On phones and tablets the bottom bar (or the Settings card) stays and shows the same count.
+- **Available in 2026.12.0, [PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61):** confirmations such as "Source updated successfully." appear as a small toast in the lower-right corner instead of a banner at the top of the page. It fades after 5 seconds (errors after 10), pauses while you point at it, and has a close button.
 - On/off settings show the label and help text beside the switch; selecting the label also flips the switch.
 - A field id after `#` in the address opens the page on that field, for example `/settings#settings-form_plex_url` or `/sources/12/edit#source_retention_period_days`. The field is focused and a bar appears beside it for about two seconds.
 
@@ -46,7 +46,7 @@ Minimum/maximum duration, audio track language, media container and the codec pr
 
 **Available in 2026.11.3, [PR #345](https://github.com/TheBadFella/Pinchflat-NGX/pull/345).** In stable 2026.11.2, use **Save Settings** at the bottom of the page.
 
-Change a setting to show the **Unsaved changes** card in the lower-right corner, then select **Save changes**. **Upcoming on `dev` ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** on wide screens **Save changes** is always under the section list, with the unsaved count below it, and the card appears only on phones and tablets. If you restore the saved values before submitting, the card disappears. A successful save shows a brief **Settings saved** toast. If a field has an error, correct it and select **Save changes** again.
+Change a setting to show the **Unsaved changes** card in the lower-right corner, then select **Save changes**. **Available in 2026.12.0 ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** on wide screens **Save changes** is always under the section list, with the unsaved count below it, and the card appears only on phones and tablets. If you restore the saved values before submitting, the card disappears. A successful save shows a brief **Settings saved** toast. If a field has an error, correct it and select **Save changes** again.
 
 ## Custom yt-dlp options for a profile, source or video
 
@@ -111,7 +111,7 @@ In addition to manual file editing on disk, custom yt-dlp options can be managed
 
 Home history and source media lists show local video artwork in 16:9 frames in their card and table layouts. To save artwork for future downloads, enable **Download Thumbnail** on the media profile. Existing items display their saved thumbnail when one is available; changing the profile setting does not backfill missing images just by opening the library.
 
-**Upcoming on `dev` in [PR #358](https://github.com/TheBadFella/Pinchflat-NGX/pull/358) for [issue #356](https://github.com/TheBadFella/Pinchflat-NGX/issues/356):** downloaded videos also show artwork when **Download Thumbnail** is off, for example with only **Embed Thumbnail** on. Every completed download keeps an internal copy of its thumbnail with the video's metadata under `/config`, and the library uses that copy when no thumbnail file is saved beside the video. Existing downloads show it without being downloaded again when that copy was saved; if the thumbnail fetch failed at download time, the placeholder remains. Nothing is read from or written to the video file or its folder. Videos that have not been downloaded still show the placeholder. On 2026.11.3, enable **Download Thumbnail** to see library artwork.
+**Available in 2026.12.0, [PR #358](https://github.com/TheBadFella/Pinchflat-NGX/pull/358) for [issue #356](https://github.com/TheBadFella/Pinchflat-NGX/issues/356):** downloaded videos also show artwork when **Download Thumbnail** is off, for example with only **Embed Thumbnail** on. Every completed download keeps an internal copy of its thumbnail with the video's metadata under `/config`, and the library uses that copy when no thumbnail file is saved beside the video. Existing downloads show it without being downloaded again when that copy was saved; if the thumbnail fetch failed at download time, the placeholder remains. Nothing is read from or written to the video file or its folder. Videos that have not been downloaded still show the placeholder. On 2026.11.3, enable **Download Thumbnail** to see library artwork.
 
 An item with no saved thumbnail, or a thumbnail file that cannot be loaded, shows a film-icon placeholder. Browsing does not fetch replacement artwork from YouTube. Sorting or paging should keep each image and its fallback associated with the correct video. These display changes do not start downloads or modify media files.
 
@@ -141,15 +141,17 @@ Once set, the default profile is preselected in **Sources > New Source**, **Brow
 - Treat YouTube rate limits and similar bot-challenge responses as transient, not as a permanent download block.
 - Select stable, nightly, frozen-nightly, fallback, or pinned yt-dlp update policies.
 - Maintain global extra yt-dlp options through Settings, or use [scoped config files](#custom-yt-dlp-options-for-a-profile-source-or-video) for one profile, source or video.
-- Configure source-specific cookie behavior where authentication requirements differ. **Settings > Default Cookie Behavior for New Sources** applies to New Source, Browse and, from [PR #437](https://github.com/TheBadFella/Pinchflat-NGX/pull/437) (upcoming), Import Sources and API-created sources that don't set one. The same PR adds a [Cookie Behaviour bulk action](Bulk-source-management#click-twice-confirmation).
-- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Available in 2026.11.3 ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming). **Also upcoming on `dev` ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), issue #324):** set a [default media profile](#default-media-profile-upcoming) so **New Source**, **Browse**, and subscription imports preselect it automatically.
+- Configure source-specific cookie behavior where authentication requirements differ. **Settings > Default Cookie Behavior for New Sources** applies to New Source, Browse and, from 2026.12.0 ([PR #437](https://github.com/TheBadFella/Pinchflat-NGX/pull/437)), Import Sources and API-created sources that don't set one. The same PR adds a [Cookie Behaviour bulk action](Bulk-source-management#click-twice-confirmation).
+- Use media profiles for format, naming, subtitles, SponsorBlock, and related download choices. **Available in 2026.11.3 ([PR #305](https://github.com/TheBadFella/Pinchflat-NGX/pull/305), issue #286):** individual sources can override or disable the media profile's SponsorBlock categories without duplicating profiles. See [SponsorBlock overrides in Source settings](Source-settings#sponsorblock-overrides-upcoming). **Also in 2026.11.3 ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), issue #324):** set a [default media profile](#default-media-profile-upcoming) so **New Source**, **Browse**, and subscription imports preselect it automatically.
 - Preserve structured error text and queue state for diagnostics and retry workflows.
 - Optionally complete downloads on local disk, then transfer finished files to the media library. See `DOWNLOAD_STAGING_PATH` in [Environment Variables](Environment-Variables).
 - Optionally send yt-dlp through a bgutil-compatible PO-token provider. See `POT_PROVIDER_URL` in [Environment Variables](Environment-Variables) and [Diagnostics](Diagnostics).
 
-## Keep audio and video in sync after a SponsorBlock cut (upcoming)
+<a id="keep-audio-and-video-in-sync-after-a-sponsorblock-cut-upcoming"></a>
 
-**Upcoming in 2026.12.0** ([PR #482](https://github.com/TheBadFella/Pinchflat-NGX/pull/482)).
+## Keep audio and video in sync after a SponsorBlock cut
+
+**Available in 2026.12.0** ([PR #482](https://github.com/TheBadFella/Pinchflat-NGX/pull/482)).
 
 If a downloaded MP4 falls out of sync where a SponsorBlock segment was removed, open **Media Profiles > Edit > SponsorBlock Options** and turn on **Accurate SponsorBlock cuts** ([#467](https://github.com/TheBadFella/Pinchflat-NGX/issues/467)). Keep **Media Container** blank for MP4 or set it to `mp4`, and choose the categories to remove. Sources can still override the profile's removal categories. [SponsorBlock source settings](Source-settings#sponsorblock-overrides-upcoming)
 
@@ -239,7 +241,7 @@ Changing the width affects later downloads only. Existing files keep their names
 
 ## Name episodes from numbers in video titles
 
-**Upcoming: merged into `dev` in [PR #391](https://github.com/TheBadFella/Pinchflat-NGX/pull/391), commit [`4cdacb8`](https://github.com/TheBadFella/Pinchflat-NGX/commit/4cdacb864151e2b274abb4d00264f8c31c476cfa). Not included in stable 2026.11.3.**
+**Available in 2026.12.0, [PR #391](https://github.com/TheBadFella/Pinchflat-NGX/pull/391), commit [`4cdacb8`](https://github.com/TheBadFella/Pinchflat-NGX/commit/4cdacb864151e2b274abb4d00264f8c31c476cfa).**
 
 Some shows put the real episode number in the video title, for example `My Show - Episode 2301 - Full Episode`. Two template variables use that number instead of the upload date:
 
@@ -365,9 +367,9 @@ Unticked codecs are listed below in yt-dlp's own order and are not part of the p
 
 <a id="per-profile-codec-preferences-upcoming"></a>
 
-### Per-profile codec preferences (upcoming)
+### Per-profile codec preferences
 
-**Upcoming, [PR #412](https://github.com/TheBadFella/Pinchflat-NGX/pull/412), merged into `dev` as [`fad1a7d`](https://github.com/TheBadFella/Pinchflat-NGX/commit/fad1a7de931e8a572ac6dcdbe2b7191544c7941c). Not in a stable release yet.** This addresses part of [issue #388](https://github.com/TheBadFella/Pinchflat-NGX/issues/388).
+**Available in 2026.12.0, [PR #412](https://github.com/TheBadFella/Pinchflat-NGX/pull/412), merged into `dev` as [`fad1a7d`](https://github.com/TheBadFella/Pinchflat-NGX/commit/fad1a7de931e8a572ac6dcdbe2b7191544c7941c).** This addresses part of [issue #388](https://github.com/TheBadFella/Pinchflat-NGX/issues/388).
 
 A media profile can use its own codec order instead of the one in Settings:
 

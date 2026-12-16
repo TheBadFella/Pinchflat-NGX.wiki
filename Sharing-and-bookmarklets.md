@@ -8,7 +8,7 @@ These are two separate flows: the bookmarklet does not need a share token, and t
 
 ## Share from Android
 
-**Upcoming in the next stable release, [PR #433](https://github.com/TheBadFella/Pinchflat-NGX/pull/433), contributed by [@Asinin3](https://github.com/Asinin3). Not included in stable 2026.11.3.**
+**Available in 2026.12.0, [PR #433](https://github.com/TheBadFella/Pinchflat-NGX/pull/433), contributed by [@Asinin3](https://github.com/Asinin3).**
 
 Install Pinchflat-ngx as a web app to add it to Android's share sheet. This opens **New Source** for review; sharing a link does not save a source or start a download.
 
@@ -72,13 +72,13 @@ Open the userscript manager's menu on YouTube to change **Skip upcoming streams 
 
 <a id="youtube-quick-add-source-status-upcoming"></a>
 
-**Upcoming in userscript 1.5.0 ([#390](https://github.com/TheBadFella/Pinchflat-NGX/pull/390)).** With **Mark sources already in Pinchflat** enabled, click a green check to open the existing source. On channel pages, the green check stays visible on video and playlist thumbnails you’ve already added as sources.
+**Available in userscript 1.5.0 ([#390](https://github.com/TheBadFella/Pinchflat-NGX/pull/390)).** With **Mark sources already in Pinchflat** enabled, click a green check to open the existing source. On channel pages, the green check stays visible on video and playlist thumbnails you’ve already added as sources.
 
 A purple check next to a channel name means you’ve added a playlist or video from that channel. Click it to add the whole channel. On a video’s watch page, open the Pinchflat button and choose **Channel** to view an existing channel source. Use **Video** to open **New Source** when you want to add that video on its own.
 
 <a id="youtube-channel-tab-reloads-upcoming"></a>
 
-**Upcoming in userscript 1.5.1 ([#398](https://github.com/TheBadFella/Pinchflat-NGX/pull/398), contributed by [@Asinin3](https://github.com/Asinin3)).** The channel button also appears when you reload a channel tab or open its link directly and YouTube rewrites the address to an older custom URL, such as `/carbotanimations/videos`. The script uses the page's canonical channel ID, with the handle in the channel header as a fallback. A display name that looks like another handle does not change which channel is added.
+**Available in userscript 1.5.1 ([#398](https://github.com/TheBadFella/Pinchflat-NGX/pull/398), contributed by [@Asinin3](https://github.com/Asinin3)).** The channel button also appears when you reload a channel tab or open its link directly and YouTube rewrites the address to an older custom URL, such as `/carbotanimations/videos`. The script uses the page's canonical channel ID, with the handle in the channel header as a fallback. A display name that looks like another handle does not change which channel is added.
 
 Reinstall the script from **Settings → API & Access** after upgrading if your userscript manager does not update it automatically.
 

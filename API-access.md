@@ -36,7 +36,7 @@ During legacy or PostgreSQL migration review, management API writes are held wit
 
 ## List or create sources
 
-**Upcoming, [PR #377](https://github.com/TheBadFella/Pinchflat-NGX/pull/377).**
+**Available in 2026.12.0, [PR #377](https://github.com/TheBadFella/Pinchflat-NGX/pull/377).**
 
 Use `GET /api/sources` to list sources. The JSON response contains a `data` array.
 
@@ -44,7 +44,7 @@ Use `POST /api/sources` with `Content-Type: application/json`. Put the source se
 
 On 2026.11.3, use `GET /sources` with `Accept: application/json` to list sources. Create sources from **Sources > New Source** on that version.
 
-**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).** Source create and update requests accept `description_filter_regex` and `excluded_playlist_ids`. The description regex accepts a match in either configured text filter when combined with `title_filter_regex`. From [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400) (upcoming), sources also have `text_filter_operator`, `"or"` (default) or `"and"`. With `"and"`, media has to match both filters that are set; with `"or"`, either. An empty filter lets everything through. See [Title & Description Filter](Source-settings#title-and-description-filter-upcoming). Pass playlist IDs as an array of strings on a channel source. Send an empty array to clear the list. From [PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426) (upcoming, [issue #420](https://github.com/TheBadFella/Pinchflat-NGX/issues/420)), channel sources also accept `playlist_filter_mode`: `"exclude"` (default, skip selected playlists) or `"include"` (download only videos in at least one selected playlist). From [PR #436](https://github.com/TheBadFella/Pinchflat-NGX/pull/436), passing `"include"` with an empty `excluded_playlist_ids` list saves as `"exclude"` with `[]`, so everything downloads. Playlist and single-video sources ignore both fields and force `"exclude"` with an empty list.
+**Available in 2026.12.0, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).** Source create and update requests accept `description_filter_regex` and `excluded_playlist_ids`. The description regex accepts a match in either configured text filter when combined with `title_filter_regex`. From [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400) (upcoming), sources also have `text_filter_operator`, `"or"` (default) or `"and"`. With `"and"`, media has to match both filters that are set; with `"or"`, either. An empty filter lets everything through. See [Title & Description Filter](Source-settings#title-and-description-filter-upcoming). Pass playlist IDs as an array of strings on a channel source. Send an empty array to clear the list. From [PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426) (upcoming, [issue #420](https://github.com/TheBadFella/Pinchflat-NGX/issues/420)), channel sources also accept `playlist_filter_mode`: `"exclude"` (default, skip selected playlists) or `"include"` (download only videos in at least one selected playlist). From [PR #436](https://github.com/TheBadFella/Pinchflat-NGX/pull/436), passing `"include"` with an empty `excluded_playlist_ids` list saves as `"exclude"` with `[]`, so everything downloads. Playlist and single-video sources ignore both fields and force `"exclude"` with an empty list.
 
 ## Check outcomes, not only request submission
 

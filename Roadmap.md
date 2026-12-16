@@ -1,8 +1,16 @@
 # Roadmap
 
-Reconciled on **26 November 2026** against release [2026.11.3](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.3), commit `60721d87e658f3a2520e2b001cb4e02951786b1b`. A merge into `master` alone does not establish that a release or container image has been published.
+Reconciled on **15 December 2026** against release [2026.12.0](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.12.0), commit `93ff8c496dda10a17e890bdab24e5e56b15eb1bc`.
 
 Use [feature guides](Pinchflat-ngx-Features) for instructions, [GitHub issues](https://github.com/TheBadFella/Pinchflat-NGX/issues) for bugs and requests, and [GitHub Releases](https://github.com/TheBadFella/Pinchflat-NGX/releases) for published versions.
+
+## Release 2026.12.0
+
+Relink downloads after moving them, import an offline channel from existing files and compatible yt-dlp sidecars, or compare and restore a saved original with Media Watch. [Import existing downloads](Import-existing-downloads) · [Media Watch](Watch-downloaded-videos)
+
+Channel sources can filter downloads by playlist or description. The release also adds one-time automatic quality checks, optional accurate SponsorBlock cuts, and experimental intake for individual videos from other websites. [Source settings](Source-settings) · [Download recovery](Download-recovery#automatic-quality-check) · [SponsorBlock settings](Download-settings#keep-audio-and-video-in-sync-after-a-sponsorblock-cut) · [Other Websites](Browse-and-URL-intake#other-websites-experimental)
+
+See [Upgrading to 2026.12.0](Upgrading-and-Rollback#upgrading-to-2026120) for backup and rollback steps.
 
 <a id="library-ui-refresh-merged-unreleased"></a>
 

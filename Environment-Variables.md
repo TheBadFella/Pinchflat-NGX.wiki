@@ -58,9 +58,11 @@ Available in **2026.10.19**. These variables schedule existing cleanup rules; th
 
 Recreate the container after changing these values. Invalid or empty values prevent startup. For an example and the distinction between publication cutoff, download age and protection, see [retention and protection](Retention-and-protection).
 
-## Maintenance schedules (upcoming)
+<a id="maintenance-schedules-upcoming"></a>
 
-These overrides are on `dev` in [PR #479](https://github.com/TheBadFella/Pinchflat-NGX/pull/479) and are planned for **2026.12.0**. On **2026.11.3**, these jobs use the fixed schedules shown in the default column.
+## Maintenance schedules
+
+These overrides are available in **2026.12.0** ([PR #479](https://github.com/TheBadFella/Pinchflat-NGX/pull/479)). On **2026.11.3**, these jobs use the fixed schedules shown in the default column.
 
 | Variable | Default (UTC) | Job |
 | --- | --- | --- |

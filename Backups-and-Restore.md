@@ -86,7 +86,7 @@ point a restore test at the active config directory.
 
 ## Preview duplicate YouTube records
 
-**Upcoming:** The preview is on `dev` ([PR #460](https://github.com/TheBadFella/Pinchflat-NGX/pull/460)). To inventory duplicate YouTube records before a shared-library migration, use a development image built from commit `dc0eb326` or a later commit that includes it. Restore a consistent backup into an isolated Pinchflat-ngx instance using the same database adapter as the backup. Run the command against that copy. Apply the development build's normal database migrations first, then stop the test application while you collect the report. For PostgreSQL, leave the isolated database service running.
+**Available in 2026.12.0:** The preview is available ([PR #460](https://github.com/TheBadFella/Pinchflat-NGX/pull/460)). To inventory duplicate YouTube records before a shared-library migration, use a development image built from commit `dc0eb326` or a later commit that includes it. Restore a consistent backup into an isolated Pinchflat-ngx instance using the same database adapter as the backup. Run the command against that copy. Apply the development build's normal database migrations first, then stop the test application while you collect the report. For PostgreSQL, leave the isolated database service running.
 
 ```sh
 docker compose run --rm --no-deps -T -e LOG_LEVEL=warning pinchflat-ngx /app/bin/pinchflat eval '
@@ -102,7 +102,7 @@ Replace `pinchflat-ngx` with the service name in your Compose file. The report l
 
 Each group shows where the video was acquired, its recorded file paths, and the playlist positions and watch records that refer to it. Review unresolved or conflicting channel IDs and differences in format or retention before deciding how to consolidate the records. A recorded path only shows what the database references. The preview leaves database records and media files untouched. Keep the report private because it contains local paths and source names.
 
-**Upcoming in [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** Normal startup adds a shared library ID for each existing YouTube video and links its source records. The migration preserves stream links, paths, jobs, and files. Existing copies stay in place for review. The read-only report above still shows where those copies are recorded.
+**Available in 2026.12.0, [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** Normal startup adds a shared library ID for each existing YouTube video and links its source records. The migration preserves stream links, paths, jobs, and files. Existing copies stay in place for review. The read-only report above still shows where those copies are recorded.
 
 ## Include watched originals in backups
 

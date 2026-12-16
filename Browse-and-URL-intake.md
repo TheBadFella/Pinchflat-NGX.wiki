@@ -18,7 +18,7 @@ Library status depends on existing copies and the selected profile. An existing,
 
 **Available in 2026.11.1 ([PR #194](https://github.com/TheBadFella/Pinchflat-NGX/pull/194)):** **Paste URL** sits beside **Search** in the search card. On **2026.11.0**, it is in the header above that card. Opening and closing the dialog preserves the typed query and selected profile. Closing an untouched dialog leaves an ongoing search running. Escape, the close button and a backdrop click return focus to **Paste URL**.
 
-On **2026.11.3**, **Quick Download** on **Sources** opens Browse with this same dialog empty (`/browse?paste=1`). Nothing is downloaded until you resolve a URL and confirm the download, and closing the dialog leaves you on Browse. The upcoming change below keeps the dialog on Sources.
+On **2026.11.3**, **Quick Download** on **Sources** opens Browse with this same dialog empty (`/browse?paste=1`). Nothing is downloaded until you resolve a URL and confirm the download, and closing the dialog leaves you on Browse. In 2026.12.0 the dialog stays on Sources.
 
 1. Choose **Paste URL** on Browse, or **Quick Download** on Sources.
 2. Select the media profile and paste a YouTube video, Short or live-stream link.
@@ -29,9 +29,11 @@ Resolve checks the URL and fetches metadata; it does not start the download. A `
 
 The Paste URL dialog accepts individual videos. It does not search playlists or subscribe to a pasted channel. A video URL containing playlist parameters is handled as that individual video. Use **Sources > New Source** for a channel or playlist URL, review its profile, cutoffs and download settings, then save. See [source settings](Source-settings#source-type).
 
-## Upcoming: Other Websites (experimental)
+<a id="upcoming-other-websites-experimental"></a>
 
-**Upcoming on `dev` in [PR #393](https://github.com/TheBadFella/Pinchflat-NGX/pull/393), commit [`f35cd98`](https://github.com/TheBadFella/Pinchflat-NGX/commit/f35cd98664a6dda10869c326c0073f6625fbc328), not in stable 2026.11.3.** It is the first step toward [issue #300](https://github.com/TheBadFella/Pinchflat-NGX/issues/300).
+## Other Websites (experimental)
+
+**Available in 2026.12.0, [PR #393](https://github.com/TheBadFella/Pinchflat-NGX/pull/393), commit [`f35cd98`](https://github.com/TheBadFella/Pinchflat-NGX/commit/f35cd98664a6dda10869c326c0073f6625fbc328), not in stable 2026.11.3.** It is the first step toward [issue #300](https://github.com/TheBadFella/Pinchflat-NGX/issues/300).
 
 **Quick Download** on **Sources** opens the YouTube Paste URL dialog on the Sources screen. Closing it returns focus to **Quick Download** and leaves you on Sources. **Browse YouTube > Paste URL** remains available.
 
@@ -39,14 +41,14 @@ For a video hosted elsewhere:
 
 1. Open **Other Websites** in the sidebar and choose a **Media Profile** from the header picker (or **Create a media profile** under the picker if none exist). The configured default is preselected when available. The profile controls quality, output paths and retention.
 2. Paste an individual video URL and choose **Fetch details**. This retrieves a preview; it does not download media or create a source. Review the detected site, title, creator, duration and publication date when provided.
-3. If the site requires a login, use **Cookies for this site**, which appears below the URL after a fetch (also when the fetch fails). Choose a Netscape `cookies.txt` exported from that site, choose **Save file**, then fetch the details again. From [PR #438](https://github.com/TheBadFella/Pinchflat-NGX/pull/438) (upcoming), cookies are stored per site, for example `/config/extras/cookies/vimeo.com/cookies.txt`, and replace the earlier **Use uploaded cookies** toggle. They are used only for that site's videos added on this page and never mixed with the YouTube cookies in **Settings**. netrc configuration is not available on this page.
+3. If the site requires a login, use **Cookies for this site**, which appears below the URL after a fetch (also when the fetch fails). Choose a Netscape `cookies.txt` exported from that site, choose **Save file**, then fetch the details again. In 2026.12.0 ([PR #438](https://github.com/TheBadFella/Pinchflat-NGX/pull/438)), cookies are stored per site, for example `/config/extras/cookies/vimeo.com/cookies.txt`, and replace the earlier **Use uploaded cookies** toggle. They are used only for that site's videos added on this page and never mixed with the YouTube cookies in **Settings**. netrc configuration is not available on this page.
 4. Choose **Download video**, then **Open video source** to check indexing, downloads and any errors. The source also appears under **Sources > Individual videos**. Acceptance into the queue does not mean the download has finished.
 
 The page creates a one-off source with recurring and Fast Indexing disabled. It uses the existing download workers and the selected profile's naming and storage settings. YouTube player-client and SponsorBlock options are omitted, and short portrait videos from other sites are not treated as YouTube Shorts. An already-added video links to its existing source under the selected profile instead of creating another copy; use that source's controls to retry a failed job. To download another video, paste its URL on Other Websites; the URL on an existing experimental source cannot be changed.
 
 **Saved site cookies** lists each site with a file and when it was last updated; **Remove** deletes that site's file. A video added without cookies keeps downloading without them after you upload a file for its site; delete that source and add the video again to use the cookies. Treat a cookies file like a password. Changing the URL clears the old preview. Videos without a usable publication date can be previewed but cannot be downloaded yet. Accounts, channels and playlists are not supported by this experimental page; pasting one shows an error and nothing is added. The presence of an extractor in [yt-dlp's list](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) does not guarantee that the site currently works.
 
-On `dev` builds that include [PR #396](https://github.com/TheBadFella/Pinchflat-NGX/pull/396) (`c430de81`), choose **Share a result or report a problem** on Other Websites to [open a new GitHub issue](https://github.com/TheBadFella/Pinchflat-NGX/issues/new/choose). Include the site, app version, a public example URL, the failed step and redacted error text. Remove cookies, credentials and private URLs. PeerTube passed a live download check. Nebula and Floatplane still need authenticated testing.
+In 2026.12.0 ([PR #396](https://github.com/TheBadFella/Pinchflat-NGX/pull/396)), choose **Share a result or report a problem** on Other Websites to [open a new GitHub issue](https://github.com/TheBadFella/Pinchflat-NGX/issues/new/choose). Include the site, app version, a public example URL, the failed step and redacted error text. Remove cookies, credentials and private URLs. PeerTube passed a live download check. Nebula and Floatplane still need authenticated testing.
 
 ## Find individually added videos
 

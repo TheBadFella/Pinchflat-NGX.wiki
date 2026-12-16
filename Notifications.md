@@ -27,7 +27,7 @@ Confirmed duration/visibility transitions queue an Apprise notification with the
 
 <a id="removed-source-alerts-upcoming"></a>
 
-**Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362):** When YouTube removes a channel, playlist, or video source, Pinchflat-ngx sends an Apprise `warning` notification with the source name and YouTube's removal message, then turns the source off. See [When YouTube removes a source](Source-settings#when-youtube-removes-a-source-upcoming).
+**Available in 2026.12.0, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362):** When YouTube removes a channel, playlist, or video source, Pinchflat-ngx sends an Apprise `warning` notification with the source name and YouTube's removal message, then turns the source off. See [When YouTube removes a source](Source-settings#when-youtube-removes-a-source-upcoming).
 
 ## Include video titles
 

@@ -7,7 +7,7 @@ Choose the task you want to complete. These guides describe the released **2026.
 | I want to...                                                                    | Guide                                                  |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | Search YouTube, preview a video, download one URL or subscribe to a channel     | [Browse and URL intake](Browse-and-URL-intake)         |
-| Try an individual video from another yt-dlp site (experimental, upcoming) | [Other Websites](Browse-and-URL-intake#upcoming-other-websites-experimental) |
+| Try an individual video from another yt-dlp site (experimental) | [Other Websites](Browse-and-URL-intake#upcoming-other-websites-experimental) |
 | Import a Google Takeout subscription CSV or a text URL list                     | [Import subscriptions](Import-subscriptions)           |
 | Pause/resume sources, change profiles or preview several cutoff changes         | [Manage sources in bulk](Bulk-source-management)       |
 | Configure source type, metadata locks, posters, availability and player clients | [Source settings](Source-settings)                     |

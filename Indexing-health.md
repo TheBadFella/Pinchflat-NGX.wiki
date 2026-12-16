@@ -24,7 +24,7 @@ the attempt counter records executions, not progress through a channel.
 
 ## Current indexing controls
 
-**Upcoming on dev, [PR #453](https://github.com/TheBadFella/Pinchflat-NGX/pull/453):** Open **Activity > Active Tasks** during a full index. The **Indexing Source** row shows what the worker is doing, such as reading videos or saving entries. When results arrive, it shows how many entries it has read for the current collection or channel tab. A count can include entries the index skips, so it may be higher than the number of new items saved. There is no percentage because the provider may not report a total. The count uses the results of the index you already started and adds no requests to the provider.
+**Available in 2026.12.0, [PR #453](https://github.com/TheBadFella/Pinchflat-NGX/pull/453):** Open **Activity > Active Tasks** during a full index. The **Indexing Source** row shows what the worker is doing, such as reading videos or saving entries. When results arrive, it shows how many entries it has read for the current collection or channel tab. A count can include entries the index skips, so it may be higher than the number of new items saved. There is no percentage because the provider may not report a total. The count uses the results of the index you already started and adds no requests to the provider.
 
 Fast Indexing disables the full-scan frequency picker because the backend uses a
 30-day full-refresh interval while checking recent uploads every ten minutes.

@@ -53,7 +53,7 @@ Excluded items stay indexed and nothing is deleted. To get one anyway, use its d
 
 ### See why a video was excluded
 
-**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
+**Available in 2026.12.0, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
 
 On **Home > Media History > Excluded**, each item shows the first rule that blocked its automatic download. If the reason is a download cutoff, Pinchflat-ngx displays the video's publication date and the source's cutoff date. Use the **Exclusion Reason** column on larger screens or **Sort by exclusion reason** in the card view.
 

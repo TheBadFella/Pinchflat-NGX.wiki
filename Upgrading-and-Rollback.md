@@ -32,6 +32,16 @@ When upgrading to **2026.10.19**, review [API authentication](API-access) if you
 
 Read the [feature guides](Pinchflat-ngx-Features) for the released controls rather than using a PR description as a permanent manual.
 
+## Upgrading to 2026.12.0
+
+Back up the pre-upgrade database, configuration, downloads and any saved originals together. PostgreSQL installations need a database backup in addition to the application config. Let the startup migrations finish and check **Settings > Diagnostics** after the container becomes healthy.
+
+Existing media profiles inherit the global codec order until you enable their override. If you used a development build that stored automatic quality check delays in hours, the upgrade converts them to minutes. A saved two-hour delay becomes 120 minutes.
+
+If you go back to the old image, restore that version's database and matching config and media from the backup. The old image does not undo the schema changes.
+
+Use `2026.12.0` for SQLite or `2026.12.0-postgres` for PostgreSQL. See the [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.12.0).
+
 ## Upgrading to 2026.11.3
 
 This release refreshes Sources, library views and global search, adds section navigation and setting search to long forms, and expands per-source download controls. See the [release notes](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.11.3) for the full list.

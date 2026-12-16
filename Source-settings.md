@@ -1,6 +1,6 @@
 # Configure sources
 
-Applies to **2026.11.0**. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. In 2026.11.2, use Advanced editing mode for additional fields; 2026.11.3 and later show every setting, see [Find settings in long forms (upcoming)](Download-settings#upcoming-settings-navigation).
+Applies to **2026.12.0** unless a version is specified. Open a source and choose **Edit** to change its profile, metadata, availability and download choices. In 2026.11.2, use Advanced editing mode for additional fields; 2026.11.3 and later show every setting, see [Find settings in long forms](Download-settings#upcoming-settings-navigation).
 
 For choosing new sources, see [Browse and URL intake](Browse-and-URL-intake) and [subscription import](Import-subscriptions). For date and deletion behavior, use [retention and protection](Retention-and-protection).
 
@@ -22,7 +22,7 @@ On **Sources > New Source**, set **Source Type** before the URL:
 
 - **Automatic** inspects the URL the same way earlier Pinchflat-ngx releases did.
 - **Channel**, **Playlist**, and **Video** require a URL that resolves to that type. A mismatch is rejected.
-- **Upcoming, [PR #377](https://github.com/TheBadFella/Pinchflat-NGX/pull/377):** If you paste a video link that includes a playlist, **Automatic** and **Playlist** follow the playlist. Choose **Video** to save only the video. For 2026.11.3, copy the playlist's own `youtube.com/playlist?list=…` URL.
+- **Available in 2026.12.0, [PR #377](https://github.com/TheBadFella/Pinchflat-NGX/pull/377):** If you paste a video link that includes a playlist, **Automatic** and **Playlist** follow the playlist. Choose **Video** to save only the video. For 2026.11.3, copy the playlist's own `youtube.com/playlist?list=…` URL.
 - Video sources are indexed once and Fast Indexing is disabled automatically. **Available in 2026.11.3 ([PR #329](https://github.com/TheBadFella/Pinchflat-NGX/pull/329), [issue #327](https://github.com/TheBadFella/Pinchflat-NGX/issues/327)):** the **Indexing** section (index frequency, **Use Fast Indexing**, and **Indexing Cutoff Date**) is hidden on **New Source** and **Edit Source** when **Source Type** is **Video** (and for existing individual-video sources). **Also upcoming on `dev` ([PR #338](https://github.com/TheBadFella/Pinchflat-NGX/pull/338)):** **Download Cutoff**, **Minimum/Maximum Duration** and **Title filter** are hidden there too. A single video is downloaded whatever its publication date, length or title, so saving a Video source clears any of these values entered while it was set to Channel or Playlist. Upgrading also clears values already saved on Video sources, and the source page no longer lists them. Saving a source that had one of these values queues the video it was blocking. After the upgrade clears a saved value, use the source's **Download Pending** action to download that video.
 
 The selected type is form state. The stored type is still the inspected collection type (channel, playlist, or video).
@@ -64,13 +64,13 @@ With a media profile that writes NFO files, the source's `tvshow.nfo` now uses t
 
 **After upgrading,** existing `tvshow.nfo` files get the new title the next time the source's metadata is refreshed. Plex, Jellyfin or Emby may then rename those shows, and depending on their matching settings may match them again. Lock the source name first if you want a specific title in your library.
 
-**Upcoming, [PR #448](https://github.com/TheBadFella/Pinchflat-NGX/pull/448) (issue #411):** Source artwork and `tvshow.nfo` use the collection's channel name and ID when the first entry omits those fields. If a source-level render still has an unresolved `NA` field, a downloaded video's saved metadata supplies the series directory when available. A source with no usable result keeps its existing valid directory instead of creating an `[NA]` folder.
+**Available in 2026.12.0, [PR #448](https://github.com/TheBadFella/Pinchflat-NGX/pull/448) (issue #411):** Source artwork and `tvshow.nfo` use the collection's channel name and ID when the first entry omits those fields. If a source-level render still has an unresolved `NA` field, a downloaded video's saved metadata supplies the series directory when available. A source with no usable result keeps its existing valid directory instead of creating an `[NA]` folder.
 
 For an existing `[NA]` folder, run **Reconcile Files** and review the NFO/artwork moves before applying them. This does not require redownloading videos. Reconciliation treats one same-channel source as the writer for each shared artifact type, preferring a channel source whose profile enables it, then the oldest eligible source. Other same-channel sources show **Shared with source #N** instead of false collisions. Switching a profile's NFO/artwork off, including switching it to audio-only, preserves files still used by an eligible same-channel source. Different channels targeting the same file still produce collisions. Existing separate copies on non-owning sources are retained.
 
 ## Custom posters
 
-On **Edit Source**, under **Custom Source Poster**. **Upcoming on `dev` ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** this is its own **Poster** section after **Name and description**, with an entry in the section list, instead of a card below the form. Uploading, setting or removing a poster still saves right away and is separate from **Save source**.
+On **Edit Source**, under **Custom Source Poster**. **Available in 2026.12.0 ([PR #392](https://github.com/TheBadFella/Pinchflat-NGX/pull/392), commit [`a418229`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a418229e0c4ca92c8b2e87a3f9b191f693c2bb61)):** this is its own **Poster** section after **Name and description**, with an entry in the section list, instead of a card below the form. Uploading, setting or removing a poster still saves right away and is separate from **Save source**.
 
 - Upload a JPEG, PNG, or WebP file (decoded image, up to 10 MB), or
 - Provide a public HTTP(S) URL. Redirects and private addresses are blocked.
@@ -108,21 +108,25 @@ On **Sources > Edit > SponsorBlock > Mark and remove segments**:
 - **Details panel:** On the source details view (**?tab=source**), the **Filters** group displays the effective status (e.g. `Inherit (Sponsor)`, `Off`, or `Custom (Sponsor, Self Promotion)`).
 - **API:** Source API responses include `sponsorblock_remove_categories` and `sponsorblock_mark_categories` (`null` for inherit, `[]` for off, or a list of category strings for custom overrides).
 
-### Refresh the downloaded video's SponsorBlock chapters (upcoming)
+<a id="refresh-the-downloaded-videos-sponsorblock-chapters-upcoming"></a>
 
-**Upcoming on `dev` at `926366de`, [PR #458](https://github.com/TheBadFella/Pinchflat-NGX/pull/458).**
+### Refresh the downloaded video's SponsorBlock chapters
+
+**Available in 2026.12.0, [PR #458](https://github.com/TheBadFella/Pinchflat-NGX/pull/458).**
 
 If people have submitted or corrected SponsorBlock segments since you downloaded a YouTube video, open the video in Pinchflat and choose **Actions > Refresh SponsorBlock chapters**. The refresh fetches current segments for the source's enabled **Mark** categories. It keeps the video, audio, subtitles and native chapters, and updates the chapter markers in the existing file. Check the activity for the result. If the segments are already up to date, the file stays untouched.
 
 The action is available for downloaded MP4 and MKV files when the source has at least one **Mark** category and no **Remove** categories. Pinchflat skips protected downloads and videos protected by Media Watch. For an older file that already contains SponsorBlock chapters, Pinchflat needs either the saved native chapter list or a matching yt-dlp metadata sidecar. If it cannot verify the native chapters, it leaves the file untouched.
 
-**Upcoming on `dev` at `6bc8ba06` ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** The refresh skips a file shared with another library record. Both records would play the changed chapters.
+**Available in 2026.12.0 ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** The refresh skips a file shared with another library record. Both records would play the changed chapters.
 
-**Upcoming on `dev` in [PR #480](https://github.com/TheBadFella/Pinchflat-NGX/pull/480).** The chapter refresh preserves embedded MP4 cover images. It verifies the copied streams before replacing the library file.
+**Available in 2026.12.0, [PR #480](https://github.com/TheBadFella/Pinchflat-NGX/pull/480).** The chapter refresh preserves embedded MP4 cover images. It verifies the copied streams before replacing the library file.
 
-#### Schedule chapter refreshes (upcoming)
+<a id="schedule-chapter-refreshes-upcoming"></a>
 
-**Upcoming on `dev` at `042b6bc3`, [PR #459](https://github.com/TheBadFella/Pinchflat-NGX/pull/459).**
+#### Schedule chapter refreshes
+
+**Available in 2026.12.0, [PR #459](https://github.com/TheBadFella/Pinchflat-NGX/pull/459).**
 
 Scheduled refresh is off by default. To check eligible downloads every seven days, set `SPONSORBLOCK_REFRESH_INTERVAL_DAYS=7` on the container and restart it. Set it to `0` and restart to turn off scheduling. The manual action stays available.
 
@@ -208,28 +212,28 @@ With it on, Pinchflat-ngx compares each video's uploader with the channel that o
 
 ## Playlist subfolders and playlist files
 
-**Upcoming, [PR #365](https://github.com/TheBadFella/Pinchflat-NGX/pull/365) for [issue #337](https://github.com/TheBadFella/Pinchflat-NGX/issues/337). Not included in stable 2026.11.3.**
+**Available in 2026.12.0, [PR #365](https://github.com/TheBadFella/Pinchflat-NGX/pull/365) for [issue #337](https://github.com/TheBadFella/Pinchflat-NGX/issues/337).**
 
 Channel sources have two independent, off-by-default toggles under **Sources > Edit > Downloading Options**:
 
 - **Sort new downloads into playlist subfolders:** Before each slow index, Pinchflat-ngx reads up to 100 playlists from the channel's `/playlists` tab and records which videos belong to which playlists. New downloads go into a subfolder named after the first matching playlist in the channel's playlist order, placed directly above the filename. Videos not in any playlist keep their usual path. Existing downloads are not moved, though running [Reconciliation](Reconciliation) will move older files into playlist subfolders because it uses the same path builder.
 - **Write playlist files:** Writes one `<playlist title>.m3u` file per playlist in the deepest folder that contains all of the source's downloads, listing downloaded existing files in playlist order with relative paths and `#EXTINF`. A video in several playlists appears in each `.m3u` file. Two playlists with the same title get ` (<playlist id>)` appended to their filename.
 
-**Upcoming, [PR #445](https://github.com/TheBadFella/Pinchflat-NGX/pull/445) (issue #410):** Playlist sources also have **Write playlist files**, which creates one `.m3u` named after the playlist. It lists only that source's downloaded files, ordered by playlist position, then publication date and item ID for ties. Files downloaded only by a different source are not included. [PR #452](https://github.com/TheBadFella/Pinchflat-NGX/pull/452) puts the file next to the downloads when they all share a folder. When they span folders, the file goes in their deepest shared folder below the media root. If the media root is the only shared folder, no playlist file is written. A sync removes the previous generated copy after writing to the new folder. The playlist title is not used as the video's channel name. Existing downloads are included when you enable the option. Deleting downloaded media updates the file immediately and removes it when its final entry is deleted. **Delete Source** keeps files; **Delete Source + Files** removes this source's marked playlists too. Hand-made playlists remain untouched. Playlist subfolders remain channel-only.
+**Available in 2026.12.0, [PR #445](https://github.com/TheBadFella/Pinchflat-NGX/pull/445) (issue #410):** Playlist sources also have **Write playlist files**, which creates one `.m3u` named after the playlist. It lists only that source's downloaded files, ordered by playlist position, then publication date and item ID for ties. Files downloaded only by a different source are not included. [PR #452](https://github.com/TheBadFella/Pinchflat-NGX/pull/452) puts the file next to the downloads when they all share a folder. When they span folders, the file goes in their deepest shared folder below the media root. If the media root is the only shared folder, no playlist file is written. A sync removes the previous generated copy after writing to the new folder. The playlist title is not used as the video's channel name. Existing downloads are included when you enable the option. Deleting downloaded media updates the file immediately and removes it when its final entry is deleted. **Delete Source** keeps files; **Delete Source + Files** removes this source's marked playlists too. Hand-made playlists remain untouched. Playlist subfolders remain channel-only.
 
 ### Important details
 
 - **Marker line:** Each generated `.m3u` file includes `#PINCHFLAT-NGX-SOURCE:<id>`. Pinchflat-ngx only replaces or removes `.m3u` files carrying that source's marker, leaving hand-made playlists and other sources' files untouched.
-  **Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** A leftover `.m3u` file from a source that has since been deleted is now replaced. Hand-made `.m3u` files and files from sources that still exist are never touched.
+  **Available in 2026.12.0, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** A leftover `.m3u` file from a source that has since been deleted is now replaced. Hand-made `.m3u` files and files from sources that still exist are never touched.
 - **Update timing and cleanup:** Playlist files are updated after each channel index (which also removes stale files or all of the source's `.m3u` files when the toggle is off) and after each completed download. Deletions, relinks, and reconciliation moves are picked up on the next index or download, not immediately.
-  **Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):**
+  **Available in 2026.12.0, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):**
   - Saving changes to **Write playlist files**, **Channel playlists**, **Source folder**, or output template settings syncs `.m3u` files immediately after the source is saved, without blocking the save on file I/O errors.
   - Playlist files follow **Channel playlists**: with **Skip selected playlists** the selected playlists get no `.m3u` file, and with **Download only selected playlists** ([PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426)) only they do. Files that no longer apply are removed on save or sync.
   - Deleting a source with **Delete Source + Files** removes its marked `.m3u` files; deleting with **Delete Source** keeps them.
   - Syncing a source when no downloaded files remain still removes that source's marked `.m3u` files from the last known download folder, or from the source-level output folder when no stored media paths remain.
 - **Limits and failure handling:** Channels with more than 100 playlists only index the first 100. If any playlist fetch fails during indexing, previous playlist memberships are kept and indexing continues.
-**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** If the fixed output folder from a channel source template contains all of its downloads, Pinchflat-ngx uses it for the playlist files, even when only one video has been downloaded. A per-video folder in the template will not make the playlist start out inside that video folder. If the downloads are elsewhere, Pinchflat-ngx uses their deepest common folder.
-**Upcoming, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** Source-level template variables such as `{{ channel }}`, `{{ channel_id }}`, and `{{ source_custom_name }}`, along with **Source folder**, are resolved before choosing the playlist directory. For example, setting **Source folder** with `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}` writes `<playlist title>.m3u` inside `SourceFolder/Channel/` (with relative entries into any playlist subfolders), while per-video folders such as `{{ upload_year }}` stay below the playlist files.
+**Available in 2026.12.0, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** If the fixed output folder from a channel source template contains all of its downloads, Pinchflat-ngx uses it for the playlist files, even when only one video has been downloaded. A per-video folder in the template will not make the playlist start out inside that video folder. If the downloads are elsewhere, Pinchflat-ngx uses their deepest common folder.
+**Available in 2026.12.0, [PR #424](https://github.com/TheBadFella/Pinchflat-NGX/pull/424):** Source-level template variables such as `{{ channel }}`, `{{ channel_id }}`, and `{{ source_custom_name }}`, along with **Source folder**, are resolved before choosing the playlist directory. For example, setting **Source folder** with `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}` writes `<playlist title>.m3u` inside `SourceFolder/Channel/` (with relative entries into any playlist subfolders), while per-video folders such as `{{ upload_year }}` stay below the playlist files.
 
 - **Media servers and players:** Standard `.m3u` files work in players such as VLC, mpv, and Kodi. In testing with Jellyfin (`jellyfin/jellyfin:latest`) using TV Shows and Movies libraries, Jellyfin did not surface `.m3u` files as Playlists. Plex was not tested.
 
@@ -239,7 +243,7 @@ Channel sources have two independent, off-by-default toggles under **Sources > E
 
 ### Channel playlists
 
-**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381); mode switch upcoming, [PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426) ([issue #420](https://github.com/TheBadFella/Pinchflat-NGX/issues/420)).**
+**Available in 2026.12.0, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381); mode switch in [PR #426](https://github.com/TheBadFella/Pinchflat-NGX/pull/426) ([issue #420](https://github.com/TheBadFella/Pinchflat-NGX/issues/420)).**
 
 On a channel source, open **Downloading Options > Channel playlists**, choose a filter mode, click **Load channel playlists**, select up to 100 playlists, and save:
 
@@ -254,15 +258,15 @@ Changing the mode or selected playlists never deletes files already downloaded. 
 
 ### Filter video descriptions
 
-**Upcoming, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
+**Available in 2026.12.0, [source filters and exclusion reasons](https://github.com/TheBadFella/Pinchflat-NGX/pull/381).**
 
 Under **Advanced Options**, enter a **Description Filter Regex** to match text in video descriptions. If you also configure a title filter, a match in either field qualifies. For example, `(?i)#cycling` matches that hashtag in the description even if the title never mentions cycling. Other source and profile rules still apply.
 
-**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Description filters read the whole description. A dot can match a line break with the default regex settings.
+**Available in 2026.12.0, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** Description filters read the whole description. A dot can match a line break with the default regex settings.
 
 <a id="title-and-description-filter-upcoming"></a>
 
-**Upcoming, [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400), contributed by [@Asinin3](https://github.com/Asinin3), merged into `dev` as [`04decf2`](https://github.com/TheBadFella/Pinchflat-NGX/commit/04decf2afaefc762ff33a6707621ad9a230d77ef). Not in a stable release yet.** The title and description filters are now one group, **Advanced > Title & Description Filter**. Choose **Title** or **Description** to build or edit that filter; both have the word-list builder and their own clear button.
+**Available in 2026.12.0, [PR #400](https://github.com/TheBadFella/Pinchflat-NGX/pull/400), contributed by [@Asinin3](https://github.com/Asinin3), merged into `dev` as [`04decf2`](https://github.com/TheBadFella/Pinchflat-NGX/commit/04decf2afaefc762ff33a6707621ad9a230d77ef).** The title and description filters are now one group, **Advanced > Title & Description Filter**. Choose **Title** or **Description** to build or edit that filter; both have the word-list builder and their own clear button.
 
 The button between the two tabs decides how the filters combine when both are set. It shows **OR** by default, which keeps the old behaviour: a video that matches either filter downloads. Select it to switch to **AND**, which downloads a video only when it matches both. A filter left empty lets everything through in either mode. Existing sources start on **OR**, so saved filters behave as before until you change it.
 
@@ -279,17 +283,17 @@ Folder names that come from `{{ channel }}` are taken from each video's metadata
 
 For example, with `/{{ channel }}/{{ upload_yyyy_mm_dd }} - {{ title }}.{{ ext }}`, a channel renames itself from `Some_Channel` to `Some Channel` on 1 December 2026. A video downloaded on 30 November stays in `Some_Channel/`; one downloaded on 2 December goes to `Some Channel/`, even if it was published before the rename. The folder uses the channel name fetched for the download, not the publication date.
 
-**Upcoming, [PR #447](https://github.com/TheBadFella/Pinchflat-NGX/pull/447) (issue #419):** To bring them back together, run **Refresh Metadata** on the channel source, then **Reconcile Files** in **Local only** mode. The scan uses the last refreshed channel name for saved videos whose channel ID matches the source, so it can preview moving older files into the new folder without a network request during the scan. Review the moves, including sidecars when applicable, then apply them. Publication dates and the saved video metadata are kept. A second scan should propose no further rename moves.
+**Available in 2026.12.0, [PR #447](https://github.com/TheBadFella/Pinchflat-NGX/pull/447) (issue #419):** To bring them back together, run **Refresh Metadata** on the channel source, then **Reconcile Files** in **Local only** mode. The scan uses the last refreshed channel name for saved videos whose channel ID matches the source, so it can preview moving older files into the new folder without a network request during the scan. Review the moves, including sidecars when applicable, then apply them. Publication dates and the saved video metadata are kept. A second scan should propose no further rename moves.
 
 Mixed-playlist entries and videos from a different uploader retain their own channel names. If the source metadata cache is missing or unreadable, the scan keeps each video's saved name; refresh the source metadata and scan again.
 
 To keep one folder no matter what the channel calls itself, type the source's name yourself on the source form, so the line under it says *Kept as you set it*, and use `{{ source_custom_name }}` in the output template instead of `{{ channel }}`.
 
-**Upcoming, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425) ([issue #419](https://github.com/TheBadFella/Pinchflat-NGX/issues/419)):** Applying the reconciliation could hang, and while it did, deleting a source never finished until the container restarted. Both are fixed; see [Bulk source management](Bulk-source-management#delete-sources).
+**Available in 2026.12.0, [PR #425](https://github.com/TheBadFella/Pinchflat-NGX/pull/425) ([issue #419](https://github.com/TheBadFella/Pinchflat-NGX/issues/419)):** Applying the reconciliation could hang, and while it did, deleting a source never finished until the container restarted. Both are fixed; see [Bulk source management](Bulk-source-management#delete-sources).
 
 ## Archived channels
 
-**Upcoming on `dev` at `34e08206` ([PR #463](https://github.com/TheBadFella/Pinchflat-NGX/pull/463)).**
+**Available in 2026.12.0 ([PR #463](https://github.com/TheBadFella/Pinchflat-NGX/pull/463)).**
 
 [Add an archived channel](Import-existing-downloads#import-a-channel-that-youtube-no-longer-serves) to keep a local library for a YouTube channel you cannot reach. An archived channel can import and serve existing files. Reconcile Files uses local information and can move files after you review the plan. Automatic indexing, monitoring, downloading, and retention cleanup are disabled while the channel is archived.
 
@@ -299,7 +303,7 @@ If the channel returns, open the archive and choose **Activate on YouTube**. Pin
 
 ## When YouTube removes a source
 
-**Upcoming, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362). Not included in stable 2026.11.3.**
+**Available in 2026.12.0, [PR #372](https://github.com/TheBadFella/Pinchflat-NGX/pull/372) for [issue #362](https://github.com/TheBadFella/Pinchflat-NGX/issues/362).**
 
 When yt-dlp reports that a channel, playlist, or video has been removed (for example, a non-existent channel or playlist, a terminated or closed account, or a video removed by the uploader or for a policy violation), Pinchflat-ngx stops automatic indexing for that source instead of retrying indefinitely:
 
@@ -352,12 +356,12 @@ Changing tabs or layouts does not queue work, change source settings, or move/de
 - **Media Profile** and **Source folder** are in General. **Available in 2026.11.3 ([PR #331](https://github.com/TheBadFella/Pinchflat-NGX/pull/331), [issue #324](https://github.com/TheBadFella/Pinchflat-NGX/issues/324)):** **New Source** preselects your [default media profile](Download-settings#default-media-profile-upcoming) and excludes profiles pending deletion. Click **Source folder** to list folders other sources already use, type to narrow the list, or type a new folder. With the keyboard, press the Down arrow to reach the list and Enter to choose.
 - **Download Cutoff Date** and **Indexing Cutoff Date** use a calendar field that opens when you select the field. You can still type `YYYY-MM-DD`. The download cutoff stays visible, keeps its presets, and its clear button removes the cutoff. Retention and the watch window stay in the closed group beside it.
 - **What is fast indexing?** sits under the Fast Indexing toggle, and **How source folders work?** sits under Source folder.
-- **Upcoming on `dev` in [PR #394](https://github.com/TheBadFella/Pinchflat-NGX/pull/394), commit [`a2fb381`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a2fb381f94b3eb2d71eaf7036f616e99041e7cda), not in stable 2026.11.3:** under **Advanced**, **Output path template overrides**, click **Output path template override** or **Shorts output path template override** (or the list icon inside the field) to pick a template that is already in use. The list shows each template set on another source's overrides or on a media profile, with the sources and profiles using it, most used first. Type to filter by template or name. Picking one fills the field; edit it if needed, then select **Save source**. Sources and profiles marked for deletion are not listed.
+- **Available in 2026.12.0, [PR #394](https://github.com/TheBadFella/Pinchflat-NGX/pull/394), commit [`a2fb381`](https://github.com/TheBadFella/Pinchflat-NGX/commit/a2fb381f94b3eb2d71eaf7036f616e99041e7cda), not in stable 2026.11.3:** under **Advanced**, **Output path template overrides**, click **Output path template override** or **Shorts output path template override** (or the list icon inside the field) to pick a template that is already in use. The list shows each template set on another source's overrides or on a media profile, with the sources and profiles using it, most used first. Type to filter by template or name. Picking one fills the field; edit it if needed, then select **Save source**. Sources and profiles marked for deletion are not listed.
 - **Shared cookies.txt** is one row under **Cookie Behaviour**, with **Upload cookies.txt**, **Paste contents** and **Inspect**. Cookie health checks remain in **Settings > Cookies**.
 
 #### Test a title filter
 
-Open **Advanced**, then **Title filter**, then **Test this filter**. From [PR #400](#title-and-description-filter-upcoming) (upcoming) the group is **Title & Description Filter**; the test uses both filters and the **AND**/**OR** setting, and you can also enter a **Sample video** with a **Title** and **Description** to see whether that video would download. Enter sample titles, one per line (up to 50), and choose **Test filter**. Each title is marked **Matches** or **Filtered out**. On a saved source, the 50 most recently published indexed titles are checked as well.
+Open **Advanced**, then **Title filter**, then **Test this filter**. From [2026.12.0](#title-and-description-filter-upcoming) the group is **Title & Description Filter**; the test uses both filters and the **AND**/**OR** setting, and you can also enter a **Sample video** with a **Title** and **Description** to see whether that video would download. Enter sample titles, one per line (up to 50), and choose **Test filter**. Each title is marked **Matches** or **Filtered out**. On a saved source, the 50 most recently published indexed titles are checked as well.
 
 The test runs in your database, which is what decides downloads, so SQLite and PostgreSQL installations each see their own regex behaviour. A regex the database cannot use shows the database's message instead of results. A test does not save the regex, change the source, or queue any job; choose **Save Source** to apply the filter.
 
@@ -395,7 +399,7 @@ If a NONE word would block every title that one of your ANY or ALL words can mat
 **Stored Filters**, at the top of the group, keeps filters you use on several sources. They are shared by every source and every browser that uses your Pinchflat-ngx instance.
 
 - After you build a filter, choose **Store as new…**, give it a name and choose **Store filter**. Each name can only be used once.
-- Choose **Load** next to a stored filter to fill in this form with it, then **Save Source** to apply it. From [PR #400](#title-and-description-filter-upcoming) (upcoming), **Load** asks whether to load it into the **Title** or **Description** filter; **Cancel** or Escape closes the choice. If you then change the lists, choose **Update** to save the change to that stored filter, **Store as new…** to keep both, or **Discard changes**.
+- Choose **Load** next to a stored filter to fill in this form with it, then **Save Source** to apply it. From [2026.12.0](#title-and-description-filter-upcoming), **Load** asks whether to load it into the **Title** or **Description** filter; **Cancel** or Escape closes the choice. If you then change the lists, choose **Update** to save the change to that stored filter, **Store as new…** to keep both, or **Discard changes**.
 - **Delete** asks for a second click before it removes a stored filter.
 
 A source keeps its own copy of the regex, so updating or deleting a stored filter does not change sources that already use it. Load the filter again on each source you want to change. Stored filters are copied when you move from SQLite to PostgreSQL.
@@ -408,17 +412,17 @@ The Sources list and the media lists on a source page refresh less often during 
 
 ### Set the full index interval
 
-**Upcoming, [discovery and indexing changes](https://github.com/TheBadFella/Pinchflat-NGX/pull/382).**
+**Available in 2026.12.0, [discovery and indexing changes](https://github.com/TheBadFella/Pinchflat-NGX/pull/382).**
 
 On a channel or playlist, **Indexing > Full Index Frequency** sets how often Pinchflat-ngx indexes the collection. With **Use Fast Indexing** on, checks for new uploads continue every ten minutes. The full index uses the selected interval instead of a fixed 30 days. Existing sources retain their saved interval until you change it. Choose **Only once when first created** to run the full index once while keeping Fast Indexing on.
 
 In **Sources > Channels & Playlists**, use the row's frequency chip for one source. To change several, select them and open **Index Frequency**. The same menu can enable or disable Fast Indexing for the selection when Fast Indexing is available.
 
-**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** When Fast Indexing is available, the row menu also has **Turn on Fast Indexing** or **Turn off Fast Indexing**. The saved full index interval stays the same.
+**Available in 2026.12.0, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** When Fast Indexing is available, the row menu also has **Turn on Fast Indexing** or **Turn off Fast Indexing**. The saved full index interval stays the same.
 
-**Upcoming, [source list indexing schedules](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** The source list shows both intervals when Fast Indexing is on, for example **10 Min · Daily**. On the table, sort by **Full Index Frequency** to compare the full schedules.
+**Available in 2026.12.0, [source list indexing schedules](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** The source list shows both intervals when Fast Indexing is on, for example **10 Min · Daily**. On the table, sort by **Full Index Frequency** to compare the full schedules.
 
-**Upcoming, [full interval sorting](https://github.com/TheBadFella/Pinchflat-NGX/pull/401):** Sources with Fast Indexing appear first among sources with the same full index interval, in both sort directions.
+**Available in 2026.12.0, [full interval sorting](https://github.com/TheBadFella/Pinchflat-NGX/pull/401):** Sources with Fast Indexing appear first among sources with the same full index interval, in both sort directions.
 
 ## Change several sources
 
@@ -454,7 +458,7 @@ Source names used in paths are literal filename components: directory separators
 
 Saving settings does not move existing downloads. Future downloads use the resolved name and selected output template; a later re-download or quality upgrade can relocate a file after a successful replacement. See [download recovery](Download-recovery#replace-a-downloaded-file-safely).
 
-**Upcoming in [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** When a YouTube video's source records agree on the uploader ID, downloads and file reconciliation use that ID for `{{ channel_id }}`. The playlist owner's ID is never used as stored evidence of who uploaded the video. If the stored IDs disagree or are missing, the template uses its usual metadata fallback. Review the reconciliation plan before applying changes to an existing directory.
+**Available in 2026.12.0, [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** When a YouTube video's source records agree on the uploader ID, downloads and file reconciliation use that ID for `{{ channel_id }}`. The playlist owner's ID is never used as stored evidence of who uploaded the video. If the stored IDs disagree or are missing, the template uses its usual metadata fallback. Review the reconciliation plan before applying changes to an existing directory.
 
 <a id="translated-titles-upcoming"></a>
 

@@ -14,15 +14,15 @@ Home keeps **Latest**, **Pending**, **Failed** and **Downloaded**. **Active Task
 
 <a id="deletions-history-upcoming"></a>
 
-**Upcoming, [PR #366](https://github.com/TheBadFella/Pinchflat-NGX/pull/366) for [issue #349](https://github.com/TheBadFella/Pinchflat-NGX/issues/349):** Home Media History adds a **Deletions** tab (25 items per page, newest first) recording deleted sources (preserving their URL so you can add them again) and deleted media files along with what caused the deletion.
+**Available in 2026.12.0, [PR #366](https://github.com/TheBadFella/Pinchflat-NGX/pull/366) for [issue #349](https://github.com/TheBadFella/Pinchflat-NGX/issues/349):** Home Media History adds a **Deletions** tab (25 items per page, newest first) recording deleted sources (preserving their URL so you can add them again) and deleted media files along with what caused the deletion.
 
 The source-deletion count in [PR #379](https://github.com/TheBadFella/Pinchflat-NGX/pull/379) is the number of media records removed from the library. If you deleted a video's files before deleting the source, the record was still in the library and is included in that count. The history also shows whether file deletion was selected.
 
-**Upcoming, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** New source-deletion entries also show how many downloaded media files were removed. Files that were already missing, videos that were never downloaded, and sidecar files do not add to this total.
+**Available in 2026.12.0, [tester follow-ups](https://github.com/TheBadFella/Pinchflat-NGX/pull/397):** New source-deletion entries also show how many downloaded media files were removed. Files that were already missing, videos that were never downloaded, and sidecar files do not add to this total.
 
-**Upcoming, [deletion history wording](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** Source-deletion entries show the files deleted first. The indexed entry total includes every download status at deletion time, including skipped and prevented videos.
+**Available in 2026.12.0, [deletion history wording](https://github.com/TheBadFella/Pinchflat-NGX/pull/399):** Source-deletion entries show the files deleted first. The indexed entry total includes every download status at deletion time, including skipped and prevented videos.
 
-**Upcoming, [live source counts](https://github.com/TheBadFella/Pinchflat-NGX/pull/401):** The source overview updates its download-status counts when an indexing or download job for that source finishes, or when you refresh its media list. The Deletions entry records the indexed entry count at the time of deletion.
+**Available in 2026.12.0, [live source counts](https://github.com/TheBadFella/Pinchflat-NGX/pull/401):** The source overview updates its download-status counts when an indexing or download job for that source finishes, or when you refresh its media list. The Deletions entry records the indexed entry count at the time of deletion.
 
 The refresh also adds [local video thumbnails](Download-settings#library-thumbnails-upcoming), [new source-page defaults](Source-settings#library-navigation-upcoming), and a [row action menu](Bulk-source-management#individual-source-actions-upcoming). [PR #236](https://github.com/TheBadFella/Pinchflat-NGX/pull/236) puts Home's profile, source, download and library-size counts in four cells: two by two on a phone, one row on a wider screen. These are development-branch instructions until a release includes them.
 
