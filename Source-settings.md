@@ -118,6 +118,8 @@ If people have submitted or corrected SponsorBlock segments since you downloaded
 
 The action is available for downloaded MP4 and MKV files when the source has at least one **Mark** category and no **Remove** categories. Pinchflat skips protected downloads and videos protected by Media Watch. For an older file that already contains SponsorBlock chapters, Pinchflat needs either the saved native chapter list or a matching yt-dlp metadata sidecar. If it cannot verify the native chapters, it leaves the file untouched.
 
+**Upcoming on `dev` ([PR #492](https://github.com/TheBadFella/Pinchflat-NGX/pull/492), [issue #487](https://github.com/TheBadFella/Pinchflat-NGX/issues/487)).** WebM files are supported too, for both manual and scheduled refreshes. Tested with VP9 or AV1 video and Opus audio. The refresh copies the streams without re-encoding and verifies them before replacing the file, as it does for MP4 and MKV.
+
 **Available in 2026.12.0 ([PR #465](https://github.com/TheBadFella/Pinchflat-NGX/pull/465)).** The refresh skips a file shared with another library record. Both records would play the changed chapters.
 
 **Available in 2026.12.0, [PR #480](https://github.com/TheBadFella/Pinchflat-NGX/pull/480).** The chapter refresh preserves embedded MP4 cover images. It verifies the copied streams before replacing the library file.
