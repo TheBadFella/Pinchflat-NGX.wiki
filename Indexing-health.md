@@ -62,3 +62,14 @@ before the controlling setting changed.
 ## Fast checks that find videos but do not add them
 
 **Available in 2026.11.3, not included in 2026.11.2:** [PR #217](https://github.com/TheBadFella/Pinchflat-NGX/pull/217) adds an authenticated metadata retry to Fast Indexing. See [fast indexing cookie recovery](Download-settings#fast-indexing-cookie-recovery-upcoming) for settings, verification and the stable-version workaround. A successful fast-check job can still contain individual metadata failures; check whether the video was added and its download completed.
+
+<a id="activity-periodic-and-completed-jobs-upcoming"></a>
+
+## Activity: periodic and recently completed jobs
+
+**Upcoming on `dev` ([PR #494](https://github.com/TheBadFella/Pinchflat-NGX/pull/494), commit [`fb90d3cc`](https://github.com/TheBadFella/Pinchflat-NGX/commit/fb90d3cc), [#476](https://github.com/TheBadFella/Pinchflat-NGX/issues/476)). Not yet in a stable release.**
+
+Open **Activity > Job Queue** to see two additional sections:
+
+- **Periodic Jobs** (global Activity view only): lists enabled `Oban.Plugins.Cron` entries from runtime config with each worker, cron schedule (plus timezone when non-UTC), and computed next run time. `@reboot` schedules display as **On startup**. This section sits below **Recently Failed Jobs** so retryable and failed work remains near the top on phone and desktop screens.
+- **Recently Completed Jobs**: lists `oban_jobs` completed in the last 24 hours (up to 20 rows), including periodic jobs without a `tasks` record, with worker name, subject, source, attempts, completion time, duration, and `meta["outcome"]` when a worker sets one.

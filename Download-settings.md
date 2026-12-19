@@ -396,3 +396,17 @@ The lists then apply to every source that uses the profile, for new downloads an
 - Pinchflat-ngx bundles the `pinchflat_ngx_codec_order` plugin inside the application image and validates plugin availability via preflight checks before invoking yt-dlp with ordered preferences.
 - If the plugin is missing, unloaded, or reports a postprocessor error at runtime, the download attempt fails with an actionable diagnostic message and enters a transient snooze state (retrying after 60 seconds) rather than marking the media permanently failed or getting stuck in an immediate rapid retry loop.
 - Once the container image or plugin environment is restored, the next retry automatically proceeds.
+
+<a id="prefer-hdr-upcoming"></a>
+
+## Prefer HDR on media profiles
+
+**Upcoming on `dev` ([PR #496](https://github.com/TheBadFella/Pinchflat-NGX/pull/496), commit [`e955a6b1`](https://github.com/TheBadFella/Pinchflat-NGX/commit/e955a6b1), [#489](https://github.com/TheBadFella/Pinchflat-NGX/issues/489)). Not yet in a stable release.**
+
+Open **Media Profiles > Edit** and enable **Prefer HDR** (off by default) to prefer HDR streams ahead of codec preferences at the selected resolution.
+
+When enabled, `QualityOptionBuilder` places `hdr` right after `res:` in `format_sort`. When ordered codec preferences are active (for example, `h264,vp9,av1`), `CodecOrderPP` receives `hdr=1` and moves yt-dlp's native `hdr` rank ahead of video and audio codec ranks so HDR streams win even on H.264-first profiles while preserving yt-dlp's HDR hierarchy (`DV > HDR12 > HDR10+ > HDR10 > HLG > SDR`).
+
+Caveats:
+- With empty codec preferences, enabling **Prefer HDR** emits `res:<height>,hdr` so the configured resolution cap is preserved.
+- Plain `hdr` sorts ahead of `fps` (so 30fps HDR can beat 60fps SDR) and ranks Dolby Vision first.
