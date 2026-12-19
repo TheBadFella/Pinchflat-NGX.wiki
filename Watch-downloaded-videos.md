@@ -42,6 +42,8 @@ The saved-original section appears once an archive exists. Use **Play saved orig
 
 Allow space for the original, staged replacement and temporary recovery copies. Suspected changes, inconclusive/stale observations, an unverified archive or pending recovery can block replacement. Do not delete archive, intent or pending staging files to bypass a hold. Check **Watch details** and [Download recovery](Download-recovery).
 
+**Upcoming on `dev` ([PR #493](https://github.com/TheBadFella/Pinchflat-NGX/pull/493), commit [`ce981270`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ce981270e2f0cf803099a00fa10de9d9e16843ec), not yet in a stable release):** When **Upgrade Video Quality** or **Redownload Existing** hits a missing, stale, or previously failed check as the only blocker, Pinchflat runs one fresh observation before replacing. If verification still fails or the watch is held, expired, or changed, the existing file is kept and a visible error is recorded on the item instead of completing silently.
+
 The open window and incident holds protect active media from automatic cleanup. Expiry stops polling, keeps saved originals and retains incident holds. Without an incident hold, the current download can become eligible for normal cutoff/retention cleanup after the window ends. Manual protection settings remain independent. See [Retention and protection](Retention-and-protection).
 
 <a id="compare-the-current-and-saved-versions-upcoming"></a>

@@ -127,6 +127,12 @@ When you raise a media profile's preferred resolution or when YouTube finishes p
 
 For example, if your video codec order is VP9, AVC, AV1 and a downloaded AV1 video has AVC available at the same resolution, a quality check can pick AVC even when VP9 is unavailable. **Downloaded as** and **YouTube offered** appear on the source's **Videos** tab and the individual video page.
 
+**Upcoming on `dev` ([PR #493](https://github.com/TheBadFella/Pinchflat-NGX/pull/493), commit [`ce981270`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ce981270e2f0cf803099a00fa10de9d9e16843ec), not yet in a stable release):**
+
+- When you run **Upgrade Video Quality** or **Redownload Existing** on a watched video whose only blocker is a missing, stale (older than 6 hours 10 minutes), or previously failed Media Watch check, Pinchflat runs one fresh check first. If the video is unchanged, the replacement continues. If the check fails or the watch is held, expired, or changed, the existing file stays untouched and the error is recorded on the item instead of silently skipping.
+- Older downloads (before 2026.12.0) that lack saved resolution or codec fields in both the database and stored `.info.json` are probed once with `ffprobe` during quality checks. The discovered values are saved to the database so later checks do not need to re-probe the file.
+- Files above the profile's target resolution are still kept as-is.
+
 <a id="automatic-quality-check-upcoming"></a>
 
 ### Automatic quality check
