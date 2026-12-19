@@ -56,6 +56,9 @@ When a video has a saved original, open **Watch details** and choose **Compare v
 
 The app reads both files locally. Comparison leaves the files and watch protection intact. If comparison is unavailable, check that the current file and saved archive are still mounted and readable. Use **Download original** to save a copy of the verified original.
 
+**Upcoming on `dev` ([PR #499](https://github.com/TheBadFella/Pinchflat-NGX/pull/499), commit [`b07e785b`](https://github.com/TheBadFella/Pinchflat-NGX/commit/b07e785b), [#474](https://github.com/TheBadFella/Pinchflat-NGX/issues/474)). Not yet in a stable release:** **Compare versions** now displays a status notice above the table when the active file and saved original are byte-for-byte identical (matching SHA-256) or technically equivalent (matching resolution, frame rate, video codec, dynamic range, audio codec, audio channels, duration within 1 second, and video bitrate within 5%).
+
+
 <a id="restore-the-saved-original-as-the-active-video-upcoming"></a>
 
 ### Restore the saved original as the active video
@@ -67,6 +70,15 @@ Available in 2026.12.0 ([PR #457](https://github.com/TheBadFella/Pinchflat-NGX/p
 From the video page, open **Watch details**, select **Restore original** and confirm. Check **Activity** for the result. The job verifies the saved original, stages it locally and replaces the current video and its associated files as one recoverable operation. The saved archive and watch protection stay in place. Use **Compare versions** to check the active file after the job finishes.
 
 The active file and the saved original must have the same file extension and set of associated files. Allow room for the staged copies. If the layouts differ, use **Download original** to save the archive separately. If a file changes after the confirmation or the job reports a recovery error, check the logs and keep the files in place while recovery runs. Open a new confirmation if an earlier one expired.
+
+<a id="promote-current-version-upcoming"></a>
+
+### Promote the current version as the saved original
+
+**Upcoming on `dev` ([PR #499](https://github.com/TheBadFella/Pinchflat-NGX/pull/499), commit [`b07e785b`](https://github.com/TheBadFella/Pinchflat-NGX/commit/b07e785b), [#474](https://github.com/TheBadFella/Pinchflat-NGX/issues/474)). Not yet in a stable release.**
+
+When a video has a saved original, choose **Promote current version** beside **Restore original** and confirm on `/sources/:source_id/media/:id/original/promote`. Promotion builds and verifies a new archive from the current active file and its present sidecars in a temporary directory, swaps it into place atomically with rollback on failure, updates the watch manifest and approved file paths, preserves the watch window (`started_at` and `ends_at`), and logs an `original_promoted` event. The previous saved archive is removed only after verification succeeds.
+
 
 ## End watch protection
 

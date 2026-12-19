@@ -104,6 +104,11 @@ Each group shows where the video was acquired, its recorded file paths, and the 
 
 **Available in 2026.12.0, [PR #461](https://github.com/TheBadFella/Pinchflat-NGX/pull/461).** Normal startup adds a shared library ID for each existing YouTube video and links its source records. The migration preserves stream links, paths, jobs, and files. Existing copies stay in place for review. The read-only report above still shows where those copies are recorded.
 
+<a id="duplicate-videos-preview-upcoming"></a>
+
+**Upcoming on `dev` ([PR #500](https://github.com/TheBadFella/Pinchflat-NGX/pull/500), commit [`ec492845`](https://github.com/TheBadFella/Pinchflat-NGX/commit/ec492845), [#481](https://github.com/TheBadFella/Pinchflat-NGX/issues/481)). Not yet in a stable release:** You can also browse this read-only preview in the web UI under **File Reconciliation > Duplicate Videos** (`/reconciliation/duplicates`). It paginates 50 YouTube video IDs per page via `?after=<video_id>`, links each source name and item (`View item`), flags distinct paths and quality/retention differences, shows recorded format, active Media Watch protection (excluding released watches), and playlist counts. No files or database records are modified.
+
+
 ## Include watched originals in backups
 
 **Available in 2026.11.0:** [PR #173](https://github.com/TheBadFella/Pinchflat-NGX/pull/173) adds the watch-window behavior below. **2026.10.20** does not include it.

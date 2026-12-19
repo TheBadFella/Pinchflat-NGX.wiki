@@ -430,3 +430,23 @@ Caveats:
 - Changing a profile's format affects future downloads and reconciliation backfills only; existing thumbnail files are not deleted or replaced automatically.
 - Podcast feeds serve the stored thumbnail file directly, and some podcast clients reject WebP artwork.
 - Media Watch treats `thumbnail.jpg`, `thumbnail.jpeg`, `thumbnail.png`, and `thumbnail.webp` in an item's metadata directory as generated files.
+
+<a id="subtitle-availability-upcoming"></a>
+
+## Subtitle availability tracking and per-video toggle
+
+**Upcoming on `dev` ([PR #498](https://github.com/TheBadFella/Pinchflat-NGX/pull/498), commit [`8c271b4b`](https://github.com/TheBadFella/Pinchflat-NGX/commit/8c271b4b), [#475](https://github.com/TheBadFella/Pinchflat-NGX/issues/475)). Not yet in a stable release.**
+
+Pinchflat tracks remote subtitle availability per video against the media profile subtitle preferences (`download_subs`, `download_auto_subs`, `sub_langs`) during reconciliation backfills:
+
+- **Available**: matching subtitle files were written.
+- **No matching subtitles** (`none_matching`): yt-dlp exited cleanly without matching subtitle files for the current preferences.
+- **Unknown**: the check failed (for example, network or auth error), so temporary failures are not treated as confirmed unavailability.
+
+Reconciliation skips remote subtitle backfill when:
+- **Disable Subtitle Fetching** is enabled on the video (available in the video edit form; also omits subtitle download options on future downloads of that video),
+- the source is archived,
+- the video is marked permanently unavailable, or
+- the last check confirmed `none_matching` for the current subtitle preferences within the 30-day default recheck window.
+
+Changing the media profile subtitle preferences invalidates the stored fingerprint so the video is eligible to be checked again. Existing local subtitle files are preserved.
