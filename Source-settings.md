@@ -274,6 +274,14 @@ The button between the two tabs decides how the filters combine when both are se
 
 A video with no description is now tested as an empty description. A description regex that can match empty text, such as `^$` or `.*`, therefore matches those videos; one that needs specific text still does not.
 
+<a id="title-filter-description-hashtags"></a>
+
+**Upcoming on `dev` ([PR #497](https://github.com/TheBadFella/Pinchflat-NGX/pull/497), commit [`d692a607`](https://github.com/TheBadFella/Pinchflat-NGX/commit/d692a607a5ce8aa918aa53be9083ee158c66cb98), not yet in a stable release), based on earlier work by [@Asinin3](https://github.com/Asinin3):** Turn on **Also check description hashtags** below the **Title Filter Regex** to let the title filter match hashtags in the description. The filter then reads the title and the description's hashtags together as one text, so a word you require can appear in either, and a word you exclude blocks the video wherever it appears. Links such as `example.com/page#section` and the rest of the description are ignored. A video without a description is checked against its title alone.
+
+For example, with a builder filter that requires `vlog` and excludes `#shorts`, a video titled "Other" with `#vlog` in its description downloads, while "Daily vlog" with `#Shorts` in its description does not. **Test this filter** uses the setting, and changing it on an enabled source queues downloads that the new setting allows. It is off by default, so existing sources behave as before.
+
+A hand-written title regex that ends with `$` right after the title, such as `^How to Bike$`, stops matching videos whose descriptions have hashtags while this option is on, because the hashtags follow the title. Filters made with the builder are not affected.
+
 <a id="when-a-channel-renames-itself"></a>
 
 ## When a channel renames itself
