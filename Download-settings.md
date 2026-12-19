@@ -410,3 +410,23 @@ When enabled, `QualityOptionBuilder` places `hdr` right after `res:` in `format_
 Caveats:
 - With empty codec preferences, enabling **Prefer HDR** emits `res:<height>,hdr` so the configured resolution cap is preserved.
 - Plain `hdr` sorts ahead of `fps` (so 30fps HDR can beat 60fps SDR) and ranks Dolby Vision first.
+
+<a id="thumbnail-format-upcoming"></a>
+
+## Thumbnail format on media profiles
+
+**Upcoming on `dev` ([PR #495](https://github.com/TheBadFella/Pinchflat-NGX/pull/495), commit [`eee22579`](https://github.com/TheBadFella/Pinchflat-NGX/commit/eee22579), [#491](https://github.com/TheBadFella/Pinchflat-NGX/issues/491)). Not yet in a stable release.**
+
+Open **Media Profiles > Edit** and choose **Thumbnail Format** (`thumbnail_format` in the API):
+
+- **JPEG** (default): converts thumbnails to JPEG, matching previous behavior.
+- **WebP**: converts thumbnails to WebP.
+- **Native**: keeps the image format downloaded by yt-dlp without conversion.
+
+This setting applies to downloaded sidecar thumbnails, embedded thumbnails, and internal metadata thumbnails. Source artwork remains JPEG.
+
+Caveats:
+- yt-dlp may still convert WebP to PNG when embedding thumbnails in MP4 files, while keeping the `.webp` sidecar.
+- Changing a profile's format affects future downloads and reconciliation backfills only; existing thumbnail files are not deleted or replaced automatically.
+- Podcast feeds serve the stored thumbnail file directly, and some podcast clients reject WebP artwork.
+- Media Watch treats `thumbnail.jpg`, `thumbnail.jpeg`, `thumbnail.png`, and `thumbnail.webp` in an item's metadata directory as generated files.
