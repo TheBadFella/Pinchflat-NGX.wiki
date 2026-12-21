@@ -167,6 +167,8 @@ Cookie-using indexing, metadata and download commands use a private temporary co
 
 If an earlier run removed login cookies from the shared file, upload fresh cookies in **Settings > Cookies** after upgrading, then retry the failed item. The fix preserves the uploaded file; it cannot restore cookies already lost or prevent YouTube from rejecting or expiring an account session. Keep the source's Cookie Behaviour enabled as needed. **When Needed** uses cookies for indexing and authentication-error recovery; **All Operations** also uses them for metadata and the initial download attempt.
 
+Starting in **2026.12.1**, Pinchflat-ngx checks the shared cookie file when you upload or paste it. If the import fails, the previous file stays in place. Export a fresh Netscape `cookies.txt` file from your browser and try again.
+
 Cookie snapshots are deleted after use. These guarantees cover the shared file managed in Settings; a cookie path supplied through custom yt-dlp configuration remains under your control. Never attach cookie files or their values to an issue.
 
 <a id="upcoming-authenticated-thumbnail-recovery"></a>
